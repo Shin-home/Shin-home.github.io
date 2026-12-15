@@ -3,66 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ankit Karki — CSIT Student & Creative Developer</title>
-  <meta name="description" content="Portfolio of Ankit Karki, a first-year B.Sc. CSIT student and creative developer in Nepal crafting interactive web experiences with HTML, CSS, JavaScript and C." />
-  <meta name="theme-color" content="#38090C" />
+  <title>Ankit Karki — CSIT Student & Aspiring AI Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Ankit Karki, a B.Sc. CSIT student in Nepal building interactive web experiences — and learning to build intelligent full-stack applications powered by AI." />
+  <meta name="theme-color" content="#041C2C" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Ankit Karki — CSIT Student & Creative Developer" />
+  <meta property="og:title" content="Ankit Karki — CSIT Student & Aspiring AI Full-Stack Developer" />
   <meta property="og:description" content="Interactive treasure-map portfolio: CSIT journey, projects, skills and contact. Built with HTML, Tailwind CSS and vanilla JavaScript." />
   <meta property="og:image" content="./og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ankit Karki — CSIT Student & Creative Developer" />
+  <meta name="twitter:title" content="Ankit Karki — CSIT Student & Aspiring AI Full-Stack Developer" />
   <meta name="twitter:description" content="Interactive treasure-map portfolio: CSIT journey, projects, skills and contact." />
   <meta name="twitter:image" content="./og-image.jpg" />
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./tailwind-built.css" />
 
   <!-- Editorial Display & Technical Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Great+Vibes&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Syne"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-            cursive: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            script: ['"Great Vibes"', 'cursive'],
-          },
-          colors: {
-            oxblood: {
-              deep: '#38090C',
-              base: '#4A0E12',
-              card: '#591318',
-              elevated: '#68181E',
-            },
-            champagne: {
-              light: '#F7EECA',
-              base: '#EFE198',
-              muted: '#D5C472',
-              dark: '#B5A252',
-            },
-          },
-        },
-      },
-    };
-  </script>
 
   <style>
     /* ==========================================================================
        1. HIGH-CONTRAST STUDIO PALETTE & BASE STYLES
        ========================================================================== */
     :root {
-      --oxblood-deep: #38090c;
-      --oxblood-base: #4a0e12;
-      --oxblood-card: #591318;
-      --champagne-base: #efe198;
+      --oxblood-deep: #041C2C;
+      --oxblood-base: #0A3049;
+      --oxblood-card: #14506F;
+      --champagne-base: #CDE9F5;
       --champagne-light: #f7eeca;
     }
 
@@ -82,30 +53,30 @@
     /* Architectural subtle grid overlay matching editorial studio aesthetic */
     .studio-grid-bg {
       background-image:
-        linear-gradient(to right, rgba(239, 225, 152, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(239, 225, 152, 0.045) 1px, transparent 1px);
+        linear-gradient(to right, rgba(205, 233, 245, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(205, 233, 245, 0.045) 1px, transparent 1px);
       background-size: 64px 64px;
     }
 
     /* Outlined Hollow Display Year Numbers (inspired by reference 2016/2022/2026) */
     .year-outline-gold {
       color: transparent;
-      -webkit-text-stroke: 1.5px rgba(239, 225, 152, 0.65);
+      -webkit-text-stroke: 1.5px rgba(205, 233, 245, 0.65);
     }
 
     .year-outline-oxblood {
       color: transparent;
-      -webkit-text-stroke: 1.5px rgba(74, 14, 18, 0.55);
+      -webkit-text-stroke: 1.5px rgba(10, 48, 73, 0.55);
     }
 
     /* Repeating Kinetic Name / Role Typography Wall (inspired by reference graphics) */
     .typo-wall-stroke {
       color: transparent;
-      -webkit-text-stroke: 1.4px rgba(239, 225, 152, 0.28);
+      -webkit-text-stroke: 1.4px rgba(205, 233, 245, 0.28);
     }
 
     .typo-wall-solid {
-      color: rgba(239, 225, 152, 0.88);
+      color: rgba(205, 233, 245, 0.88);
     }
 
     /* Seamless Borderless Editorial Cutout Stage (matches reference hero) */
@@ -121,11 +92,11 @@
     /* Oxblood-toned repeating typography for the Champagne Gold band */
     .typo-wall-stroke-oxblood {
       color: transparent;
-      -webkit-text-stroke: 1.4px rgba(74, 14, 18, 0.14);
+      -webkit-text-stroke: 1.4px rgba(10, 48, 73, 0.14);
     }
 
     .typo-wall-solid-oxblood {
-      color: rgba(74, 14, 18, 0.12);
+      color: rgba(10, 48, 73, 0.12);
     }
 
     /* Rotating Circular Stamp Animation */
@@ -157,7 +128,7 @@
       color: var(--oxblood-base);
       border-color: var(--champagne-light);
       transform: scale(1.15) rotate(90deg);
-      box-shadow: 0 0 0 6px rgba(239, 225, 152, 0.16), 0 12px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 0 6px rgba(205, 233, 245, 0.16), 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
     /* Pulse ring on active X mark */
@@ -202,26 +173,33 @@
     /* Minimal Editorial Form Inputs (matching bottom-border style in reference) */
     .editorial-input {
       background: transparent;
-      border-bottom: 1px solid rgba(239, 225, 152, 0.32);
+      border-bottom: 1px solid rgba(205, 233, 245, 0.32);
       transition: border-color 0.3s ease;
     }
     .editorial-input:focus {
       outline: none;
-      border-bottom-color: #efe198;
+      border-bottom-color: #CDE9F5;
     }
+
+    /* Mobile jump row: no visible scrollbar */
+    .mobile-jump-row { scrollbar-width: none; }
+    .mobile-jump-row::-webkit-scrollbar { display: none; }
+
+    /* Lift dark cards off the ocean base */
+    .waypoint-card { box-shadow: 0 22px 48px -20px rgba(2, 17, 27, 0.65), inset 0 1px 0 rgba(205, 233, 245, 0.10); }
 
     /* Compact scrollable projects panel */
     .projects-scroll {
       scrollbar-width: thin;
-      scrollbar-color: rgba(239, 225, 152, 0.35) transparent;
+      scrollbar-color: rgba(205, 233, 245, 0.35) transparent;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
       mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
     }
     .projects-scroll::-webkit-scrollbar { width: 6px; }
-    .projects-scroll::-webkit-scrollbar-thumb { background: rgba(239, 225, 152, 0.35); border-radius: 9999px; }
-    .projects-scroll::-webkit-scrollbar-thumb:hover { background: rgba(239, 225, 152, 0.6); }
+    .projects-scroll::-webkit-scrollbar-thumb { background: rgba(205, 233, 245, 0.35); border-radius: 9999px; }
+    .projects-scroll::-webkit-scrollbar-thumb:hover { background: rgba(205, 233, 245, 0.6); }
     .projects-scroll::-webkit-scrollbar-track { background: transparent; }
 
     /* Custom Scrollbar */
@@ -229,14 +207,14 @@
       width: 9px;
     }
     ::-webkit-scrollbar-track {
-      background: #38090c;
+      background: #041C2C;
     }
     ::-webkit-scrollbar-thumb {
-      background: #8a7736;
+      background: #3E9BD8;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #efe198;
+      background: #CDE9F5;
     }
 
     /* ==========================================================================
@@ -296,7 +274,7 @@
       bottom: 0;
       width: 100%;
       height: 1px;
-      background-color: #efe198;
+      background-color: #CDE9F5;
       transform: scaleX(0);
       transform-origin: right;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -307,9 +285,92 @@
       transform-origin: left;
     }
 
+    /* Wave preloader: the same wave strip stacked upward, each row surging out of phase */
+    #intro-preloader {
+      background: linear-gradient(180deg, #041C2C 0%, #0A3049 52%, #14506F 100%);
+      transition: transform 1.15s cubic-bezier(0.83, 0, 0.17, 1);
+      will-change: transform;
+    }
+    #intro-preloader.wave-exit { transform: translateY(103%); }
+    .wave-row {
+      position: absolute; left: -7.5%; width: 115%; max-width: none;
+      pointer-events: none; user-select: none;
+      will-change: transform;
+      transition: transform 0.85s cubic-bezier(0.7, 0, 0.3, 1);
+      animation: waveRowDrift 22s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    }
+    .wave-row.flip { scale: -1 1; }
+    /* Phones are narrow: widen each strip so its wave band still overlaps the next row */
+    @media (max-width: 640px) {
+      .wave-row { width: 170%; left: -35%; }
+    }
+    @keyframes waveRowDrift {
+      from { transform: translate3d(-1.2%, 5px, 0); }
+      to { transform: translate3d(1.2%, -5px, 0); }
+    }
+    /* Exit: the whole wave panel slowly sinks away downward (rows keep drifting) */
+
+    /* Title card + moon over the waves (anime opening-credits feel) */
+    .intro-title { animation: titleIn 1.9s cubic-bezier(0.22, 1, 0.36, 1) both; transition: opacity 0.6s ease, transform 0.6s ease; }
+    @keyframes titleIn { from { opacity: 0; letter-spacing: 0.42em; transform: translateY(14px); } to { opacity: 1; letter-spacing: 0.18em; transform: translateY(0); } }
+    #intro-preloader.wave-sink .intro-title { animation: none; opacity: 0; transform: translateY(-18px); }
+    .intro-moon { animation: moonRise 3.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes moonRise { from { opacity: 0; transform: translateY(42px); } to { opacity: 0.9; transform: translateY(0); } }
+    /* Exit: rows sink in stagger (panel slide follows in JS) */
+    #intro-preloader.wave-sink .wave-row { animation: none; transform: translate3d(0, 78%, 0); }
+
+    /* Hero entrance: elements rise in stagger once the preloader lifts */
+    .rise, .rise-group > * { opacity: 0; transform: translateY(26px); transition: opacity 0.9s ease, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1); }
+    body:not(.preloader-active) .rise, body:not(.preloader-active) .rise-group > * { opacity: 1; transform: none; }
+    .rise-group > *:nth-child(1) { transition-delay: 0.05s; }
+    .rise-group > *:nth-child(2) { transition-delay: 0.18s; }
+    .rise-group > *:nth-child(3) { transition-delay: 0.32s; }
+    .rise-group > *:nth-child(4) { transition-delay: 0.45s; }
+    .rise-group > *:nth-child(5) { transition-delay: 0.58s; }
+    .rise-group > *:nth-child(6) { transition-delay: 0.70s; }
+
+    /* Classical paper-card details + textured surfaces (from reference cards) */
+    .seal-stamp { display: inline-flex; align-items: center; justify-content: center; background: #B3402E; color: #F5F1E4; font-weight: 700; border-radius: 4px; transform: rotate(3deg); box-shadow: 0 4px 10px rgba(2, 17, 27, 0.35); line-height: 1; }
+    .tape { position: relative; }
+    .tape::before { content: ""; position: absolute; top: -11px; left: 36px; width: 68px; height: 20px; background: rgba(225, 240, 248, 0.38); transform: rotate(-3deg); border-radius: 2px; box-shadow: 0 2px 6px rgba(2, 17, 27, 0.18); z-index: 5; pointer-events: none; }
+    .tape-dark::before { background: rgba(10, 48, 73, 0.30); }
+    #expedition-map::before { content: ""; position: fixed; inset: 0; background: url('./bg-caustics.webp') center/cover no-repeat; opacity: 0.04; pointer-events: none; z-index: 0; }
+    .seigaiha-divider { height: 34px; background-image: url('./seigaiha.svg'); background-repeat: repeat-x; background-size: auto 100%; opacity: 0.85; }
+
+    #hud-dock { transition: opacity 0.4s ease, transform 0.4s ease; }
+    #hud-dock.hud-hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
+
+    /* Koi composition in the hero */
+    .koi-medallion { animation: koiSpin 90s linear infinite; }
+    @keyframes koiSpin { to { transform: rotate(360deg); } }
+    .koi-float { animation: koiFloat 7s ease-in-out infinite alternate; }
+    @keyframes koiFloat { from { transform: translateY(0) rotate(-14deg); } to { transform: translateY(-10px) rotate(-9deg); } }
+
+    /* Compass emblem + treasure-chest card flourish + paper texture on light cards */
+    .compass-float { animation: compassSway 9s ease-in-out infinite alternate; }
+    @keyframes compassSway { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(-6px); } }
+    .waypoint-card { position: relative; }
+    .chest { position: absolute; bottom: -64px; right: 22px; width: 96px; height: 88px; z-index: 30; pointer-events: none; filter: drop-shadow(0 12px 18px rgba(2, 17, 27, 0.45)); }
+    .chest img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .chest-base { clip-path: inset(36% 0 0 0); }
+    .chest-lid { clip-path: inset(0 0 64% 0); transform-origin: 12% 100%; transform: rotate(-4deg); transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .waypoint-active .chest-lid, .waypoint-pinned .chest-lid { transform: rotate(-22deg) translateY(-3px); }
+    .chest-glow { position: absolute; left: 50%; top: 24%; width: 72px; height: 34px; transform: translate(-50%, -50%) scale(0.6); background: radial-gradient(ellipse at center, rgba(245, 241, 228, 0.95), rgba(245, 241, 228, 0) 70%); border-radius: 9999px; opacity: 0; transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s; }
+    .waypoint-active .chest-glow, .waypoint-pinned .chest-glow { opacity: 0.9; transform: translate(-50%, -65%) scale(1.15); }
+    .waypoint-card.bg-champagne-base { background-image: url('./bg-caustics.webp'); background-size: cover; background-position: center; background-blend-mode: soft-light; }
+    .projects-scroll > * { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease; }
+    .projects-scroll > *:hover { transform: translateY(-2px); }
+
+    /* Soft-blend the marble splash so its edges melt into the background */
+    .marble-blend {
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 52%, transparent 78%);
+      mask-image: radial-gradient(ellipse at center, #000 52%, transparent 78%);
+      filter: blur(1px);
+    }
+
     /* Visible keyboard focus everywhere */
     :focus-visible {
-      outline: 2px solid #EFE198;
+      outline: 2px solid #CDE9F5;
       outline-offset: 3px;
       border-radius: 4px;
     }
@@ -323,16 +384,26 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .animate-spin-slow { animation: none; }
+      .wave-row { animation: none; }
+      .koi-medallion, .koi-float { animation: none; }
+      .compass-float { animation: none; }
+      .chest-lid, .chest-glow { transition: none; }
+      .intro-title, .intro-moon { animation: none; }
+      .rise, .rise-group > * { opacity: 1 !important; transform: none !important; transition: none !important; }
       .waypoint-active .x-node-pulse { animation: none; }
     }
   </style>
+  <link rel="canonical" href="https://shin-home.github.io/" />
+  <meta property="og:url" content="https://shin-home.github.io/" />
+  <noscript><style>#intro-preloader { display: none !important; } body { overflow: auto !important; }</style></noscript>
 </head>
 <body class="preloader-active overflow-hidden antialiased selection:bg-champagne-base selection:text-oxblood-base">
+  <a href="#expedition-map" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:bg-champagne-base focus:text-oxblood-deep focus:px-4 focus:py-2 focus:rounded-full font-semibold">Skip to content</a>
 
   <!-- ========================================================================
        PRELOADER: MINIMALIST SAILING BOAT CUTOUT + SLOW IRIS MASK REVEAL
        ======================================================================== -->
-  <div
+              <div
     id="intro-preloader"
     aria-label="Loading portfolio"
     class="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
@@ -345,8 +416,8 @@
     >
       <defs>
         <radialGradient id="curtainVignette" cx="50%" cy="50%" r="70%">
-          <stop offset="0%" stop-color="#4A0E12" />
-          <stop offset="100%" stop-color="#2D070A" />
+          <stop offset="0%" stop-color="#0A3049" />
+          <stop offset="100%" stop-color="#07293D" />
         </radialGradient>
         <mask id="iris-reveal-mask">
           <rect width="100%" height="100%" fill="white" />
@@ -366,7 +437,7 @@
         cy="50%"
         r="0"
         fill="none"
-        stroke="#EFE198"
+        stroke="#CDE9F5"
         stroke-width="1.25"
         stroke-opacity="0"
       />
@@ -387,8 +458,8 @@
 
             <!-- Clean Deep Oxblood Sky -->
             <linearGradient id="portholeSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2C0609" />
-              <stop offset="100%" stop-color="#4A0E12" />
+              <stop offset="0%" stop-color="#041C2C" />
+              <stop offset="100%" stop-color="#0A3049" />
             </linearGradient>
           </defs>
 
@@ -398,7 +469,7 @@
             cy="100"
             r="86"
             fill="none"
-            stroke="#EFE198"
+            stroke="#CDE9F5"
             stroke-opacity="0.12"
             stroke-width="1"
           />
@@ -408,7 +479,7 @@
             cy="100"
             r="86"
             fill="none"
-            stroke="#EFE198"
+            stroke="#CDE9F5"
             stroke-width="1.5"
             stroke-linecap="round"
             stroke-dasharray="540.35"
@@ -424,7 +495,7 @@
             <g class="wave-layer-back">
               <path
                 d="M 0 124 Q 25 117 50 124 T 100 124 T 150 124 T 200 124 T 250 124 T 300 124 T 350 124 T 400 124 L 400 185 L 0 185 Z"
-                fill="#EFE198"
+                fill="#CDE9F5"
                 fill-opacity="0.18"
               />
             </g>
@@ -432,24 +503,24 @@
             <!-- Minimalist Geometric Sailboat Cutout -->
             <g class="boat-cutout-group">
               <!-- Clean Mast -->
-              <line x1="101" y1="62" x2="101" y2="116" stroke="#EFE198" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="101" y1="62" x2="101" y2="116" stroke="#CDE9F5" stroke-width="1.6" stroke-linecap="round" />
 
               <!-- Main Sail Cutout -->
               <path
                 d="M 98 67 C 82 79 77 96 78 110 C 87 108 93 108 98 110 Z"
-                fill="#EFE198"
+                fill="#CDE9F5"
               />
 
               <!-- Forward Jib Sail Cutout -->
               <path
                 d="M 104 71 C 115 82 122 96 125 109 C 117 108 110 108 104 110 Z"
-                fill="#F7EECA"
+                fill="#F5F1E4"
               />
 
               <!-- Sleek Hull Cutout -->
               <path
                 d="M 69 113 L 132 113 C 128 123 121 128 112 129 L 83 129 C 75 128 71 122 69 113 Z"
-                fill="#EFE198"
+                fill="#CDE9F5"
               />
             </g>
 
@@ -457,7 +528,7 @@
             <g class="wave-layer-front">
               <path
                 d="M 0 127 Q 25 119 50 127 T 100 127 T 150 127 T 200 127 T 250 127 T 300 127 T 350 127 T 400 127 L 400 185 L 0 185 Z"
-                fill="#EFE198"
+                fill="#CDE9F5"
               />
             </g>
           </g>
@@ -468,7 +539,7 @@
             cy="100"
             r="76"
             fill="none"
-            stroke="#EFE198"
+            stroke="#CDE9F5"
             stroke-opacity="0.55"
             stroke-width="1.2"
           />
@@ -539,6 +610,10 @@
       <div class="absolute inset-y-0 -left-16 w-16 bg-gradient-to-r from-transparent to-oxblood-base"></div>
     </div>
 
+    <!-- Clean backdrop behind the portrait so the cutout edges read clearly over the type wall -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-[58%] bg-gradient-to-r from-oxblood-base via-oxblood-base/85 to-transparent"></div>
+    <img src="./marble-overlay.webp" alt="" aria-hidden="true" class="marble-blend pointer-events-none select-none absolute -right-32 -top-28 w-[420px] sm:w-[520px] opacity-35 rotate-90" />
+
     <div id="hero-stage-content">
       <!-- Ultra-Clean Editorial Non-Sticky Top Bar (Matches Reference Minimalism) -->
       <header class="relative z-20 bg-transparent">
@@ -557,7 +632,7 @@
           </a>
 
           <!-- Refined Center Navigation Links (Clean 5-Link Editorial Rhythm) -->
-          <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.2em] text-champagne-base/80">
+          <nav aria-label="Primary Navigation" class="hidden md:flex mx-auto items-center gap-8 font-mono text-[11px] uppercase tracking-[0.2em] text-champagne-base/80">
             <button type="button" onclick="sailToWaypoint(0)" class="nav-editorial-link hover:text-champagne-light transition-colors uppercase tracking-[0.2em] cursor-pointer">About</button>
             <button type="button" onclick="sailToWaypoint(1)" class="nav-editorial-link hover:text-champagne-light transition-colors uppercase tracking-[0.2em] cursor-pointer">Journey</button>
             <button type="button" onclick="sailToWaypoint(2)" class="nav-editorial-link hover:text-champagne-light transition-colors uppercase tracking-[0.2em] cursor-pointer">Projects</button>
@@ -565,28 +640,13 @@
             <button type="button" onclick="sailToWaypoint(4)" class="nav-editorial-link hover:text-champagne-light transition-colors uppercase tracking-[0.2em] cursor-pointer">Contact</button>
           </nav>
 
-          <!-- Single Clean Primary CTA (Uncluttered Studio Pill) -->
-          <div class="flex items-center shrink-0">
-            <button
-              type="button"
-              onclick="sailToWaypoint(2)"
-              class="inline-flex items-center gap-2 group cursor-pointer"
-            >
-              <span class="hidden sm:flex w-9 h-9 rounded-full border border-champagne-base/40 items-center justify-center text-champagne-base group-hover:bg-champagne-base group-hover:text-oxblood-base transition-all duration-300">
-                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
-              </span>
-              <span class="px-4 sm:px-5 py-2.5 rounded-full bg-champagne-base text-oxblood-base font-display font-bold text-[11px] tracking-[0.14em] uppercase shadow-lg shadow-oxblood-deep/30 group-hover:bg-champagne-light transition-colors whitespace-nowrap">
-                <span class="sm:hidden">View Work</span><span class="hidden sm:inline">View My Work</span>
-              </span>
-            </button>
-          </div>
+          <!-- Spacer balancing the brand lockup; the hero carries the single primary CTA -->
+          <div class="hidden sm:block w-[150px] shrink-0" aria-hidden="true"></div>
         </div>
       </header>
 
       <!-- Mobile section jump row (the desktop nav is hidden on small screens) -->
-      <nav aria-label="Sections" class="md:hidden relative z-20 flex gap-2 overflow-x-auto px-5 pb-4 pt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne-base/85">
+      <nav aria-label="Sections" class="mobile-jump-row md:hidden relative z-20 flex gap-2 overflow-x-auto px-5 pb-4 pt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-base/85">
         <button type="button" onclick="sailToWaypoint(0)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">About</button>
         <button type="button" onclick="sailToWaypoint(1)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Journey</button>
         <button type="button" onclick="sailToWaypoint(2)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Projects</button>
@@ -595,23 +655,21 @@
       </nav>
 
       <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-2 pb-0 sm:pt-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-2 items-end">
 
           <!-- Left Social Rail + Seamless Cutout Portrait (Flush to Bottom Edge like Reference) -->
-          <div class="lg:col-span-6 flex items-end gap-4 sm:gap-6 relative">
+          <div class="order-2 lg:order-1 lg:col-span-5 flex items-end gap-4 sm:gap-6 relative">
             <!-- Vertical Social Links (GH, IN, X, IG) -->
-            <div class="flex flex-col items-center gap-5 pb-28 sm:pb-36 text-[10px] font-mono font-semibold tracking-[0.22em] text-champagne-base/75 z-20">
-              <a href="https://github.com/Shin-home" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">GH</a>
-              <span class="opacity-40 cursor-not-allowed" title="Profile link coming soon" aria-label="LinkedIn (coming soon)">IN</span>
-              <span class="opacity-40 cursor-not-allowed" title="Profile link coming soon" aria-label="X (coming soon)">X</span>
-              <span class="opacity-40 cursor-not-allowed" title="Profile link coming soon" aria-label="Instagram (coming soon)">IG</span>
+            <div class="flex flex-col items-center gap-5 pb-14 sm:pb-20 rounded-full bg-oxblood-deep/70 backdrop-blur-md border border-champagne-base/25 px-2.5 py-5 shadow-xl text-[11px] font-mono font-semibold tracking-[0.22em] text-champagne-base/85 z-20">
+              <a href="https://github.com/Shin-home" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors" aria-label="GitHub profile">GH</a>
+              <a href="mailto:ankit@karki-ankit.com.np" class="hover:text-champagne-light transition-colors text-sm leading-none" aria-label="Email Ankit Karki">✉</a>
               <span class="w-px h-14 bg-champagne-base/25 mt-1"></span>
             </div>
 
             <!-- Borderless Cutout Portrait Stage -->
             <div
               id="portrait-stage"
-              class="portrait-stage-wrap group relative flex-1 min-h-[480px] sm:min-h-[620px] lg:min-h-[700px] flex items-end justify-center select-none"
+              class="portrait-stage-wrap group relative flex-1 min-h-[420px] sm:min-h-[560px] lg:min-h-[680px] flex items-end justify-center lg:justify-end select-none"
             >
               <!-- Soft Atmospheric Glow behind Cutout Person -->
               <div
@@ -619,41 +677,39 @@
                 class="pointer-events-none absolute inset-x-2 bottom-0 h-[88%] rounded-full bg-gradient-to-t from-oxblood-deep/75 via-champagne-base/14 to-transparent blur-3xl"
               ></div>
 
-              <!-- Cutout portrait (pre-rendered PNG with transparent background, flush to hero bottom) -->
+              <!-- Cutout portrait (pre-rendered WebP with transparent background, flush to hero bottom) -->
+              <div aria-hidden="true" class="pointer-events-none select-none absolute left-1/2 top-[46%] -ml-[215px] -mt-[215px] w-[430px] h-[430px] opacity-25">
+                <img src="./koi-pair.webp" alt="" class="koi-medallion w-full h-full object-contain" />
+              </div>
+              <img src="./koi-single.webp" alt="" aria-hidden="true" class="koi-float pointer-events-none select-none absolute -top-4 -left-6 w-44 sm:w-52 z-0" />
+              <div class="rise relative z-10">
               <img
                 src="./portrait-cutout.webp"
                 alt="Portrait of Ankit Karki"
                 width="529"
                 height="1081"
                 decoding="async"
-                class="relative z-10 w-full max-w-[590px] h-auto max-h-[520px] sm:max-h-[640px] lg:max-h-[760px] object-contain object-bottom hero-cutout-canvas"
+                class="w-full max-w-[640px] h-auto max-h-[420px] sm:max-h-[560px] lg:max-h-[720px] object-contain object-bottom hero-cutout-canvas"
               />
 
-              <!-- Rotating Circular Seal Badge (Bottom-Left Overlap, matching Reference) -->
-              <div
-                aria-hidden="true"
-                class="hidden sm:flex absolute bottom-6 -left-4 z-20 w-24 h-24 rounded-full bg-oxblood-base/85 backdrop-blur-xs border border-champagne-base/40 items-center justify-center shadow-2xl"
-              >
-                <svg viewBox="0 0 100 100" class="w-20 h-20 animate-spin-slow text-champagne-base">
-                  <defs>
-                    <path id="sealCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
-                  </defs>
-                  <text font-size="8.4" font-family="JetBrains Mono, monospace" font-weight="600" fill="currentColor" letter-spacing="2.1">
-                    <textPath href="#sealCircle">
-                      • ANKIT KARKI • CSIT NEPAL
-                    </textPath>
-                  </text>
-                </svg>
-                <span class="absolute font-display font-extrabold text-sm text-champagne-light">✕</span>
+              <img src="./compass.webp" alt="" aria-hidden="true" class="compass-float pointer-events-none select-none absolute -bottom-4 left-1/2 -ml-16 sm:-ml-[72px] w-32 sm:w-36 z-30 drop-shadow-[0_10px_24px_rgba(2,17,27,0.6)]" />
               </div>
+              <img src="./flowers.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-14 w-56 sm:w-72 -rotate-6 opacity-95 z-20 drop-shadow-[0_18px_30px_rgba(2,17,27,0.45)]" />
+              <img src="./hibiscus.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute bottom-0 -right-10 w-36 sm:w-40 rotate-12 opacity-95 z-20 drop-shadow-[0_18px_30px_rgba(2,17,27,0.45)]" />
             </div>
           </div>
 
         <!-- Right Oversized Display Typography (Col 7–12) — Clean Quote + Inverted Name Block -->
-        <div class="lg:col-span-6 flex flex-col justify-center text-left lg:text-right pt-4 pb-14 sm:pb-20 lg:pb-28">
-          <div class="lg:ml-auto">
-            <p class="max-w-md lg:ml-auto text-xs sm:text-sm uppercase tracking-[0.08em] leading-relaxed text-champagne-base/90 font-medium mb-6 sm:mb-8">
-              I'm a first-year B.Sc. CSIT student &amp; creative developer crafting logic, curiosity, and purposeful digital experiences.
+        <div class="order-1 lg:order-2 lg:col-span-7 flex flex-col justify-center text-left lg:text-right pt-2 lg:pt-4 pb-8 sm:pb-14 lg:pb-20">
+          <div class="rise-group lg:ml-auto">
+            <p class="mb-5 sm:mb-6 lg:flex lg:justify-end">
+              <span class="inline-flex items-center gap-2 rounded-full border border-champagne-base/35 bg-oxblood-deep/50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-champagne-light">
+                <span class="w-1.5 h-1.5 rounded-full bg-champagne-base" aria-hidden="true"></span>
+                Aspiring AI Full-Stack Developer
+              </span>
+            </p>
+            <p class="max-w-md lg:ml-auto text-sm sm:text-base leading-relaxed text-champagne-base/90 font-medium mb-5 sm:mb-6">
+              B.Sc. CSIT student in Koshi, Nepal building interactive web experiences with HTML, CSS, JavaScript &amp; C — and learning to make them intelligent with full-stack development and AI.
             </p>
 
             <h1 class="font-display font-extrabold text-5xl sm:text-7xl xl:text-[84px] leading-[0.9] tracking-tight uppercase">
@@ -665,29 +721,23 @@
                   KARKI
                 </span>
               </span>
+              <span class="seal-stamp ml-3 align-top px-1.5 py-1 text-sm" aria-hidden="true">波</span>
             </h1>
 
-            <!-- Smaller Fancy Cursive TBATE Quote Below Name -->
-            <blockquote
-              onclick="cycleTbateQuote()"
-              onkeydown="cycleTbateQuoteKey(event)"
-              role="button"
-              tabindex="0"
-              aria-label="Cycle through favourite quotes"
-              title="Click or press Enter to cycle quotes"
-              class="mt-5 sm:mt-6 max-w-sm lg:ml-auto cursor-pointer group"
-            >
-              <p
-                id="tbate-quote-text"
-                class="font-script text-xl sm:text-2xl leading-snug tracking-wide text-champagne-light/90 group-hover:text-champagne-base transition-colors"
-              >
-                “The past is something to learn from, not to live in—every step forward is a new beginning.”
-              </p>
-              <footer class="mt-1.5 font-mono text-[9px] uppercase tracking-[0.24em] text-champagne-base/65 flex items-center lg:justify-end gap-2">
-                <span class="inline-block w-4 h-px bg-champagne-base/40"></span>
-                <span id="tbate-quote-author">ARTHUR LEYWIN • TBATE</span>
-              </footer>
-            </blockquote>
+            <!-- Primary actions -->
+            <div class="mt-6 sm:mt-7 flex flex-wrap gap-3 lg:justify-end">
+              <button type="button" onclick="sailToWaypoint(2)" class="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-champagne-base text-oxblood-deep font-display font-bold text-xs uppercase tracking-[0.14em] shadow-lg shadow-oxblood-deep/40 hover:bg-champagne-light transition-all duration-300 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
+                See my projects
+                <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+              </button>
+              <button type="button" onclick="sailToWaypoint(4)" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-champagne-base/40 text-champagne-light font-display font-bold text-xs uppercase tracking-[0.14em] hover:bg-champagne-base/10 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
+                Get in touch
+              </button>
+            </div>
+            <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-champagne-base/85">
+              Open to internships &amp; freelance builds — Koshi, Nepal
+            </p>
+
           </div>
         </div>
 
@@ -698,6 +748,8 @@
   <!-- ========================================================================
        3. INTERACTIVE TREASURE-MAP EXPEDITION (WINDING SVG TRAIL + 5 "X" MARKS)
        ======================================================================== -->
+  <div class="seigaiha-divider" aria-hidden="true"></div>
+
   <main id="expedition-map" class="relative z-10 studio-grid-bg">
 
     <!-- Dynamic SVG Trail Overlay (Draws smoothly on scroll down, retracts on scroll up) -->
@@ -706,7 +758,7 @@
       <path
         id="route-guide"
         fill="none"
-        stroke="#EFE198"
+        stroke="#CDE9F5"
         stroke-opacity="0.22"
         stroke-width="2.5"
         stroke-dasharray="7 9"
@@ -716,7 +768,7 @@
       <path
         id="route-active"
         fill="none"
-        stroke="#EFE198"
+        stroke="#CDE9F5"
         stroke-width="3.5"
         stroke-linecap="round"
       />
@@ -741,6 +793,7 @@
       data-waypoint="0"
       data-label="01 // ABOUT ME"
     >
+      <img loading="lazy" src="./flowers.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-6 top-8 w-44 sm:w-60 rotate-6 opacity-90 hidden sm:block" />
       <!-- Subtle Whole-Theme Repeating Typography Pattern Adapted for Champagne Band -->
       <div
         id="band-typo-backdrop"
@@ -794,8 +847,10 @@
           </div>
 
           <!-- Right Unfolding Editorial Card -->
-          <div class="md:col-span-5 pl-12 md:pl-0">
-            <div class="waypoint-card rounded-2xl bg-oxblood-base text-champagne-base p-6 sm:p-8 border border-oxblood-deep">
+          <div class="md:col-span-5 pl-12 md:pl-0 relative">
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+                <div class="tape waypoint-card rounded-2xl bg-oxblood-base text-champagne-base p-6 sm:p-8 border border-oxblood-deep">
+                
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <span class="font-mono text-xs font-semibold text-champagne-muted">01</span>
@@ -808,7 +863,7 @@
                   <span class="font-mono text-xs font-semibold text-champagne-muted">02</span>
                   <h3 class="font-display font-bold text-lg uppercase mt-1">MY APPROACH</h3>
                   <p class="text-xs sm:text-sm text-champagne-base/80 mt-2 leading-relaxed">
-                    I bridge logic and aesthetics—combining C programming fundamentals with modern UI/UX, responsive layouts, and scroll-driven motion.
+                    I bridge logic and aesthetics — combining C programming fundamentals with modern UI/UX and scroll-driven motion, while learning full-stack development and AI to build smarter, complete products.
                   </p>
                 </div>
               </div>
@@ -828,6 +883,32 @@
           </div>
 
         </div>
+
+        <!-- Favourite quotes (click / Enter to cycle) -->
+        <figure class="mt-14 text-center">
+          <blockquote
+            onclick="cycleTbateQuote()"
+            onkeydown="cycleTbateQuoteKey(event)"
+            role="button"
+            tabindex="0"
+            aria-label="Cycle through favourite quotes"
+            title="Click or press Enter to cycle quotes"
+            class="cursor-pointer group max-w-2xl mx-auto"
+          >
+            <p
+              id="tbate-quote-text"
+              class="font-cursive italic text-2xl sm:text-[2rem] leading-snug text-oxblood-base group-hover:text-oxblood-elevated transition-colors"
+            >
+              “The past is something to learn from, not to live in—every step forward is a new beginning.”
+            </p>
+            <footer class="mt-3 font-mono text-[11px] uppercase tracking-[0.24em] text-oxblood-base/60 flex items-center justify-center gap-3">
+              <span class="inline-block w-6 h-px bg-oxblood-base/35" aria-hidden="true"></span>
+              <span id="tbate-quote-author">Arthur Leywin · TBATE</span>
+              <span class="inline-block w-6 h-px bg-oxblood-base/35" aria-hidden="true"></span>
+            </footer>
+          </blockquote>
+          <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.24em] text-oxblood-base/45">A line I carry with me — click to cycle</p>
+        </figure>
       </div>
     </section>
 
@@ -835,16 +916,19 @@
          WAYPOINT 02: BUILT THROUGH EXPERIENCE (BENTO TIMELINE WITH OUTLINED YEARS)
          ====================================================================== -->
     <section
-      class="waypoint-section relative z-20 py-20 sm:py-28 border-b border-champagne-base/15"
+      class="waypoint-section relative z-20 overflow-hidden py-20 sm:py-28 border-b border-champagne-base/15"
       data-waypoint="1"
       data-label="02 // CSIT JOURNEY"
     >
+      <img loading="lazy" src="./foam-chain.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute right-[-36px] top-0 h-full w-auto object-cover opacity-30 hidden lg:block" />
       <div class="max-w-7xl mx-auto px-4 sm:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
           <!-- Left Unfolding Bento Timeline (Matches "BUILT THROUGH EXPERIENCE" in reference) -->
-          <div class="order-2 md:order-1 md:col-span-5 pl-12 md:pl-0">
-            <div class="waypoint-card space-y-4">
+          <div class="order-2 md:order-1 md:col-span-5 pl-12 md:pl-0 relative">
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+                <div class="waypoint-card space-y-4">
+                
               <!-- Milestone 2024 -->
               <div class="rounded-2xl bg-oxblood-card/90 border border-champagne-base/20 p-5 sm:p-6">
                 <div class="flex items-start justify-between gap-2">
@@ -887,7 +971,7 @@
                       BUILDING WITH PURPOSE
                     </h3>
                     <p class="text-xs text-champagne-base/75 mt-1.5 leading-relaxed">
-                      Crafting interactive web applications, Spline 3D integrations, and algorithmic problem-solving projects.
+                      Crafting interactive web applications, exploring Spline 3D, and learning full-stack development with AI integrations.
                     </p>
                   </div>
                   <span class="font-display font-extrabold text-3xl sm:text-4xl year-outline-gold select-none">
@@ -972,18 +1056,22 @@
           </div>
 
           <!-- Right Unfolding Project Cards -->
-          <div class="md:col-span-5 pl-12 md:pl-0">
-            <div class="waypoint-card rounded-2xl bg-oxblood-card border border-champagne-base/25 p-4 sm:p-5">
+          <div class="md:col-span-5 pl-12 md:pl-0 relative">
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+                <div class="waypoint-card rounded-2xl bg-oxblood-card border border-champagne-base/40 p-4 sm:p-5">
+                <span class="seal-stamp absolute -top-2.5 -left-2.5 px-1.5 py-1 text-[11px] z-[6]" aria-hidden="true">波</span>
+                
               <div class="flex items-center justify-between gap-3 px-1 pb-3">
-                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne-muted">04 Projects</span>
-                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne-base/50">Scroll ↓</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-muted">04 Projects</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-base/50">Scroll ↓</span>
               </div>
               <div class="projects-scroll space-y-3 max-h-[440px] sm:max-h-[480px] overflow-y-auto pr-1.5" tabindex="0" aria-label="Projects list — scroll to browse">
               <!-- Project 01 -->
-              <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <a href="https://shin-home.github.io" target="_blank" rel="noreferrer" aria-label="Open the live Treasure-Map Portfolio (new tab)" class="block p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 01 // WEB &amp; MOTION</span>
-                  <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform">↗</span>
+                  <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">↗</span>
+                  
                 </div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-1">
                   Interactive Treasure-Map Portfolio
@@ -996,13 +1084,13 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Tailwind</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">rAF Physics</span>
                 </div>
-              </div>
+              </a>
 
               <!-- Project 02 -->
               <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 02 // CSIT LAB</span>
-                  <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform">↗</span>
+                  
                 </div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-1">
                   C Programming &amp; Control-Flow Suite
@@ -1020,7 +1108,7 @@
               <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 03 // 3D INTERACTIVE</span>
-                  <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform">↗</span>
+                  
                 </div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-1">
                   Spline 3D &amp; OpenCode Web Experiment
@@ -1031,10 +1119,11 @@
               </div>
 
               <!-- Project 04 -->
-              <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <a href="https://github.com/Shin-home/nimantrana" target="_blank" rel="noreferrer" aria-label="DigiNimantrana on GitHub (new tab)" class="block p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 04 // WEB APP</span>
-                  <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform">↗</span>
+                  <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">↗</span>
+                  
                 </div>
                 <img src="./project-diginimantrana.webp" alt="DigiNimantrana website preview showing Nepali digital wedding invitations on desktop and mobile" class="mt-2.5 w-full h-24 object-cover object-[center_20%] rounded-lg border border-champagne-base/15" loading="lazy" />
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
@@ -1048,7 +1137,7 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">UI Design</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Motion</span>
                 </div>
-              </div>
+              </a>
               </div>
             </div>
           </div>
@@ -1069,8 +1158,10 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
           <!-- Left Unfolding Arsenal & Hobbies Card -->
-          <div class="order-2 md:order-1 md:col-span-5 pl-12 md:pl-0">
-            <div class="waypoint-card rounded-2xl bg-champagne-base text-oxblood-base p-6 sm:p-8 shadow-xl">
+          <div class="order-2 md:order-1 md:col-span-5 pl-12 md:pl-0 relative">
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+                <div class="tape tape-dark waypoint-card rounded-2xl bg-champagne-base text-oxblood-base p-6 sm:p-8 shadow-xl">
+                
               <div class="flex items-center justify-between border-b border-oxblood-base/15 pb-3 mb-5">
                 <span class="font-mono text-xs font-bold uppercase tracking-wider">TECHNICAL STACK</span>
                 <span class="font-mono text-xs text-oxblood-base/70">04 // ARSENAL</span>
@@ -1088,6 +1179,14 @@
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-oxblood-base text-champagne-base font-mono text-xs font-medium flex items-center justify-between">
                   <span>JavaScript ES6+</span>
+                  <span class="text-champagne-muted">●</span>
+                </div>
+                <div class="px-3.5 py-2.5 rounded-xl bg-oxblood-base text-champagne-base font-mono text-xs font-medium flex items-center justify-between">
+                  <span>Python (Learning)</span>
+                  <span class="text-champagne-muted">●</span>
+                </div>
+                <div class="px-3.5 py-2.5 rounded-xl bg-oxblood-base text-champagne-base font-mono text-xs font-medium flex items-center justify-between">
+                  <span>AI &amp; ML (Learning)</span>
                   <span class="text-champagne-muted">●</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-oxblood-base text-champagne-base font-mono text-xs font-medium flex items-center justify-between">
@@ -1197,7 +1296,7 @@
                 ✉
               </span>
               <div class="text-left">
-                <span class="block font-mono text-[10px] uppercase text-champagne-base/65">DIRECT DISPATCH</span>
+                <span class="block font-mono text-[11px] uppercase text-champagne-base/85">DIRECT DISPATCH</span>
                 <span class="flex items-center gap-2">
                   <a
                     href="mailto:ankit@karki-ankit.com.np"
@@ -1210,7 +1309,7 @@
                     onclick="copyEmail()"
                     aria-label="Copy email address"
                     title="Copy email address"
-                    class="px-2 py-0.5 rounded-full border border-champagne-base/40 font-mono text-[10px] uppercase tracking-wider text-champagne-base hover:bg-champagne-base hover:text-oxblood-base transition-colors cursor-pointer"
+                    class="px-2 py-0.5 rounded-full border border-champagne-base/40 font-mono text-[11px] uppercase tracking-wider text-champagne-base hover:bg-champagne-base hover:text-oxblood-base transition-colors cursor-pointer"
                   >
                     Copy
                   </button>
@@ -1236,8 +1335,11 @@
           </div>
 
           <!-- Right Unfolding Minimal Editorial Contact Form -->
-          <div class="md:col-span-5 pl-12 md:pl-0">
-            <div class="waypoint-card rounded-2xl bg-oxblood-deep/95 border border-champagne-base/30 p-6 sm:p-8">
+          <div class="md:col-span-5 pl-12 md:pl-0 relative">
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+                <div class="waypoint-card rounded-2xl bg-oxblood-deep/95 border border-champagne-base/30 p-6 sm:p-8">
+                <span class="seal-stamp absolute -top-2.5 -left-2.5 px-1.5 py-1 text-[11px] z-[6]" aria-hidden="true">波</span>
+                
               <form onsubmit="handleContactSubmit(event)" class="space-y-5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
@@ -1249,7 +1351,7 @@
                       type="text"
                       required
                       placeholder="Your Name"
-                      class="editorial-input w-full py-2 text-sm text-champagne-light placeholder:text-champagne-base/35"
+                      class="editorial-input w-full py-2 text-sm text-champagne-light placeholder:text-champagne-base/60"
                     />
                   </div>
                   <div>
@@ -1261,7 +1363,7 @@
                       type="email"
                       required
                       placeholder="you@example.com"
-                      class="editorial-input w-full py-2 text-sm text-champagne-light placeholder:text-champagne-base/35"
+                      class="editorial-input w-full py-2 text-sm text-champagne-light placeholder:text-champagne-base/60"
                     />
                   </div>
                 </div>
@@ -1275,6 +1377,7 @@
                     class="editorial-input w-full py-2 text-sm text-champagne-light bg-oxblood-deep"
                   >
                     <option value="Web Development">Web Design &amp; Development</option>
+                    <option value="AI Full-Stack Project">AI Full-Stack Development</option>
                     <option value="CSIT Collaboration">CSIT Project / Hackathon Collab</option>
                     <option value="3D / UI Prototype">Spline 3D / UI Prototype</option>
                     <option value="General Hello">Just Saying Hello</option>
@@ -1290,7 +1393,7 @@
                     rows="2"
                     required
                     placeholder="Type here..."
-                    class="editorial-input w-full py-2 text-sm text-champagne-light placeholder:text-champagne-base/35 resize-none"
+                    class="editorial-input w-full py-2 text-sm text-champagne-light placeholder:text-champagne-base/60 resize-none"
                   ></textarea>
                 </div>
 
@@ -1324,8 +1427,11 @@
   <!-- ========================================================================
        4. CLOSING CHAMPAGNE-FRAMED EDITORIAL FOOTER (MATCHES REFERENCE FOOTER)
        ======================================================================== -->
+  <div class="seigaiha-divider" aria-hidden="true"></div>
+
   <footer class="relative z-20 bg-champagne-base p-4 sm:p-8 text-champagne-base">
-    <div class="max-w-7xl mx-auto rounded-2xl bg-oxblood-base px-6 py-12 sm:px-12 sm:py-16 shadow-2xl">
+    <div class="relative overflow-hidden max-w-7xl mx-auto rounded-2xl bg-oxblood-base px-6 py-12 sm:px-12 sm:py-16 shadow-2xl">
+      <img loading="lazy" src="./tentacles.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-6 w-56 sm:w-72 opacity-40" />
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight leading-tight text-champagne-base">
           LET'S BRING IDEAS TO LIFE
@@ -1346,9 +1452,9 @@
       </div>
 
       <!-- 3-Column Footer Directory -->
-      <div class="mt-14 pt-10 border-t border-champagne-base/15 grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs">
+      <div class="relative z-10 mt-14 pt-10 border-t border-champagne-base/15 grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs">
         <div>
-          <span class="block font-mono text-[10px] uppercase tracking-widest text-champagne-base/55 mb-3">QUICK LINKS</span>
+          <span class="block font-mono text-[11px] uppercase tracking-widest text-champagne-base/55 mb-3">QUICK LINKS</span>
           <ul class="space-y-2 font-semibold uppercase tracking-wider">
             <li><a href="#hero" class="hover:text-champagne-light transition-colors">Home</a></li>
             <li><button onclick="sailToWaypoint(0)" class="hover:text-champagne-light transition-colors uppercase tracking-wider">About Me</button></li>
@@ -1358,7 +1464,7 @@
         </div>
 
         <div class="sm:text-center">
-          <span class="block font-mono text-[10px] uppercase tracking-widest text-champagne-base/55 mb-3">FOCUS AREAS</span>
+          <span class="block font-mono text-[11px] uppercase tracking-widest text-champagne-base/55 mb-3">FOCUS AREAS</span>
           <ul class="space-y-2 font-semibold uppercase tracking-wider">
             <li>Web Design &amp; UI</li>
             <li>Frontend Engineering</li>
@@ -1368,17 +1474,15 @@
         </div>
 
         <div class="sm:text-right">
-          <span class="block font-mono text-[10px] uppercase tracking-widest text-champagne-base/55 mb-3">SOCIAL LINKS</span>
+          <span class="block font-mono text-[11px] uppercase tracking-widest text-champagne-base/55 mb-3">SOCIAL LINKS</span>
           <ul class="space-y-2 font-semibold uppercase tracking-wider">
             <li><a href="https://github.com/Shin-home" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">GitHub</a></li>
-            <li><span class="opacity-60 cursor-not-allowed" title="Profile link coming soon">LinkedIn</span></li>
-            <li><span class="opacity-60 cursor-not-allowed" title="Profile link coming soon">X / Twitter</span></li>
-            <li><span class="opacity-60 cursor-not-allowed" title="Profile link coming soon">Instagram</span></li>
+            <li><a href="mailto:ankit@karki-ankit.com.np" class="hover:text-champagne-light transition-colors">Email</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="mt-10 pt-6 border-t border-champagne-base/15 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-champagne-base/60">
+      <div class="relative z-10 mt-10 pt-6 border-t border-champagne-base/15 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-champagne-base/80 [text-shadow:0_1px_10px_rgba(4,28,44,0.95)]">
         <span>© 2026 ANKIT KARKI. ALL RIGHTS RESERVED.</span>
         <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hover:text-champagne-base transition-colors uppercase cursor-pointer">
           BACK TO TOP ↑
@@ -1390,50 +1494,32 @@
   <!-- ========================================================================
        5. FLOATING COMPASS PROGRESS & STUDIO TOOLS DOCK (BOTTOM-LEFT)
        ======================================================================== -->
-  <div class="fixed bottom-4 left-4 z-40 hidden sm:flex items-center gap-2">
+  <div id="hud-dock" class="fixed bottom-4 left-4 z-40 hidden sm:flex items-center gap-2">
     <div class="flex items-center gap-3 bg-oxblood-deep/92 backdrop-blur-md border border-champagne-base/25 rounded-full px-4 py-2 shadow-2xl">
       <svg id="mini-compass" class="w-4 h-4 text-champagne-base transition-transform duration-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="9" />
         <polygon points="12,5 14.5,12 12,10.5 9.5,12" fill="currentColor" stroke="none" />
       </svg>
-      <span id="hud-waypoint-label" class="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne-base/90">
+      <span id="hud-waypoint-label" class="font-mono text-[11px] uppercase tracking-[0.16em] text-champagne-base/90">
         READY TO CHART
       </span>
-      <span id="hud-pct" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-champagne-base text-oxblood-base">
+      <span id="hud-pct" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-champagne-base text-oxblood-base">
         0%
       </span>
     </div>
 
     <!-- Compact Subtle Studio Utility Controls (Relocated from Top Bar for Cleaner Header) -->
     <div class="flex items-center gap-1 bg-oxblood-deep/90 backdrop-blur-md border border-champagne-base/20 rounded-full p-1 shadow-xl">
-      <button
-        type="button"
-        onclick="cycleTypoBackdrop()"
-        title="Switch repeating background text"
-        class="px-2.5 py-1 rounded-full text-champagne-base/80 hover:bg-champagne-base/15 hover:text-champagne-light font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
-      >
-        BG: <span id="typo-mode-label" class="font-semibold text-champagne-light">CSIT</span>
-      </button>
-      <span class="w-px h-3 bg-champagne-base/20"></span>
-      <button
+            <button
         id="btn-expand-all"
         type="button"
         onclick="toggleAllWaypoints()"
         title="Toggle all waypoint cards"
-        class="px-2.5 py-1 rounded-full text-champagne-base/80 hover:bg-champagne-base/15 hover:text-champagne-light font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
+        class="px-2.5 py-1 rounded-full text-champagne-base/80 hover:bg-champagne-base/15 hover:text-champagne-light font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
       >
         Expand All
       </button>
-      <span class="w-px h-3 bg-champagne-base/20"></span>
-      <button
-        type="button"
-        onclick="replayIntro()"
-        title="Replay sailing boat intro & mask reveal"
-        class="px-2.5 py-1 rounded-full text-champagne-base/80 hover:bg-champagne-base/15 hover:text-champagne-light font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
-      >
-        ↻ Intro
-      </button>
-    </div>
+          </div>
   </div>
 
   <!-- Non-Blocking Toast Notification -->
@@ -1452,6 +1538,7 @@
        ======================================================================== -->
   <script>
     const expeditionMap = document.getElementById('expedition-map');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const routeGuide = document.getElementById('route-guide');
     const routeActive = document.getElementById('route-active');
     const navigatorCursor = document.getElementById('navigator-cursor');
@@ -1466,6 +1553,7 @@
     let nodeLengths = [];
     let nodePoints = [];
     let currentLen = 0;
+    let lastWrittenLen = -1;
     let targetLen = 0;
     let prevScrollY = window.scrollY;
     let compassRotation = 0;
@@ -1589,10 +1677,15 @@
      * 60fps animation loop: smoothly advances trail on scroll down and retracts on scroll up.
      */
     function animateTrail() {
-      currentLen += (targetLen - currentLen) * 0.14;
+      currentLen += (targetLen - currentLen) * (prefersReducedMotion ? 1 : 0.14);
       if (Math.abs(targetLen - currentLen) < 0.25) {
         currentLen = targetLen;
       }
+      if (Math.abs(currentLen - lastWrittenLen) < 0.05 && lastWrittenLen >= 0) {
+        requestAnimationFrame(animateTrail);
+        return;
+      }
+      lastWrittenLen = currentLen;
 
       if (totalRouteLen > 0) {
         const dashOffset = Math.max(0, totalRouteLen - currentLen);
@@ -1712,47 +1805,11 @@
     }
 
     // Toggle repeating typographic background between CSIT (role) and ANKIT (name)
-    const typoWords = ['CSIT', 'ANKIT', 'DEV'];
-    let typoWordIdx = 0;
-
-    function buildTypoRows(word, rowCount, repeatsPerRow, isOxbloodVariant = false) {
-      const solidClass = isOxbloodVariant ? 'typo-wall-solid-oxblood' : 'typo-wall-solid';
-      const strokeClass = isOxbloodVariant ? 'typo-wall-stroke-oxblood' : 'typo-wall-stroke';
-      let html = '';
-      for (let r = 0; r < rowCount; r++) {
-        const solidPos = r % repeatsPerRow;
-        let rowInner = '';
-        for (let c = 0; c < repeatsPerRow; c++) {
-          rowInner += c === solidPos
-            ? `<span class="${solidClass}">${word}</span>`
-            : `<span class="${strokeClass}">${word}</span>`;
-        }
-        html += `<div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">${rowInner}</div>`;
-      }
-      return html;
-    }
-
-    function cycleTypoBackdrop() {
-      typoWordIdx = (typoWordIdx + 1) % typoWords.length;
-      const word = typoWords[typoWordIdx];
-      const themeWall = document.getElementById('theme-typo-backdrop');
-      const bandWall = document.getElementById('band-typo-backdrop');
-      const modeLabel = document.getElementById('typo-mode-label');
-
-      if (themeWall) themeWall.innerHTML = buildTypoRows(word, 9, 6, false);
-      if (bandWall) bandWall.innerHTML = buildTypoRows(word, 4, 6, true);
-      if (modeLabel) modeLabel.textContent = word;
-      showToast(`Backdrop switched to "${word}"`);
-    }
-
-    // =========================================================================
-    // PROFESSIONAL PRELOADER & SLOW CIRCULAR IRIS MASK REVEAL CHOREOGRAPHY
     // =========================================================================
     let preloaderRunning = false;
 
     function runIntroPreloader() {
       if (preloaderRunning) return;
-      preloaderRunning = true;
 
       const preloader = document.getElementById('intro-preloader');
       const medallion = document.getElementById('preloader-medallion');
@@ -1763,100 +1820,89 @@
 
       if (!preloader || !irisHole) {
         document.body.classList.remove('preloader-active', 'overflow-hidden');
-        preloaderRunning = false;
         return;
       }
 
-      const arcCircumference = 540.35;
-      const loadDuration = 900; // Clean voyage loop duration (ms)
-      const maskDuration = 950; // Iris mask reveal (ms)
+      // Returning visitors (same browser) and reduced-motion users skip instantly.
+      let seen = false;
+      try { seen = !!window.localStorage.getItem('ak-wave-seen'); } catch (e) { /* ignore */ }
+      if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        preloader.classList.add('hidden', 'pointer-events-none');
+        document.body.classList.remove('preloader-active', 'overflow-hidden');
+        return;
+      }
 
-      // Reset initial states cleanly (also supports replay)
-      preloader.classList.remove('hidden', 'pointer-events-none');
+      preloaderRunning = true;
+      let finished = false;
+      let timer = null;
+
+      const finishNow = () => {
+        if (finished) return;
+        finished = true;
+        if (timer) clearInterval(timer);
+        try { window.localStorage.setItem('ak-wave-seen', '1'); } catch (e) { /* ignore */ }
+        const maxR = Math.hypot(window.innerWidth, window.innerHeight) * 0.78;
+        irisHole.setAttribute('r', maxR.toFixed(1));
+        irisRim.setAttribute('r', maxR.toFixed(1));
+        preloader.style.transition = 'opacity 0.35s ease';
+        preloader.style.opacity = '0';
+        document.body.classList.remove('preloader-active');
+        setTimeout(() => {
+          preloader.classList.add('hidden', 'pointer-events-none');
+          preloader.style.opacity = '';
+          document.body.classList.remove('overflow-hidden');
+          preloaderRunning = false;
+        }, 380);
+      };
+
+      // Click / tap / any key skips; a hard fallback guarantees the page always unlocks.
+      const fallbackTimer = setTimeout(finishNow, 4500);
+      const skip = () => { clearTimeout(fallbackTimer); finishNow(); };
+      preloader.addEventListener('pointerdown', skip, { once: true });
+      window.addEventListener('keydown', skip, { once: true });
+
+      // Reset for a clean run (also supports replay).
+      const arcCircumference = 540.35;
+      const loadDuration = 1300;
+      const maskDuration = 1500;
+      preloader.classList.remove('hidden', 'pointer-events-none', 'wave-exit', 'wave-sink');
+      preloader.style.opacity = '';
       document.body.classList.add('preloader-active', 'overflow-hidden');
-      medallion.style.opacity = '1';
-      medallion.style.transform = 'scale(1)';
+      if (medallion) { medallion.style.opacity = '1'; medallion.style.transform = 'scale(1)'; }
       irisHole.setAttribute('r', '0');
       irisRim.setAttribute('r', '0');
       irisRim.setAttribute('stroke-opacity', '0');
-      if (progressArc) progressArc.style.strokeDashoffset = `${arcCircumference}`;
+      if (progressArc) progressArc.style.strokeDashoffset = String(arcCircumference);
       if (pctText) pctText.textContent = '00%';
 
-      // Reduced motion: skip the intro entirely.
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        preloader.classList.add('hidden', 'pointer-events-none');
-        document.body.classList.remove('preloader-active', 'overflow-hidden');
-        preloaderRunning = false;
-        return;
-      }
-
-      // Click / tap / any key skips; a hard fallback guarantees the page always unlocks.
-      const skipIntro = () => {
-        preloader.classList.add('hidden', 'pointer-events-none');
-        document.body.classList.remove('preloader-active', 'overflow-hidden');
-        preloaderRunning = false;
-      };
-      const fallbackTimer = setTimeout(skipIntro, 4000);
-      preloader.addEventListener('pointerdown', () => { clearTimeout(fallbackTimer); skipIntro(); }, { once: true });
-      window.addEventListener('keydown', () => { clearTimeout(fallbackTimer); skipIntro(); }, { once: true });
-
-      const startTime = performance.now();
-
-      function stepLoad(now) {
-        const rawT = Math.min(1, (now - startTime) / loadDuration);
-        // Smooth easeInOutCubic progress curve
-        const eased = rawT < 0.5
-          ? 4 * rawT * rawT * rawT
-          : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
-
-        const pct = Math.round(eased * 100);
-        if (pctText) pctText.textContent = String(pct).padStart(2, '0') + '%';
-        if (progressArc) {
-          progressArc.style.strokeDashoffset = `${(arcCircumference * (1 - eased)).toFixed(2)}`;
-        }
-
-        if (rawT < 1) {
-          requestAnimationFrame(stepLoad);
+      let phase = 'load';
+      let phaseStart = performance.now();
+      const step = () => {
+        if (finished) return;
+        const now = performance.now();
+        const dur = phase === 'load' ? loadDuration : maskDuration;
+        const rawT = Math.min(1, (now - phaseStart) / dur);
+        if (phase === 'load') {
+          const eased = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+          if (pctText) pctText.textContent = String(Math.round(eased * 100)).padStart(2, '0') + '%';
+          if (progressArc) progressArc.style.strokeDashoffset = String(arcCircumference * (1 - eased));
+          if (rawT >= 1) {
+            phase = 'mask';
+            phaseStart = now;
+            if (medallion) { medallion.style.opacity = '0'; medallion.style.transform = 'scale(0.94)'; }
+            document.body.classList.remove('preloader-active');
+          }
         } else {
-          // Gentle pause at 100%, fade the boat circle out, then slowly expand the mask
-          setTimeout(() => {
-            medallion.style.opacity = '0';
-            medallion.style.transform = 'scale(0.94)';
-
-            setTimeout(() => {
-              const maxRadius = Math.hypot(window.innerWidth, window.innerHeight) * 0.78;
-              const revealStart = performance.now();
-              document.body.classList.remove('preloader-active');
-
-              function stepMaskReveal(ts) {
-                const t = Math.min(1, (ts - revealStart) / maskDuration);
-                // Smooth easeInOutQuart curve for a slow, deliberate editorial unveil
-                const maskEase = t < 0.5
-                  ? 8 * t * t * t * t
-                  : 1 - Math.pow(-2 * t + 2, 4) / 2;
-
-                const r = maskEase * maxRadius;
-                irisHole.setAttribute('r', r.toFixed(1));
-                irisRim.setAttribute('r', r.toFixed(1));
-                irisRim.setAttribute('stroke-opacity', (Math.sin(t * Math.PI) * 0.6).toFixed(3));
-
-                if (t < 1) {
-                  requestAnimationFrame(stepMaskReveal);
-                } else {
-                  preloader.classList.add('hidden', 'pointer-events-none');
-                  document.body.classList.remove('overflow-hidden');
-                  clearTimeout(fallbackTimer);
-                  preloaderRunning = false;
-                }
-              }
-
-              requestAnimationFrame(stepMaskReveal);
-            }, 100);
-          }, 60);
+          const maxRadius = Math.hypot(window.innerWidth, window.innerHeight) * 0.78;
+          const maskEase = rawT < 0.5 ? 8 * rawT * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 4) / 2;
+          irisHole.setAttribute('r', (maskEase * maxRadius).toFixed(1));
+          irisRim.setAttribute('r', (maskEase * maxRadius).toFixed(1));
+          irisRim.setAttribute('stroke-opacity', (Math.sin(rawT * Math.PI) * 0.6).toFixed(3));
+          if (rawT >= 1) { clearTimeout(fallbackTimer); finishNow(); }
         }
-      }
-
-      requestAnimationFrame(stepLoad);
+      };
+      timer = setInterval(step, 33);
+      step();
     }
 
     function replayIntro() {
@@ -1866,7 +1912,14 @@
 
     // =========================================================================
     // TBATE QUOTE CYCLER
-    // =========================================================================
+    const hudDock = document.getElementById('hud-dock');
+    const footerEl = document.querySelector('footer');
+    if (hudDock && footerEl && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => hudDock.classList.toggle('hud-hidden', entry.isIntersecting));
+      }, { threshold: 0.08 }).observe(footerEl);
+    }
+
     const tbateQuotes = [
       {
         text: '“The past is something to learn from, not to live in—every step forward is a new beginning.”',
