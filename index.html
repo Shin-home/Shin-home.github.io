@@ -210,6 +210,20 @@
       border-bottom-color: #efe198;
     }
 
+    /* Compact scrollable projects panel */
+    .projects-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(239, 225, 152, 0.35) transparent;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
+    }
+    .projects-scroll::-webkit-scrollbar { width: 6px; }
+    .projects-scroll::-webkit-scrollbar-thumb { background: rgba(239, 225, 152, 0.35); border-radius: 9999px; }
+    .projects-scroll::-webkit-scrollbar-thumb:hover { background: rgba(239, 225, 152, 0.6); }
+    .projects-scroll::-webkit-scrollbar-track { background: transparent; }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 9px;
@@ -959,20 +973,25 @@
 
           <!-- Right Unfolding Project Cards -->
           <div class="md:col-span-5 pl-12 md:pl-0">
-            <div class="waypoint-card rounded-2xl bg-oxblood-card border border-champagne-base/25 p-6 sm:p-7 space-y-4">
+            <div class="waypoint-card rounded-2xl bg-oxblood-card border border-champagne-base/25 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-3 px-1 pb-3">
+                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne-muted">04 Projects</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne-base/50">Scroll ↓</span>
+              </div>
+              <div class="projects-scroll space-y-3 max-h-[440px] sm:max-h-[480px] overflow-y-auto pr-1.5" tabindex="0" aria-label="Projects list — scroll to browse">
               <!-- Project 01 -->
-              <div class="p-4 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 01 // WEB &amp; MOTION</span>
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform">↗</span>
                 </div>
-                <h3 class="font-display font-bold text-base sm:text-lg text-champagne-base mt-1">
+                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-1">
                   Interactive Treasure-Map Portfolio
                 </h3>
                 <p class="text-xs sm:text-sm text-champagne-base/75 mt-1.5 leading-relaxed">
                   Scroll-choreographed SVG waypoint engine with reversible card reveals, built with semantic HTML, Tailwind CSS, and vanilla JS.
                 </p>
-                <div class="mt-3 flex flex-wrap gap-1.5">
+                <div class="mt-2 flex flex-wrap gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">SVG Path</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Tailwind</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">rAF Physics</span>
@@ -980,30 +999,30 @@
               </div>
 
               <!-- Project 02 -->
-              <div class="p-4 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 02 // CSIT LAB</span>
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform">↗</span>
                 </div>
-                <h3 class="font-display font-bold text-base sm:text-lg text-champagne-base mt-1">
+                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-1">
                   C Programming &amp; Control-Flow Suite
                 </h3>
                 <p class="text-xs sm:text-sm text-champagne-base/75 mt-1.5 leading-relaxed">
                   Modular CLI utilities exploring pointers, file handling, matrix operations, and structured algorithms from 1st-year coursework.
                 </p>
-                <div class="mt-3 flex flex-wrap gap-1.5">
+                <div class="mt-2 flex flex-wrap gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">C99 / GCC</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Algorithms</span>
                 </div>
               </div>
 
               <!-- Project 03 -->
-              <div class="p-4 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 03 // 3D INTERACTIVE</span>
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform">↗</span>
                 </div>
-                <h3 class="font-display font-bold text-base sm:text-lg text-champagne-base mt-1">
+                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-1">
                   Spline 3D &amp; OpenCode Web Experiment
                 </h3>
                 <p class="text-xs sm:text-sm text-champagne-base/75 mt-1.5 leading-relaxed">
@@ -1012,23 +1031,24 @@
               </div>
 
               <!-- Project 04 -->
-              <div class="p-4 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 04 // WEB APP</span>
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform">↗</span>
                 </div>
-                <img src="./project-diginimantrana.webp" alt="DigiNimantrana website preview showing Nepali digital wedding invitations on desktop and mobile" class="mt-3 w-full h-36 object-cover object-[center_20%] rounded-lg border border-champagne-base/15" loading="lazy" />
-                <h3 class="font-display font-bold text-base sm:text-lg text-champagne-base mt-3">
+                <img src="./project-diginimantrana.webp" alt="DigiNimantrana website preview showing Nepali digital wedding invitations on desktop and mobile" class="mt-2.5 w-full h-24 object-cover object-[center_20%] rounded-lg border border-champagne-base/15" loading="lazy" />
+                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   DigiNimantrana
                 </h3>
                 <p class="text-xs sm:text-sm text-champagne-base/75 mt-1.5 leading-relaxed">
                   Animated Nepali wedding invitations that open like a sealed gift — complete with music, photos, QR RSVP and WhatsApp delivery.
                 </p>
-                <div class="mt-3 flex flex-wrap gap-1.5">
+                <div class="mt-2 flex flex-wrap gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Web App</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">UI Design</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Motion</span>
                 </div>
+              </div>
               </div>
             </div>
           </div>
