@@ -1413,6 +1413,7 @@
 
     let totalRouteLen = 0;
     let nodeLengths = [];
+    let nodePoints = [];
     let currentLen = 0;
     let targetLen = 0;
     let prevScrollY = window.scrollY;
@@ -1463,6 +1464,7 @@
         routeActive.style.strokeDasharray = `${totalRouteLen}`;
 
         nodeLengths = coords.map((pt) => mapPointToPathLength(routeActive, pt, totalRouteLen));
+        nodePoints = coords;
 
         onScrollUpdate();
         currentLen = targetLen;
@@ -1489,10 +1491,35 @@
     function onScrollUpdate() {
       const mapRect = expeditionMap.getBoundingClientRect();
       const focusLine = window.innerHeight * 0.56;
-      const traveled = focusLine - mapRect.top;
-      const ratio = Math.max(0, Math.min(1, traveled / Math.max(1, mapRect.height - 80)));
+      const focusY = focusLine - mapRect.top; // focus line in map-relative Y
 
-      targetLen = ratio * totalRouteLen;
+      // Map the focus line's Y to a path length by interpolating between
+      // waypoint coordinates. (The old height-ratio method undershot on
+      // mobile, where the stacked layout makes path length != map height.)
+      let len = 0;
+      if (nodePoints.length && totalRouteLen > 0) {
+        const lastIdx = nodePoints.length - 1;
+        if (focusY <= nodePoints[0].y) {
+          len = nodeLengths[0] * Math.max(0, focusY) / Math.max(1, nodePoints[0].y);
+        } else if (focusY >= nodePoints[lastIdx].y) {
+          const prev = nodePoints[Math.max(0, lastIdx - 1)];
+          const slope = (nodeLengths[lastIdx] - nodeLengths[Math.max(0, lastIdx - 1)]) / Math.max(1, nodePoints[lastIdx].y - prev.y);
+          len = nodeLengths[lastIdx] + (focusY - nodePoints[lastIdx].y) * (slope || 1);
+        } else {
+          for (let i = 0; i < lastIdx; i++) {
+            if (focusY >= nodePoints[i].y && focusY <= nodePoints[i + 1].y) {
+              const span = Math.max(1, nodePoints[i + 1].y - nodePoints[i].y);
+              const f = (focusY - nodePoints[i].y) / span;
+              len = nodeLengths[i] + f * (nodeLengths[i + 1] - nodeLengths[i]);
+              break;
+            }
+          }
+        }
+      } else {
+        const traveled = focusLine - mapRect.top;
+        len = Math.max(0, Math.min(1, traveled / Math.max(1, mapRect.height - 80))) * totalRouteLen;
+      }
+      targetLen = Math.max(0, Math.min(totalRouteLen, len));
 
       // Rotate mini compass proportionally to scroll delta (forward & backward)
       const delta = window.scrollY - prevScrollY;
@@ -1502,7 +1529,8 @@
         miniCompass.style.transform = `rotate(${compassRotation.toFixed(1)}deg)`;
       }
       if (hudPct) {
-        hudPct.textContent = `${Math.round(ratio * 100)}%`;
+        const pct = totalRouteLen > 0 ? Math.round((targetLen / totalRouteLen) * 100) : 0;
+        hudPct.textContent = `${pct}%`;
       }
     }
 
