@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ankit Karki — CSIT Student & Creative Developer</title>
+  <meta name="description" content="Portfolio of Ankit Karki, a first-year B.Sc. CSIT student and creative developer in Nepal crafting interactive web experiences with HTML, CSS, JavaScript and C." />
+  <meta name="theme-color" content="#38090C" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ankit Karki — CSIT Student & Creative Developer" />
+  <meta property="og:description" content="Interactive treasure-map portfolio: CSIT journey, projects, skills and contact. Built with HTML, Tailwind CSS and vanilla JavaScript." />
+  <meta property="og:image" content="./og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ankit Karki — CSIT Student & Creative Developer" />
+  <meta name="twitter:description" content="Interactive treasure-map portfolio: CSIT journey, projects, skills and contact." />
+  <meta name="twitter:image" content="./og-image.jpg" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -281,6 +292,25 @@
       transform: scaleX(1);
       transform-origin: left;
     }
+
+    /* Visible keyboard focus everywhere */
+    :focus-visible {
+      outline: 2px solid #EFE198;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Slightly larger card body text on small screens */
+    @media (max-width: 640px) {
+      .waypoint-card p { font-size: 13px; }
+    }
+
+    /* Respect reduced-motion settings */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .animate-spin-slow { animation: none; }
+      .waypoint-active .x-node-pulse { animation: none; }
+    }
   </style>
 </head>
 <body class="preloader-active overflow-hidden antialiased selection:bg-champagne-base selection:text-oxblood-base">
@@ -446,7 +476,7 @@
   <div
     id="theme-typo-backdrop"
     aria-hidden="true"
-    class="pointer-events-none select-none fixed inset-0 z-0 overflow-hidden flex flex-col justify-between py-4 -rotate-6 scale-110 opacity-35"
+    class="pointer-events-none select-none fixed inset-0 z-0 overflow-hidden flex flex-col justify-between py-4 -rotate-6 scale-110 opacity-[0.18]"
   >
     <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
       <span class="typo-wall-solid">CSIT</span><span class="typo-wall-stroke">CSITCSITCSITCSITCSIT</span>
@@ -541,6 +571,15 @@
         </div>
       </header>
 
+      <!-- Mobile section jump row (the desktop nav is hidden on small screens) -->
+      <nav aria-label="Sections" class="md:hidden relative z-20 flex gap-2 overflow-x-auto px-5 pb-4 pt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne-base/85">
+        <button type="button" onclick="sailToWaypoint(0)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">About</button>
+        <button type="button" onclick="sailToWaypoint(1)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Journey</button>
+        <button type="button" onclick="sailToWaypoint(2)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Projects</button>
+        <button type="button" onclick="sailToWaypoint(3)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Arsenal</button>
+        <button type="button" onclick="sailToWaypoint(4)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Contact</button>
+      </nav>
+
       <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-2 pb-0 sm:pt-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
 
@@ -548,10 +587,10 @@
           <div class="lg:col-span-6 flex items-end gap-4 sm:gap-6 relative">
             <!-- Vertical Social Links (GH, IN, X, IG) -->
             <div class="flex flex-col items-center gap-5 pb-28 sm:pb-36 text-[10px] font-mono font-semibold tracking-[0.22em] text-champagne-base/75 z-20">
-              <a href="https://github.com" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">GH</a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">IN</a>
-              <a href="https://x.com" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">X</a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">IG</a>
+              <a href="https://github.com/Shin-home" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">GH</a>
+              <span class="opacity-40 cursor-not-allowed" title="Profile link coming soon" aria-label="LinkedIn (coming soon)">IN</span>
+              <span class="opacity-40 cursor-not-allowed" title="Profile link coming soon" aria-label="X (coming soon)">X</span>
+              <span class="opacity-40 cursor-not-allowed" title="Profile link coming soon" aria-label="Instagram (coming soon)">IG</span>
               <span class="w-px h-14 bg-champagne-base/25 mt-1"></span>
             </div>
 
@@ -617,7 +656,11 @@
             <!-- Smaller Fancy Cursive TBATE Quote Below Name -->
             <blockquote
               onclick="cycleTbateQuote()"
-              title="Click to cycle TBATE quotes"
+              onkeydown="cycleTbateQuoteKey(event)"
+              role="button"
+              tabindex="0"
+              aria-label="Cycle through favourite quotes"
+              title="Click or press Enter to cycle quotes"
               class="mt-5 sm:mt-6 max-w-sm lg:ml-auto cursor-pointer group"
             >
               <p
@@ -1020,19 +1063,19 @@
                 </span>
                 <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm font-medium text-oxblood-base/90">
                   <div class="p-2.5 rounded-xl bg-oxblood-base/10 flex items-center gap-2">
-                    <span>⛰️</span>
+                    <span class="font-mono text-xs text-oxblood-base/45" aria-hidden="true">●</span>
                     <span>Trekking in Koshi</span>
                   </div>
                   <div class="p-2.5 rounded-xl bg-oxblood-base/10 flex items-center gap-2">
-                    <span>🎨</span>
+                    <span class="font-mono text-xs text-oxblood-base/45" aria-hidden="true">●</span>
                     <span>3D &amp; UI Prototyping</span>
                   </div>
                   <div class="p-2.5 rounded-xl bg-oxblood-base/10 flex items-center gap-2">
-                    <span>♟️</span>
+                    <span class="font-mono text-xs text-oxblood-base/45" aria-hidden="true">●</span>
                     <span>Chess &amp; Strategy</span>
                   </div>
                   <div class="p-2.5 rounded-xl bg-oxblood-base/10 flex items-center gap-2">
-                    <span>💻</span>
+                    <span class="font-mono text-xs text-oxblood-base/45" aria-hidden="true">●</span>
                     <span>Open-Source Labs</span>
                   </div>
                 </div>
@@ -1090,7 +1133,7 @@
             <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-champagne-base/70">
               WAYPOINT 05 • X MARKS THE SPOT
             </span>
-            <h2 class="font-display font-extrabold text-4xl sm:text-5xl uppercase tracking-tight text-champagne-base mt-2 leading-[1.02]">
+            <h2 class="font-display font-extrabold text-[1.65rem] sm:text-5xl uppercase tracking-tight text-champagne-base mt-2 leading-[1.05] [overflow-wrap:anywhere]">
               LET'S CREATE SOMETHING
             </h2>
             <p class="mt-4 text-xs sm:text-sm text-champagne-base/75 max-w-md leading-relaxed">
@@ -1104,13 +1147,23 @@
               </span>
               <div class="text-left">
                 <span class="block font-mono text-[10px] uppercase text-champagne-base/65">DIRECT DISPATCH</span>
-                <button
-                  type="button"
-                  onclick="copyEmail()"
-                  class="font-mono text-xs text-champagne-base hover:text-champagne-light underline decoration-champagne-base/40 cursor-pointer"
-                >
-                  ankit@karki-ankit.com.np
-                </button>
+                <span class="flex items-center gap-2">
+                  <a
+                    href="mailto:ankit@karki-ankit.com.np"
+                    class="font-mono text-xs text-champagne-base hover:text-champagne-light underline decoration-champagne-base/40"
+                  >
+                    ankit@karki-ankit.com.np
+                  </a>
+                  <button
+                    type="button"
+                    onclick="copyEmail()"
+                    aria-label="Copy email address"
+                    title="Copy email address"
+                    class="px-2 py-0.5 rounded-full border border-champagne-base/40 font-mono text-[10px] uppercase tracking-wider text-champagne-base hover:bg-champagne-base hover:text-oxblood-base transition-colors cursor-pointer"
+                  >
+                    Copy
+                  </button>
+                </span>
               </div>
             </div>
           </div>
@@ -1266,10 +1319,10 @@
         <div class="sm:text-right">
           <span class="block font-mono text-[10px] uppercase tracking-widest text-champagne-base/55 mb-3">SOCIAL LINKS</span>
           <ul class="space-y-2 font-semibold uppercase tracking-wider">
-            <li><a href="https://github.com" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">GitHub</a></li>
-            <li><a href="https://linkedin.com" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">LinkedIn</a></li>
-            <li><a href="https://x.com" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">X / Twitter</a></li>
-            <li><a href="https://instagram.com" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">Instagram</a></li>
+            <li><a href="https://github.com/Shin-home" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">GitHub</a></li>
+            <li><span class="opacity-60 cursor-not-allowed" title="Profile link coming soon">LinkedIn</span></li>
+            <li><span class="opacity-60 cursor-not-allowed" title="Profile link coming soon">X / Twitter</span></li>
+            <li><span class="opacity-60 cursor-not-allowed" title="Profile link coming soon">Instagram</span></li>
           </ul>
         </div>
       </div>
@@ -1376,7 +1429,8 @@
         const coords = xNodes.map((node) => {
           const r = node.getBoundingClientRect();
           return {
-            x: r.left - mapRect.left + r.width / 2,
+            // Clamp inside the map so the navigator cursor never clips off-edge on mobile
+            x: Math.min(Math.max(r.left - mapRect.left + r.width / 2, 26), Math.max(26, mapRect.width - 26)),
             y: r.top - mapRect.top + r.height / 2,
           };
         });
@@ -1474,16 +1528,21 @@
         navigatorCursor.style.top = `${pt.y}px`;
         navigatorCursor.style.transform = `translate(-50%, -50%) rotate(${deg.toFixed(1)}deg)`;
 
-        // Trigger or reverse-fold each waypoint card as the cursor passes its X mark
+        // Trigger or reverse-fold each waypoint card as the cursor passes its X mark.
+        // Folded cards are made inert so keyboard focus can't land on invisible content.
         let activeIdx = -1;
         waypointSections.forEach((sec, i) => {
           const threshold = (nodeLengths[i] || 0) - 42;
-          if (currentLen >= threshold) {
+          const isActive = currentLen >= threshold;
+          const isPinned = sec.classList.contains('waypoint-pinned');
+          if (isActive) {
             sec.classList.add('waypoint-active');
             activeIdx = i;
           } else {
             sec.classList.remove('waypoint-active');
           }
+          const card = sec.querySelector('.waypoint-card');
+          if (card) card.inert = !(isActive || isPinned);
         });
 
         if (hudLabel) {
@@ -1499,7 +1558,12 @@
     function sailToWaypoint(idx) {
       const target = waypointSections[idx];
       if (!target) return;
-      const top = target.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.24;
+      // Land the X marker just past the trail's focus line (56% of viewport)
+      // so the target card has unfolded by the time we arrive.
+      const node = xNodes[idx];
+      const r = node ? node.getBoundingClientRect() : target.getBoundingClientRect();
+      const centerY = r.top + window.scrollY + r.height / 2;
+      const top = centerY - window.innerHeight * 0.44;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
 
@@ -1520,24 +1584,40 @@
 
     function copyEmail() {
       const email = 'ankit@karki-ankit.com.np';
-      const el = document.createElement('input');
-      el.value = email;
-      document.body.appendChild(el);
-      el.select();
-      try {
-        document.execCommand('copy');
-        showToast(`Copied ${email}`);
-      } catch (e) {
-        showToast(email);
+      function fallback() {
+        const el = document.createElement('textarea');
+        el.value = email;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Copied ${email}`);
+        } catch (e) {
+          showToast(email);
+        }
+        document.body.removeChild(el);
       }
-      document.body.removeChild(el);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email)
+          .then(() => showToast(`Copied ${email}`))
+          .catch(fallback);
+      } else {
+        fallback();
+      }
     }
 
     function handleContactSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('contact-name').value.trim() || 'Friend';
-      showToast(`Thanks ${name}! Your message has been dispatched.`);
-      e.target.reset();
+      const email = document.getElementById('contact-email').value.trim();
+      const topic = document.getElementById('contact-topic').value;
+      const message = document.getElementById('contact-message').value.trim();
+      const subject = encodeURIComponent(`Portfolio inquiry — ${topic} (from ${name})`);
+      const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
+      showToast(`Thanks ${name}! Opening your mail app to send this to ankit@karki-ankit.com.np...`);
+      window.location.href = `mailto:ankit@karki-ankit.com.np?subject=${subject}&body=${body}`;
     }
 
     let toastTimeout;
@@ -1609,8 +1689,8 @@
       }
 
       const arcCircumference = 540.35;
-      const loadDuration = 1900; // Clean voyage loop duration (ms)
-      const maskDuration = 1850; // Slow, cinematic expanding circular mask reveal (ms)
+      const loadDuration = 900; // Clean voyage loop duration (ms)
+      const maskDuration = 950; // Iris mask reveal (ms)
 
       // Reset initial states cleanly (also supports replay)
       preloader.classList.remove('hidden', 'pointer-events-none');
@@ -1622,6 +1702,24 @@
       irisRim.setAttribute('stroke-opacity', '0');
       if (progressArc) progressArc.style.strokeDashoffset = `${arcCircumference}`;
       if (pctText) pctText.textContent = '00%';
+
+      // Reduced motion: skip the intro entirely.
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        preloader.classList.add('hidden', 'pointer-events-none');
+        document.body.classList.remove('preloader-active', 'overflow-hidden');
+        preloaderRunning = false;
+        return;
+      }
+
+      // Click / tap / any key skips; a hard fallback guarantees the page always unlocks.
+      const skipIntro = () => {
+        preloader.classList.add('hidden', 'pointer-events-none');
+        document.body.classList.remove('preloader-active', 'overflow-hidden');
+        preloaderRunning = false;
+      };
+      const fallbackTimer = setTimeout(skipIntro, 4000);
+      preloader.addEventListener('pointerdown', () => { clearTimeout(fallbackTimer); skipIntro(); }, { once: true });
+      window.addEventListener('keydown', () => { clearTimeout(fallbackTimer); skipIntro(); }, { once: true });
 
       const startTime = performance.now();
 
@@ -1668,13 +1766,14 @@
                 } else {
                   preloader.classList.add('hidden', 'pointer-events-none');
                   document.body.classList.remove('overflow-hidden');
+                  clearTimeout(fallbackTimer);
                   preloaderRunning = false;
                 }
               }
 
               requestAnimationFrame(stepMaskReveal);
-            }, 300);
-          }, 220);
+            }, 100);
+          }, 60);
         }
       }
 
@@ -1702,10 +1801,6 @@
         text: '“Strength isn’t measured by the absence of fear, but by moving forward despite it.”',
         author: 'KING GREY • TBATE',
       },
-      {
-        text: '“I am majestic as fuck, Arthur—now let’s go break some limits.”',
-        author: 'REGIS • TBATE',
-      },
     ];
     let tbateQuoteIdx = 0;
 
@@ -1717,14 +1812,28 @@
       if (authorEl) authorEl.textContent = tbateQuotes[tbateQuoteIdx].author;
     }
 
+    function cycleTbateQuoteKey(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cycleTbateQuote();
+      }
+    }
+
     window.addEventListener('scroll', onScrollUpdate, { passive: true });
     window.addEventListener('resize', computeWindingRoute);
+    // Start the intro immediately (this script runs at the end of <body>)
+    // instead of waiting for full window load behind the Tailwind CDN and fonts.
+    // Click / tap / any key skips it.
+    runIntroPreloader();
+
     window.addEventListener('load', () => {
       computeWindingRoute();
       requestAnimationFrame(animateTrail);
-      // Launch circular boat preloader & iris mask reveal
-      runIntroPreloader();
     });
+    // Recompute the trail once webfonts settle so it stays aligned with the X marks.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => computeWindingRoute());
+    }
   </script>
 </body>
 </html>
