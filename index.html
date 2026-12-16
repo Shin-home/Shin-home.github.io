@@ -141,7 +141,7 @@
       pointer-events: none;
     }
     .waypoint-active .x-node-pulse {
-      animation: waypointPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: waypointPulse 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     /* Reversible Unfolding Waypoint Card:
@@ -654,6 +654,7 @@
 
     /* --- Perf: navigator cursor is transform-positioned (no layout writes per frame) --- */
     #navigator-cursor { left: 0; top: 0; contain: layout paint; }
+    @media (max-width: 639px) { #hud-waypoint-label { display: none; } }
     body.hero-offscreen .gold-coin, body.hero-offscreen .hd-flowers, body.hero-offscreen .hd-hibiscus-front, body.hero-offscreen .hd-koi-single { animation-play-state: paused; }
 
     /* Respect reduced-motion settings */
@@ -672,6 +673,13 @@
       .loader-sticker { opacity: 0; }
       .loader-sticker:first-child { opacity: 1; }
     }
+
+    /* Utilities used in markup after tailwind-built.css was generated —
+       defined here in the exact form Tailwind would emit. */
+    .bg-oxblood-deep\/92 { background-color: rgb(4 28 44 / 0.92); }
+    .\[text-shadow\:0_1px_10px_rgba\(4\,28\,44\,0\.95\)\] { text-shadow: 0 1px 10px rgba(4, 28, 44, 0.95); }
+    .leading-\[1\.02\] { line-height: 1.02; }
+    .mb-4 { margin-bottom: 1rem; }
   </style>
   <link rel="canonical" href="https://shin-home.github.io/" />
   <meta property="og:url" content="https://shin-home.github.io/" />
@@ -942,24 +950,25 @@
   <main id="expedition-map" class="relative z-10 studio-grid-bg">
 
     <!-- Dynamic SVG Trail Overlay (Draws smoothly on scroll down, retracts on scroll up) -->
-    <svg id="route-svg" class="pointer-events-none absolute inset-0 w-full h-full z-10" aria-hidden="true">
+    <svg id="route-svg" class="pointer-events-none absolute inset-0 w-full h-full" style="z-index: 25" aria-hidden="true">
       <!-- Subtle Dashed Future Route -->
       <path
         id="route-guide"
         fill="none"
-        stroke="#CDE9F5"
-        stroke-opacity="0.22"
+        stroke="#57A8D8"
+        stroke-opacity="0.5"
         stroke-width="2.5"
         stroke-dasharray="7 9"
         stroke-linecap="round"
       />
-      <!-- Active Glowing Champagne Gold Trail -->
+      <!-- Active Glowing Trail (mid-blue + dark halo reads on both dark and light sections) -->
       <path
         id="route-active"
         fill="none"
-        stroke="#CDE9F5"
+        stroke="#57A8D8"
         stroke-width="3.5"
         stroke-linecap="round"
+        style="filter: drop-shadow(0 0 3px rgba(6, 32, 48, 0.6))"
       />
     </svg>
 
@@ -967,7 +976,8 @@
     <div
       id="navigator-cursor"
       aria-hidden="true"
-      class="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-champagne-base text-oxblood-base border-2 border-oxblood-deep shadow-xl flex items-center justify-center"
+      style="z-index: 26"
+      class="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-champagne-base text-oxblood-base border-2 border-oxblood-deep shadow-xl flex items-center justify-center"
     >
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z" />
@@ -1687,7 +1697,7 @@
        ======================================================================== -->
   <div class="seigaiha-divider" aria-hidden="true"></div>
 
-  <footer class="relative z-20 bg-champagne-base p-4 sm:p-8 text-champagne-base">
+  <footer id="site-footer" class="relative z-20 bg-champagne-base p-4 sm:p-8 text-champagne-base">
     <div class="relative overflow-hidden max-w-7xl mx-auto rounded-2xl bg-oxblood-base px-6 py-12 sm:px-12 sm:py-16 shadow-2xl">
       <img decoding="async" loading="lazy" src="./tentacles.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-6 w-56 sm:w-72 opacity-40" />
       <span class="gold-coin" style="left:5%;bottom:16%;width:30px;height:30px;font-size:13px;z-index:1"></span>
@@ -1767,7 +1777,7 @@
     </figure>
   </div>
 
-  <div id="hud-dock" class="fixed bottom-4 left-4 z-40 hidden sm:flex items-center gap-2">
+  <div id="hud-dock" class="fixed bottom-4 left-4 z-40 flex items-center gap-2">
     <div class="flex items-center gap-3 bg-oxblood-deep/92 backdrop-blur-md border border-champagne-base/25 rounded-full px-4 py-2 shadow-2xl">
       <svg id="mini-compass" class="w-4 h-4 text-champagne-base transition-transform duration-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="9" />
@@ -1861,8 +1871,8 @@
         const f = (n) => n.toFixed(1);
         const clampX = (x) => Math.min(Math.max(x, 24), Math.max(24, mapW - 24));
         const amp = isDesktop
-          ? Math.min(195, Math.max(100, mapW * 0.17))
-          : Math.min(54, Math.max(28, mapW * 0.13));
+          ? Math.min(150, Math.max(80, mapW * 0.12))
+          : Math.min(44, Math.max(24, mapW * 0.1));
 
         const curveThrough = (pts) => {
           let d = '';
@@ -2009,7 +2019,7 @@
       if (trailRunning) return; /* perf: single loop, sleeps when settled instead of spinning at 60fps forever */
       trailRunning = true;
       const stepTrail = () => {
-      currentLen += (targetLen - currentLen) * (prefersReducedMotion ? 1 : 0.14);
+      currentLen += (targetLen - currentLen) * (prefersReducedMotion ? 1 : 0.075);
       if (Math.abs(targetLen - currentLen) < 0.25) {
         currentLen = targetLen;
       }
@@ -2199,7 +2209,7 @@
       // Reset for a clean run (also supports replay).
       const arcCircumference = 540.35;
       const loadDuration = 1300;
-      const maskDuration = 1500;
+      const maskDuration = 2000;
       preloader.classList.remove('hidden', 'pointer-events-none', 'wave-exit', 'wave-sink');
       preloader.style.opacity = '';
       document.body.classList.add('preloader-active', 'overflow-hidden');
@@ -2270,10 +2280,10 @@
           if (entry.isIntersecting) hideZones.add(entry.target); else hideZones.delete(entry.target);
         });
         hudDock.classList.toggle('hud-hidden', hideZones.size > 0);
-      }, { threshold: 0.08 });
+      }, { threshold: 0 }); /* threshold 0: isIntersecting accurately tracks enter/exit */
       const heroEl = document.getElementById('hero');
       if (heroEl) hudObserver.observe(heroEl);
-      document.querySelectorAll('footer, [data-waypoint="4"]').forEach((el) => hudObserver.observe(el));
+      document.querySelectorAll('#site-footer, [data-waypoint="4"]').forEach((el) => hudObserver.observe(el)); /* NB: bare 'footer' would also match the blockquote attribution <footer> in About */
     }
 
     const tbateQuotes = [
@@ -2439,7 +2449,16 @@
       if (zoomBackdrop) zoomBackdrop.addEventListener('click', closeZoom);
       if (zoomClose) zoomClose.addEventListener('click', closeZoom);
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && zoom && !zoom.hidden) closeZoom();
+        if (!zoom || zoom.hidden) return;
+        if (e.key === 'Escape') { closeZoom(); return; }
+        if (e.key === 'Tab') {
+          /* simple focus trap: cycle between backdrop and close buttons */
+          const order = [zoomBackdrop, zoomClose].filter(Boolean);
+          const idx = order.indexOf(document.activeElement);
+          e.preventDefault();
+          const next = order[(idx + (e.shiftKey ? -1 : 1) + order.length) % order.length] || order[0];
+          next.focus();
+        }
       });
 
       const hero = document.getElementById('hero');
@@ -2464,13 +2483,16 @@
           layer.appendChild(ring);
           window.setTimeout(() => ring.remove(), 1700);
         };
-        hero.addEventListener('pointermove', (e) => {
-          const now = Date.now();
-          if (now - last < 110) return;
-          last = now;
-          const r = hero.getBoundingClientRect();
-          spawn(e.clientX - r.left, e.clientY - r.top, false);
-        });
+        /* fine pointers only: touch-drag scrolling shouldn't spray ripples */
+        if (window.matchMedia('(pointer: fine)').matches) {
+          hero.addEventListener('pointermove', (e) => {
+            const now = Date.now();
+            if (now - last < 110) return;
+            last = now;
+            const r = hero.getBoundingClientRect();
+            spawn(e.clientX - r.left, e.clientY - r.top, false);
+          });
+        }
         hero.addEventListener('pointerdown', (e) => {
           const r = hero.getBoundingClientRect();
           spawn(e.clientX - r.left, e.clientY - r.top, true);
