@@ -620,6 +620,27 @@
     @media (max-width: 639px) { #hud-waypoint-label { display: none; } }
     body.hero-offscreen .gold-coin, body.hero-offscreen .hd-flowers, body.hero-offscreen .hd-hibiscus-front, body.hero-offscreen .hd-koi-single { animation-play-state: paused; }
 
+    /* --- Projects v4: scalable responsive grid, featured Pong card, category filters --- */
+    .proj-head { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; }
+    .proj-head-meta { display: flex; align-items: center; gap: 18px; }
+    .proj-head-counts { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+    .proj-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+    .proj-filter { min-height: 38px; padding: 0 16px; border-radius: 9999px; border: 1px solid rgba(247, 238, 202, 0.3); background: transparent; color: rgba(247, 238, 202, 0.82); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .proj-filter:hover { border-color: rgba(247, 238, 202, 0.65); color: #f7eeca; transform: translateY(-1px); }
+    .proj-filter:active { transform: scale(0.95); }
+    .proj-filter.is-active { background: #f7eeca; color: #041C2C; border-color: #f7eeca; }
+    .proj-filter [data-count-for] { opacity: 0.65; font-variant-numeric: tabular-nums slashed-zero; }
+    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1100px) { .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .project-card { display: flex; flex-direction: column; }
+    .project-card .proj-links { margin-top: auto; padding-top: 12px; }
+    .project-card.is-hidden { display: none; }
+    .work-cover { aspect-ratio: 16 / 9; }
+    .project-featured { grid-column: 1 / -1; }
+    .project-featured .work-cover { aspect-ratio: 21 / 9; }
+    .project-featured .pong-wrap, .project-featured .pong-controls, .project-featured .pong-pad, .project-featured .pong-status { max-width: 720px; margin-left: auto; margin-right: auto; width: 100%; }
+
     /* Respect reduced-motion settings */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1140,50 +1161,49 @@
     >
       <span class="ghost-num" style="top:10px;right:2%" aria-hidden="true">03</span>
       <div class="max-w-7xl mx-auto px-4 sm:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-
-          <!-- Left Section Title -->
-          <div class="md:col-span-5 pl-12 md:pl-0">
-            <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-champagne-base/70">
-              WAYPOINT 03 • UNEARTHED WORK
-            </span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-champagne-base mt-2 leading-[1.05]">
-              SELECTED PROJECTS
-            </h2>
-            <p class="mt-4 text-sm text-champagne-base/75 max-w-md leading-relaxed">
-              Key builds from my first year in CSIT and self-directed web development labs.
-            </p>
-          </div>
-
-          <!-- Center "X" Anchor -->
-          <div class="md:col-span-2 flex items-center md:justify-center">
-            <button
-              type="button"
-              onclick="togglePinWaypoint(2)"
-              aria-label="Toggle Projects waypoint"
-              class="x-node x-node-btn relative w-14 h-14 rounded-full bg-oxblood-deep text-champagne-base border-2 border-champagne-base/60 flex items-center justify-center font-display font-extrabold text-xl shadow-lg cursor-pointer"
-            >
-              <span class="x-node-pulse absolute inset-0 rounded-full border-2 border-champagne-base"></span>
-              ✕
-            </button>
-            <span class="ml-3 md:hidden font-mono text-xs font-bold uppercase tracking-widest text-champagne-base">
-              03 // PROJECTS
-            </span>
-          </div>
-
-          <!-- Right Unfolding Project Cards -->
-          <div class="md:col-span-5 pl-12 md:pl-0 relative">
-            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
-                <div class="waypoint-card rounded-2xl bg-oxblood-card border border-champagne-base/40 p-4 sm:p-5">
-                <span class="seal-stamp absolute -top-2.5 -left-2.5 px-1.5 py-1 text-[11px] z-[6]" aria-hidden="true">波</span>
-                
-              <div class="flex items-center justify-between gap-3 px-1 pb-3">
-                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-muted">Selected work — 05 projects</span>
-                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-base/50">05 builds</span>
+        <div class="waypoint-card">
+          <!-- Section header: title left, count meta + X right -->
+          <div class="proj-head">
+            <div class="pl-12 md:pl-0">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-champagne-base/70">
+                WAYPOINT 03 • UNEARTHED WORK
+              </span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-champagne-base mt-2 leading-[1.05]">
+                SELECTED PROJECTS
+              </h2>
+              <p class="mt-4 text-sm text-champagne-base/75 max-w-md leading-relaxed">
+                Key builds from my first year in CSIT and self-directed web development labs.
+              </p>
+            </div>
+            <div class="proj-head-meta">
+              <div class="proj-head-counts">
+                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-muted">Selected work — <span data-project-count>05</span> projects</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-base/50"><span data-project-count>05</span> builds</span>
               </div>
-              <div class="projects-scroll space-y-3">
+              <button
+                type="button"
+                onclick="togglePinWaypoint(2)"
+                aria-label="Toggle Projects waypoint"
+                class="x-node x-node-btn relative w-14 h-14 rounded-full bg-oxblood-deep text-champagne-base border-2 border-champagne-base/60 flex items-center justify-center font-display font-extrabold text-xl shadow-lg cursor-pointer"
+              >
+                <span class="x-node-pulse absolute inset-0 rounded-full border-2 border-champagne-base"></span>
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Category filters: keeps a growing project list easy to browse -->
+          <div class="proj-filters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="proj-filter is-active" data-filter="all" aria-pressed="true">All <span data-count-for="all"></span></button>
+            <button type="button" class="proj-filter" data-filter="web" aria-pressed="false">Web <span data-count-for="web"></span></button>
+            <button type="button" class="proj-filter" data-filter="c" aria-pressed="false">C <span data-count-for="c"></span></button>
+            <button type="button" class="proj-filter" data-filter="creative" aria-pressed="false">3D &amp; Creative <span data-count-for="creative"></span></button>
+            <button type="button" class="proj-filter" data-filter="games" aria-pressed="false">Games <span data-count-for="games"></span></button>
+          </div>
+
+          <div class="projects-grid" id="projects-grid">
               <!-- Project 01 -->
-              <div class="block p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="project-card block p-4 rounded-2xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group flex flex-col" data-cat="web">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 01 // WEB &amp; MOTION · 2026</span>
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">↗</span>
@@ -1208,7 +1228,7 @@
               </div>
 
               <!-- Project 02 -->
-              <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="project-card p-4 rounded-2xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group flex flex-col" data-cat="c">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 02 // CSIT LAB · 2025—26</span>
                   
@@ -1230,7 +1250,7 @@
               </div>
 
               <!-- Project 03 -->
-              <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="project-card p-4 rounded-2xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group flex flex-col" data-cat="creative">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 03 // 3D INTERACTIVE · 2026</span>
                   
@@ -1248,7 +1268,7 @@
               </div>
 
               <!-- Project 04 -->
-              <div class="block p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="project-card block p-4 rounded-2xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group flex flex-col" data-cat="web">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 04 // WEB APP · 2026</span>
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">↗</span>
@@ -1272,7 +1292,7 @@
               </div>
 
               <!-- Project 05 -->
-              <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="project-card project-featured p-4 rounded-2xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group flex flex-col" data-cat="games">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 05 // PLAYABLE GAME · 2026</span>
                 </div>
@@ -1312,9 +1332,7 @@
               </div>
               </div>
             </div>
-          </div>
 
-        </div>
       </div>
     </section>
 
@@ -2369,6 +2387,43 @@
           spawn(e.clientX - r.left, e.clientY - r.top, false);
         });
       }
+    })();
+  </script>
+  <script>
+    /* Projects: auto-counts (nav/header/filters) + category filtering — scales as projects are added */
+    (() => {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+      const cards = Array.from(grid.querySelectorAll('.project-card'));
+      const total = cards.length;
+      const pad = (n) => String(n).padStart(2, '0');
+      document.querySelectorAll('[data-project-count]').forEach((el) => { el.textContent = pad(total); });
+      document.querySelectorAll('.hero-navpill button, .mobile-jump-row button').forEach((b) => {
+        if (/projects/i.test(b.textContent)) b.textContent = 'Projects (' + pad(total) + ')';
+      });
+      const filters = Array.from(document.querySelectorAll('.proj-filter'));
+      filters.forEach((btn) => {
+        const span = btn.querySelector('[data-count-for]');
+        if (span) {
+          const f = btn.dataset.filter;
+          const n = f === 'all' ? total : cards.filter((c) => c.dataset.cat === f).length;
+          span.textContent = '(' + pad(n) + ')';
+        }
+      });
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filters.forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          const f = btn.dataset.filter;
+          cards.forEach((c) => {
+            const show = f === 'all' || c.dataset.cat === f;
+            c.classList.toggle('is-hidden', !show);
+          });
+          if (typeof scheduleRouteRecompute === 'function') scheduleRouteRecompute();
+        });
+      });
     })();
   </script>
   <script>
