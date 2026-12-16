@@ -22,7 +22,7 @@
   <!-- Editorial Display & Technical Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
 
   <style>
@@ -334,14 +334,14 @@
     .tape { position: relative; }
     .tape::before { content: ""; position: absolute; top: -11px; left: 36px; width: 68px; height: 20px; background: rgba(225, 240, 248, 0.38); transform: rotate(-3deg); border-radius: 2px; box-shadow: 0 2px 6px rgba(2, 17, 27, 0.18); z-index: 5; pointer-events: none; }
     .tape-dark::before { background: rgba(10, 48, 73, 0.30); }
-    #expedition-map::before { content: ""; position: fixed; inset: 0; background: url('./bg-caustics.webp') center/cover no-repeat; opacity: 0.04; pointer-events: none; z-index: 0; }
+    /* perf: fixed full-screen caustics layer removed — it repainted on every scroll frame */
     .seigaiha-divider { height: 34px; background-image: url('./seigaiha.svg'); background-repeat: repeat-x; background-size: auto 100%; opacity: 0.85; }
 
     #hud-dock { transition: opacity 0.4s ease, transform 0.4s ease; }
     #hud-dock.hud-hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
 
     /* Koi composition in the hero */
-    .koi-medallion { animation: koiSpin 90s linear infinite; }
+    .koi-medallion { transform: rotate(-12deg); } /* perf: static tilt instead of endless rotation repaint */
     @keyframes koiSpin { to { transform: rotate(360deg); } }
     .koi-float { animation: koiFloat 7s ease-in-out infinite alternate; }
     @keyframes koiFloat { from { transform: translateY(0) rotate(-14deg); } to { transform: translateY(-10px) rotate(-9deg); } }
@@ -365,12 +365,12 @@
     body:not(.preloader-active) .loader-fade { opacity: 0; }
 
     /* --- Hero layers & decor --- */
-    .hero-layer { position: absolute; inset: 0; pointer-events: none; will-change: transform; transition: transform 0.4s ease-out; }
+    .hero-layer { position: absolute; inset: 0; pointer-events: none; } /* perf: no permanent will-change/transition — parallax is rAF-throttled */
     .hero-layer-back { z-index: 1; }
     .hero-layer-mid { z-index: 2; }
     .hero-layer-front { z-index: 20; }
     .hero-decor { position: absolute; user-select: none; }
-    .hero-photo-par { transition: transform 0.4s ease-out; will-change: transform; }
+    .hero-photo-par { }
     @keyframes heroSwim { from { transform: translate(0, 0) rotate(-14deg); } to { transform: translate(16px, -10px) rotate(-6deg); } }
     @keyframes heroDrift { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-10px) rotate(-3deg); } }
     @keyframes heroDrift2 { from { transform: translateY(0) rotate(12deg); } to { transform: translateY(-8px) rotate(17deg); } }
@@ -494,7 +494,7 @@
     .waypoint-active .chest-lid, .waypoint-pinned .chest-lid { transform: rotate(-22deg) translateY(-3px); }
     .chest-glow { position: absolute; left: 50%; top: 24%; width: 72px; height: 34px; transform: translate(-50%, -50%) scale(0.6); background: radial-gradient(ellipse at center, rgba(245, 241, 228, 0.95), rgba(245, 241, 228, 0) 70%); border-radius: 9999px; opacity: 0; transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s; }
     .waypoint-active .chest-glow, .waypoint-pinned .chest-glow { opacity: 0.9; transform: translate(-50%, -65%) scale(1.15); }
-    .waypoint-card.bg-champagne-base { background-image: url('./bg-caustics.webp'); background-size: cover; background-position: center; background-blend-mode: soft-light; }
+    /* perf: blended caustics texture removed from cards (blend-mode repaints on scroll) */
     .projects-scroll > * { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease; }
     .projects-scroll > *:hover { transform: translateY(-2px); }
 
@@ -652,6 +652,10 @@
       .hero-avatar { width: 40px; height: 40px; }
     }
 
+    /* --- Perf: navigator cursor is transform-positioned (no layout writes per frame) --- */
+    #navigator-cursor { left: 0; top: 0; contain: layout paint; }
+    body.hero-offscreen .gold-coin, body.hero-offscreen .hd-flowers, body.hero-offscreen .hd-hibiscus-front, body.hero-offscreen .hd-koi-single { animation-play-state: paused; }
+
     /* Respect reduced-motion settings */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -726,13 +730,13 @@
     >
       <div class="loader-stage" aria-hidden="true">
         <div class="loader-sticker sticker-a is-active" data-from="0" data-to="0.34">
-          <img src="./koi-single.webp" alt="" />
+          <img decoding="async" src="./koi-single.webp" alt="" />
         </div>
         <div class="loader-sticker sticker-b" data-from="0.34" data-to="0.67">
-          <img src="./flowers.webp" alt="" />
+          <img decoding="async" src="./flowers.webp" alt="" />
         </div>
         <div class="loader-sticker sticker-c" data-from="0.67" data-to="1.01">
-          <img src="./hibiscus.webp" alt="" />
+          <img decoding="async" src="./hibiscus.webp" alt="" />
         </div>
       </div>
     </div>
@@ -821,7 +825,7 @@
       <!-- Top bar: script brand top-left / pill nav centre / stacked socials + talk pill (Albert + Micaela inspo) -->
       <header class="hero-topbar">
         <div class="hero-brandwrap">
-          <button type="button" class="hero-avatar" id="hero-avatar" aria-label="View enlarged profile photo" aria-haspopup="dialog"><img src="./profile-photo.webp" alt="" width="720" height="720" /></button>
+          <button type="button" class="hero-avatar" id="hero-avatar" aria-label="View enlarged profile photo" aria-haspopup="dialog"><img decoding="async" src="./profile-photo.webp" alt="" width="720" height="720" /></button>
           <a href="#hero" class="hero-brand" aria-label="Ankit Karki — back to top">Ankit<small>©2026</small></a>
         </div>
         <nav class="hero-navpill" aria-label="Primary Navigation">
@@ -856,9 +860,9 @@
 
         <!-- Back layer: faint caustics + medallion koi behind the photo, one swimming koi -->
         <div class="hero-layer hero-layer-back" data-parallax="10" aria-hidden="true">
-          <img src="./bg-caustics.webp" alt="" class="hero-decor hd-caustics" />
-          <div class="hero-decor hd-koi-pair"><img src="./koi-pair.webp" alt="" class="koi-medallion" /></div>
-          <img src="./koi-single.webp" alt="" class="hero-decor hd-koi-single" />
+          <img decoding="async" src="./bg-caustics.webp" alt="" class="hero-decor hd-caustics" />
+          <div class="hero-decor hd-koi-pair"><img decoding="async" src="./koi-pair.webp" alt="" class="koi-medallion" /></div>
+          <img decoding="async" src="./koi-single.webp" alt="" class="hero-decor hd-koi-single" />
           <span class="gold-coin" style="left:-1%;bottom:25%;width:40px;height:40px;font-size:18px"></span>
           <span class="gold-coin" style="left:37%;bottom:5%;width:27px;height:27px;font-size:12px;animation-delay:1.2s"></span>
           <span class="gold-coin" style="right:29%;top:32%;width:22px;height:22px;font-size:10px;animation-delay:2.1s"></span>
@@ -891,8 +895,8 @@
 
         <!-- Front layer: KARKI under ANKIT (fully readable), </> sticker in the gap, flowers by the photo -->
         <div class="hero-layer hero-layer-front" data-parallax="16" aria-hidden="true">
-          <img src="./flowers.webp" alt="" class="hero-decor hd-flowers" />
-          <img src="./hibiscus.webp" alt="" class="hero-decor hd-hibiscus-front" />
+          <img decoding="async" src="./flowers.webp" alt="" class="hero-decor hd-flowers" />
+          <img decoding="async" src="./hibiscus.webp" alt="" class="hero-decor hd-hibiscus-front" />
           <span class="hero-code">&lt;/&gt;</span>
           <div class="hero-word hero-word-karki rise"><span class="hero-word-inner">KARKI</span></div>
         </div>
@@ -978,7 +982,7 @@
       data-waypoint="0"
       data-label="01 // ABOUT ME"
     >
-      <img loading="lazy" src="./flowers.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-6 top-8 w-44 sm:w-60 rotate-6 opacity-90 hidden sm:block" />
+      <img decoding="async" loading="lazy" src="./flowers.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-6 top-8 w-44 sm:w-60 rotate-6 opacity-90 hidden sm:block" />
       <span class="ghost-num ghost-num-dark" style="top:14px;right:3%" aria-hidden="true">01</span>
       <!-- Subtle Whole-Theme Repeating Typography Pattern Adapted for Champagne Band -->
       <div
@@ -1037,7 +1041,7 @@
 
           <!-- Right Unfolding Editorial Card -->
           <div class="md:col-span-5 pl-12 md:pl-0 relative">
-            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
                 <div class="tape waypoint-card rounded-2xl bg-oxblood-base text-champagne-base p-6 sm:p-8 border border-oxblood-deep">
                 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -1109,14 +1113,14 @@
       data-waypoint="1"
       data-label="02 // CSIT JOURNEY"
     >
-      <img loading="lazy" src="./foam-chain.webp" alt="" aria-hidden="true" style="opacity: 0.1" class="pointer-events-none select-none absolute right-[-36px] top-0 h-full w-auto object-cover hidden lg:block" />
+      <img decoding="async" loading="lazy" src="./foam-chain.webp" alt="" aria-hidden="true" style="opacity: 0.1" class="pointer-events-none select-none absolute right-[-36px] top-0 h-full w-auto object-cover hidden lg:block" />
       <span class="ghost-num" style="top:10px;left:2%" aria-hidden="true">02</span>
       <div class="max-w-7xl mx-auto px-4 sm:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
           <!-- Left Unfolding Bento Timeline (Matches "BUILT THROUGH EXPERIENCE" in reference) -->
           <div class="order-2 md:order-1 md:col-span-5 pl-12 md:pl-0 relative">
-            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
                 <div class="waypoint-card space-y-4">
                 
               <!-- Milestone 2024 -->
@@ -1251,7 +1255,7 @@
 
           <!-- Right Unfolding Project Cards -->
           <div class="md:col-span-5 pl-12 md:pl-0 relative">
-            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
                 <div class="waypoint-card rounded-2xl bg-oxblood-card border border-champagne-base/40 p-4 sm:p-5">
                 <span class="seal-stamp absolute -top-2.5 -left-2.5 px-1.5 py-1 text-[11px] z-[6]" aria-hidden="true">波</span>
                 
@@ -1267,7 +1271,7 @@
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">↗</span>
                   
                 </div>
-                <div class="work-cover"><img src="./project-portfolio.webp" alt="This treasure-map portfolio hero — Ankit between giant ANKIT and KARKI lettering with flowers and koi" loading="lazy" /></div>
+                <div class="work-cover"><img decoding="async" src="./project-portfolio.webp" alt="This treasure-map portfolio hero — Ankit between giant ANKIT and KARKI lettering with flowers and koi" loading="lazy" /></div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   Interactive Treasure-Map Portfolio
                 </h3>
@@ -1291,7 +1295,7 @@
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 02 // CSIT LAB · 2025—26</span>
                   
                 </div>
-                <div class="work-cover"><img src="./project-csuite.webp" alt="Code editor showing the C coursework calculator program with switch-based operator dispatch" loading="lazy" /></div>
+                <div class="work-cover"><img decoding="async" src="./project-csuite.webp" alt="Code editor showing the C coursework calculator program with switch-based operator dispatch" loading="lazy" /></div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   C Programming &amp; Control-Flow Suite
                 </h3>
@@ -1313,7 +1317,7 @@
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 03 // 3D INTERACTIVE · 2026</span>
                   
                 </div>
-                <div class="work-cover"><img src="./project-spline.webp" alt="Abstract wireframe sphere over a perspective grid, representing the interactive 3D scene experiment" loading="lazy" /></div>
+                <div class="work-cover"><img decoding="async" src="./project-spline.webp" alt="Abstract wireframe sphere over a perspective grid, representing the interactive 3D scene experiment" loading="lazy" /></div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   Spline 3D &amp; OpenCode Web Experiment
                 </h3>
@@ -1332,7 +1336,7 @@
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">↗</span>
                   
                 </div>
-                <div class="work-cover"><img src="./project-diginimantrana.webp" alt="DigiNimantrana website preview showing Nepali digital wedding invitations on desktop and mobile" loading="lazy" /></div>
+                <div class="work-cover"><img decoding="async" src="./project-diginimantrana.webp" alt="DigiNimantrana website preview showing Nepali digital wedding invitations on desktop and mobile" loading="lazy" /></div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   DigiNimantrana
                 </h3>
@@ -1354,7 +1358,7 @@
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 05 // PLAYABLE GAME · 2026</span>
                 </div>
-                <div class="work-cover"><img src="./project-pong.webp" alt="Ping Pong gameplay — P1 paddle in blue, AI paddle in red, ball in play, score 0 to 0" loading="lazy" /></div>
+                <div class="work-cover"><img decoding="async" src="./project-pong.webp" alt="Ping Pong gameplay — P1 paddle in blue, AI paddle in red, ball in play, score 0 to 0" loading="lazy" /></div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   Ping Pong — C / SDL2
                 </h3>
@@ -1410,7 +1414,7 @@
 
           <!-- Left Unfolding Arsenal & Hobbies Card -->
           <div class="order-2 md:order-1 md:col-span-5 pl-12 md:pl-0 relative">
-            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
                 <div class="tape tape-dark waypoint-card rounded-2xl bg-champagne-base text-oxblood-base p-6 sm:p-8 shadow-xl">
                 
               <div class="flex items-center justify-between border-b border-oxblood-base/15 pb-3 mb-5">
@@ -1474,7 +1478,7 @@
               <!-- Original artwork -->
               <figure class="mt-6">
                 <div class="rounded-xl bg-white p-2.5 shadow-lg shadow-oxblood-deep/20 border border-oxblood-base/10">
-                  <img src="./art-maomao.webp" alt="Original digital illustration by Ankit Karki — a character with green hair against blue clouds and mountains" class="w-full h-auto rounded-md" loading="lazy" />
+                  <img decoding="async" src="./art-maomao.webp" alt="Original digital illustration by Ankit Karki — a character with green hair against blue clouds and mountains" class="w-full h-auto rounded-md" loading="lazy" />
                 </div>
                 <figcaption class="mt-2.5 flex items-baseline justify-between gap-3">
                   <span class="font-mono text-[11px] uppercase tracking-wider text-oxblood-base/75">Maomao — original illustration</span>
@@ -1590,7 +1594,7 @@
 
           <!-- Right Unfolding Minimal Editorial Contact Form -->
           <div class="md:col-span-5 pl-12 md:pl-0 relative">
-            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
                 <div class="waypoint-card rounded-2xl bg-oxblood-deep/95 border border-champagne-base/30 p-6 sm:p-8">
                 <span class="seal-stamp absolute -top-2.5 -left-2.5 px-1.5 py-1 text-[11px] z-[6]" aria-hidden="true">波</span>
                 
@@ -1685,7 +1689,7 @@
 
   <footer class="relative z-20 bg-champagne-base p-4 sm:p-8 text-champagne-base">
     <div class="relative overflow-hidden max-w-7xl mx-auto rounded-2xl bg-oxblood-base px-6 py-12 sm:px-12 sm:py-16 shadow-2xl">
-      <img loading="lazy" src="./tentacles.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-6 w-56 sm:w-72 opacity-40" />
+      <img decoding="async" loading="lazy" src="./tentacles.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-6 w-56 sm:w-72 opacity-40" />
       <span class="gold-coin" style="left:5%;bottom:16%;width:30px;height:30px;font-size:13px;z-index:1"></span>
       <span class="gold-coin" style="right:7%;top:12%;width:23px;height:23px;font-size:10px;animation-delay:1.4s;z-index:1"></span>
       <span class="gold-coin" style="right:22%;bottom:9%;width:36px;height:36px;font-size:16px;animation-delay:0.6s;z-index:1"></span>
@@ -1757,7 +1761,7 @@
   <div id="avatar-zoom" class="avatar-zoom" role="dialog" aria-modal="true" aria-label="Enlarged profile photo of Ankit Karki" hidden>
     <button type="button" class="avatar-zoom-backdrop" id="avatar-zoom-backdrop" aria-label="Close enlarged profile photo"></button>
     <figure class="avatar-zoom-card">
-      <img src="./profile-photo.webp" alt="Ankit Karki — portrait with street background in Koshi, Nepal" width="720" height="720" />
+      <img decoding="async" src="./profile-photo.webp" alt="Ankit Karki — portrait with street background in Koshi, Nepal" width="720" height="720" />
       <figcaption>Ankit Karki · Koshi, Nepal</figcaption>
       <button type="button" id="avatar-zoom-close" aria-label="Close enlarged profile photo">✕</button>
     </figure>
@@ -1816,6 +1820,7 @@
     const hudPct = document.getElementById('hud-pct');
 
     const waypointSections = Array.from(document.querySelectorAll('.waypoint-section'));
+    const waypointCards = waypointSections.map((sec) => sec.querySelector('.waypoint-card')); /* perf: cached, not queried per frame */
     const xNodes = Array.from(document.querySelectorAll('.x-node'));
 
     let totalRouteLen = 0;
@@ -1823,6 +1828,9 @@
     let nodePoints = [];
     let currentLen = 0;
     let lastWrittenLen = -1;
+    let trailRunning = false;
+    let lastActiveIdx = -2;
+    let lastHudPct = -1;
     let targetLen = 0;
     let prevScrollY = window.scrollY;
     let compassRotation = 0;
@@ -1990,7 +1998,7 @@
       }
       if (hudPct) {
         const pct = totalRouteLen > 0 ? Math.round((targetLen / totalRouteLen) * 100) : 0;
-        hudPct.textContent = `${pct}%`;
+        if (pct !== lastHudPct) { lastHudPct = pct; hudPct.textContent = `${pct}%`; }
       }
     }
 
@@ -1998,12 +2006,16 @@
      * 60fps animation loop: smoothly advances trail on scroll down and retracts on scroll up.
      */
     function animateTrail() {
+      if (trailRunning) return; /* perf: single loop, sleeps when settled instead of spinning at 60fps forever */
+      trailRunning = true;
+      const stepTrail = () => {
       currentLen += (targetLen - currentLen) * (prefersReducedMotion ? 1 : 0.14);
       if (Math.abs(targetLen - currentLen) < 0.25) {
         currentLen = targetLen;
       }
       if (Math.abs(currentLen - lastWrittenLen) < 0.05 && lastWrittenLen >= 0) {
-        requestAnimationFrame(animateTrail);
+        if (currentLen === targetLen) { trailRunning = false; return; }
+        requestAnimationFrame(stepTrail);
         return;
       }
       lastWrittenLen = currentLen;
@@ -2017,9 +2029,7 @@
         const nextPt = routeActive.getPointAtLength(Math.min(totalRouteLen, currentLen + 5));
         const deg = (Math.atan2(nextPt.y - pt.y, nextPt.x - pt.x) * 180) / Math.PI + 90;
 
-        navigatorCursor.style.left = `${pt.x}px`;
-        navigatorCursor.style.top = `${pt.y}px`;
-        navigatorCursor.style.transform = `translate(-50%, -50%) rotate(${deg.toFixed(1)}deg)`;
+        navigatorCursor.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${deg.toFixed(1)}deg)`;
 
         // Trigger or reverse-fold each waypoint card as the cursor passes its X mark.
         // Folded cards are made inert so keyboard focus can't land on invisible content.
@@ -2034,18 +2044,22 @@
           } else {
             sec.classList.remove('waypoint-active');
           }
-          const card = sec.querySelector('.waypoint-card');
+          const card = waypointCards[i];
           if (card) card.inert = !(isActive || isPinned);
         });
 
-        if (hudLabel) {
+        if (hudLabel && activeIdx !== lastActiveIdx) {
+          lastActiveIdx = activeIdx;
           hudLabel.textContent = activeIdx >= 0
             ? waypointSections[activeIdx].dataset.label
             : 'READY TO CHART';
         }
       }
 
-      requestAnimationFrame(animateTrail);
+      if (currentLen === targetLen) { trailRunning = false; return; }
+      requestAnimationFrame(stepTrail);
+      };
+      requestAnimationFrame(stepTrail);
     }
 
     function sailToWaypoint(idx) {
@@ -2293,7 +2307,17 @@
       }
     }
 
-    window.addEventListener('scroll', onScrollUpdate, { passive: true });
+    /* perf: at most one scroll calculation per frame, and wake the trail loop only on scroll */
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        scrollTicking = false;
+        onScrollUpdate();
+        animateTrail();
+      });
+    }, { passive: true });
     window.addEventListener('resize', computeWindingRoute);
     // Start the intro immediately (this script runs at the end of <body>)
     // instead of waiting for full window load behind the Tailwind CDN and fonts.
@@ -2318,14 +2342,21 @@
       if (!window.matchMedia('(pointer: fine)').matches) return;
       const layers = Array.from(hero.querySelectorAll('[data-parallax]'));
       if (!layers.length) return;
+      /* perf: one parallax update per animation frame (was: every raw pointermove event) */
+      let parallaxTicking = false;
       hero.addEventListener('pointermove', (e) => {
-        const r = hero.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        const ny = (e.clientY - r.top) / r.height - 0.5;
-        layers.forEach((layer) => {
-          const d = parseFloat(layer.dataset.parallax || 0);
-          layer.style.transform = 'translate3d(' + (nx * d).toFixed(1) + 'px, ' + (ny * d).toFixed(1) + 'px, 0)';
+        if (parallaxTicking) return;
+        parallaxTicking = true;
+        requestAnimationFrame(() => {
+          parallaxTicking = false;
+          const r = hero.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          layers.forEach((layer) => {
+            const d = parseFloat(layer.dataset.parallax || 0);
+            layer.style.transform = 'translate3d(' + (nx * d).toFixed(1) + 'px, ' + (ny * d).toFixed(1) + 'px, 0)';
+          });
         });
       });
       hero.addEventListener('pointerleave', () => {
@@ -2413,6 +2444,12 @@
 
       const hero = document.getElementById('hero');
       const layer = document.getElementById('ripple-layer');
+      /* perf: pause hero decor animations while the hero is off-screen */
+      if (hero && 'IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          document.body.classList.toggle('hero-offscreen', !entries[0].isIntersecting);
+        }, { threshold: 0.02 }).observe(hero);
+      }
       if (hero && layer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         let last = 0;
         const spawn = (x, y, big) => {
