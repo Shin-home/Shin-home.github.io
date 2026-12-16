@@ -885,9 +885,9 @@
         id="route-guide"
         fill="none"
         stroke="#57A8D8"
-        stroke-opacity="0.5"
+        stroke-opacity="0.32"
         stroke-width="2.5"
-        stroke-dasharray="7 9"
+        stroke-dasharray="0.1 9"
         stroke-linecap="round"
       />
       <!-- Active Glowing Trail (mid-blue + dark halo reads on both dark and light sections) -->
@@ -897,7 +897,6 @@
         stroke="#57A8D8"
         stroke-width="3.5"
         stroke-linecap="round"
-        style="filter: drop-shadow(0 0 3px rgba(6, 32, 48, 0.6))"
       />
     </svg>
 
@@ -1779,9 +1778,10 @@
         const mapW = mapRect.width;
         const f = (n) => n.toFixed(1);
         const clampX = (x) => Math.min(Math.max(x, 24), Math.max(24, mapW - 24));
+        /* Professional restraint: gentle wander that stays in the center gutter, never crossing cards */
         const amp = isDesktop
-          ? Math.min(150, Math.max(80, mapW * 0.12))
-          : Math.min(44, Math.max(24, mapW * 0.1));
+          ? Math.min(92, Math.max(56, mapW * 0.065))
+          : Math.min(28, Math.max(18, mapW * 0.06));
 
         const curveThrough = (pts) => {
           let d = '';
@@ -1794,27 +1794,17 @@
           return d;
         };
 
-        const loopCmd = (p, dirSign) => {
-          const R = isDesktop ? 40 : 27;
-          const cx = clampX(p.x + dirSign * (isDesktop ? 56 : 14));
-          const ty = p.y, cy = ty + R, k = R * 0.5523;
-          return ` C ${f(cx + k)} ${f(ty)}, ${f(cx + R)} ${f(cy - k)}, ${f(cx + R)} ${f(cy)}`
-            + ` C ${f(cx + R)} ${f(cy + k)}, ${f(cx + k)} ${f(cy + R)}, ${f(cx)} ${f(cy + R)}`
-            + ` C ${f(cx - k)} ${f(cy + R)}, ${f(cx - R)} ${f(cy + k)}, ${f(cx - R)} ${f(cy)}`
-            + ` C ${f(cx - R)} ${f(cy - k)}, ${f(cx - k)} ${f(ty)}, ${f(cx)} ${f(ty)}`;
-        };
-
         const entryY = Math.max(0, coords[0].y - 120);
         const entryPts = [
           { x: coords[0].x, y: entryY },
-          { x: clampX(coords[0].x + amp * 0.55), y: entryY + 40 },
-          { x: clampX(coords[0].x - amp * 0.45), y: coords[0].y - 60 },
+          { x: clampX(coords[0].x + amp * 0.35), y: entryY + 40 },
+          { x: clampX(coords[0].x - amp * 0.3), y: coords[0].y - 60 },
           coords[0],
         ];
         let pathD = `M ${f(coords[0].x)} ${f(entryY)}` + curveThrough(entryPts);
 
         const wanderT = [0.16, 0.34, 0.52, 0.7, 0.86];
-        const wanderF = [1, -0.78, 0.58, -1.08, 0.46];
+        const wanderF = [0.7, -0.55, 0.42, -0.62, 0.3];
         for (let i = 0; i < coords.length - 1; i++) {
           const a = coords[i];
           const b = coords[i + 1];
@@ -1825,22 +1815,15 @@
             pts.push({ x: clampX(lx + dirSign * wanderF[j] * amp), y: a.y + (b.y - a.y) * t });
           });
           pts.push(b);
-          if (i === 1) {
-            // One playful loop-de-loop on the second leg of the journey
-            pathD += curveThrough(pts.slice(0, 3));
-            pathD += loopCmd(pts[2], dirSign);
-            pathD += curveThrough(pts.slice(2));
-          } else {
-            pathD += curveThrough(pts);
-          }
+          pathD += curveThrough(pts);
         }
 
         // Wandering exit tail below final X
         const last = coords[coords.length - 1];
         pathD += curveThrough([
           last,
-          { x: clampX(last.x + amp * 0.5), y: last.y + 46 },
-          { x: clampX(last.x - amp * 0.38), y: last.y + 86 },
+          { x: clampX(last.x + amp * 0.35), y: last.y + 46 },
+          { x: clampX(last.x - amp * 0.25), y: last.y + 86 },
           { x: last.x, y: last.y + 122 },
         ]);
 
