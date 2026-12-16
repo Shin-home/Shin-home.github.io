@@ -591,7 +591,7 @@
     .pong-btn:active:hover { transform: scale(0.95); }
 
     /* --- Gold coins (treasure theme) --- */
-    .gold-coin { position: absolute; border-radius: 9999px; background: radial-gradient(circle at 32% 28%, #ffeaa8 0%, #f3c553 38%, #c9932b 72%, #9a6d1f 100%); border: 1px solid rgba(122, 84, 20, 0.55); box-shadow: inset 0 0 0 3px rgba(255, 226, 150, 0.8), inset 0 -6px 12px rgba(120, 78, 10, 0.45), 0 10px 22px rgba(2, 17, 27, 0.45); display: flex; align-items: center; justify-content: center; color: #7c5410; font-family: 'Fraunces', Georgia, serif; font-weight: 700; user-select: none; animation: coinBob 6s ease-in-out infinite alternate; pointer-events: none; }
+    .gold-coin { position: absolute; background: url('./coin-gold.webp') center/contain no-repeat; filter: drop-shadow(0 10px 16px rgba(2, 17, 27, 0.45)); user-select: none; animation: coinBob 6s ease-in-out infinite alternate; pointer-events: none; }
     @keyframes coinBob { from { transform: translateY(0) rotate(-9deg); } to { transform: translateY(-14px) rotate(11deg); } }
 
     /* --- Loader crypto ticker (simulated rolling prices) --- */
@@ -610,6 +610,48 @@
     .tick-down { color: #ff9d9d; }
     .tick-note { color: rgba(205, 233, 245, 0.45); font-weight: 500; }
 
+    /* --- v3: original name sandwich restored (ANKIT top-left behind photo, KARKI bottom-right front);
+           CSIT watermark removed; circular profile avatar with zoom; mouse water ripples --- */
+    #theme-typo-backdrop, #band-typo-backdrop { display: none !important; }
+    .hero-word-ankit { top: 10%; left: 1%; right: auto; bottom: auto; text-align: left; font-size: clamp(4.2rem, 16.5vw, 13.5rem); }
+    .hero-word-ankit .hero-word-inner { transform-origin: left top; }
+    .hero-word-karki { top: auto; bottom: 0.5%; right: 1%; left: auto; text-align: right; font-size: clamp(3.6rem, 14.5vw, 11.5rem); }
+    .hero-word-karki .hero-word-inner { transform-origin: right bottom; }
+    .hero-photo { left: 50%; right: auto; transform: translateX(-50%); height: min(90%, 640px); }
+    .hero-greet { left: 50%; right: auto; top: 1.2%; transform: translateX(-50%); text-align: center; }
+    .hd-flowers { left: -8px; right: auto; bottom: -16px; width: clamp(105px, 15vw, 175px); }
+    .hd-hibiscus-front { right: 27%; top: 6%; }
+    .hd-koi-pair { left: 50%; top: 3%; margin-left: calc(min(34vw, 340px) / -2); width: min(34vw, 340px); opacity: 0.3; }
+    .hero-code { left: auto; right: 21%; bottom: 30%; }
+    .hero-brandwrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .hero-avatar { width: 46px; height: 46px; border-radius: 9999px; overflow: hidden; border: 2px solid rgba(247, 238, 202, 0.85); padding: 0; background: #0A3049; cursor: pointer; flex-shrink: 0; box-shadow: 0 8px 20px -6px rgba(2, 17, 27, 0.7); }
+    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-avatar:hover { transform: scale(1.08); box-shadow: 0 12px 26px -8px rgba(2, 17, 27, 0.85), 0 0 0 3px rgba(247, 238, 202, 0.25); }
+    .hero-avatar:active { transform: scale(0.94); }
+    .avatar-zoom { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; }
+    .avatar-zoom[hidden] { display: none; }
+    .avatar-zoom-backdrop { position: absolute; inset: 0; background: rgba(2, 17, 27, 0.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 0; cursor: zoom-out; padding: 0; }
+    .avatar-zoom-card { position: relative; text-align: center; margin: 0; animation: avatarZoom 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .avatar-zoom-card img { width: min(340px, 80vw); aspect-ratio: 1 / 1; object-fit: cover; border-radius: 9999px; border: 3px solid #f7eeca; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); display: block; }
+    .avatar-zoom-card figcaption { margin-top: 16px; color: #f7eeca; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+    #avatar-zoom-close { position: absolute; top: -14px; right: -14px; width: 38px; height: 38px; border-radius: 9999px; border: 1px solid rgba(247, 238, 202, 0.6); background: #041C2C; color: #f7eeca; font-size: 15px; line-height: 1; cursor: pointer; padding: 0; }
+    #avatar-zoom-close:hover { background: #CDE9F5; color: #041C2C; }
+    @keyframes avatarZoom { from { transform: scale(0.65) rotate(-4deg); opacity: 0; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
+    #ripple-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+    .ripple-ring { position: absolute; border-radius: 9999px; border: 1.5px solid rgba(205, 233, 245, 0.6); box-shadow: 0 0 0 1px rgba(247, 238, 202, 0.18), inset 0 0 12px rgba(205, 233, 245, 0.12); transform: translate(-50%, -50%) scale(0.25); opacity: 0.75; animation: rippleExpand 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; pointer-events: none; }
+    @keyframes rippleExpand { to { transform: translate(-50%, -50%) scale(4.2); opacity: 0; } }
+    @media (max-width: 899px) {
+      .hero-word-ankit { left: 1%; right: auto; top: 12%; text-align: left; font-size: clamp(4.2rem, 16.5vw, 7rem); }
+      .hero-word-karki { left: auto; right: 1%; top: auto; bottom: 2%; text-align: right; font-size: clamp(3.2rem, 14vw, 5.5rem); }
+      .hero-photo { left: 50%; right: auto; transform: translateX(-50%); height: 88%; }
+      .hero-greet { left: 50%; right: auto; top: 2%; transform: translateX(-50%); text-align: center; }
+      .hd-flowers { left: -14px; right: auto; bottom: -18px; width: 118px; }
+      .hd-hibiscus-front { right: 12%; top: 5%; width: 64px; }
+      .hd-koi-pair { left: 50%; margin-left: -120px; width: 240px; top: 2%; }
+      .hero-code { display: none; }
+      .hero-avatar { width: 40px; height: 40px; }
+    }
+
     /* Respect reduced-motion settings */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -621,7 +663,7 @@
       .intro-title, .intro-moon { animation: none; }
       .rise, .rise-group > * { opacity: 1 !important; transform: none !important; transition: none !important; }
       .waypoint-active .x-node-pulse { animation: none; }
-      .hero-bubble, .hero-decor, .hero-scrollcue, .hd-koi-single, .hd-flowers, .hd-hibiscus-front, .avail-dot, .gold-coin, .loader-ticker-track { animation: none !important; }
+      .hero-bubble, .hero-decor, .hero-scrollcue, .hd-koi-single, .hd-flowers, .hd-hibiscus-front, .avail-dot, .gold-coin, .loader-ticker-track, .ripple-ring, .avatar-zoom-card { animation: none !important; }
       .hero-layer, .hero-photo-par, .loader-sticker { transform: none; transition: none; }
       .loader-sticker { opacity: 0; }
       .loader-sticker:first-child { opacity: 1; }
@@ -773,10 +815,15 @@
       aria-hidden="true"
       class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-oxblood-deep/80 via-oxblood-base/35 to-transparent z-10"
     ></div>
+    <div id="ripple-layer" aria-hidden="true"></div>
+
     <div id="hero-stage-content">
       <!-- Top bar: script brand top-left / pill nav centre / stacked socials + talk pill (Albert + Micaela inspo) -->
       <header class="hero-topbar">
-        <a href="#hero" class="hero-brand" aria-label="Ankit Karki — back to top">Ankit<small>©2026</small></a>
+        <div class="hero-brandwrap">
+          <button type="button" class="hero-avatar" id="hero-avatar" aria-label="View enlarged profile photo" aria-haspopup="dialog"><img src="./profile-photo.webp" alt="" width="720" height="720" /></button>
+          <a href="#hero" class="hero-brand" aria-label="Ankit Karki — back to top">Ankit<small>©2026</small></a>
+        </div>
         <nav class="hero-navpill" aria-label="Primary Navigation">
           <button type="button" onclick="sailToWaypoint(0)">About</button>
           <button type="button" onclick="sailToWaypoint(1)">Journey</button>
@@ -812,11 +859,11 @@
           <img src="./bg-caustics.webp" alt="" class="hero-decor hd-caustics" />
           <div class="hero-decor hd-koi-pair"><img src="./koi-pair.webp" alt="" class="koi-medallion" /></div>
           <img src="./koi-single.webp" alt="" class="hero-decor hd-koi-single" />
-          <span class="gold-coin" style="left:-1%;bottom:25%;width:40px;height:40px;font-size:18px">★</span>
-          <span class="gold-coin" style="left:37%;bottom:5%;width:27px;height:27px;font-size:12px;animation-delay:1.2s">★</span>
-          <span class="gold-coin" style="right:29%;top:32%;width:22px;height:22px;font-size:10px;animation-delay:2.1s">★</span>
-          <span class="gold-coin" style="right:5%;top:66%;width:34px;height:34px;font-size:15px;animation-delay:0.7s">★</span>
-          <span class="gold-coin" style="left:57%;top:7%;width:20px;height:20px;font-size:9px;animation-delay:1.7s">★</span>
+          <span class="gold-coin" style="left:-1%;bottom:25%;width:40px;height:40px;font-size:18px"></span>
+          <span class="gold-coin" style="left:37%;bottom:5%;width:27px;height:27px;font-size:12px;animation-delay:1.2s"></span>
+          <span class="gold-coin" style="right:29%;top:32%;width:22px;height:22px;font-size:10px;animation-delay:2.1s"></span>
+          <span class="gold-coin" style="right:1.5%;top:19%;width:34px;height:34px;animation-delay:0.7s"></span>
+          <span class="gold-coin" style="left:57%;top:7%;width:20px;height:20px;font-size:9px;animation-delay:1.7s"></span>
         </div>
 
         <!-- Mid layer: ANKIT (behind the photo) -->
@@ -1639,9 +1686,9 @@
   <footer class="relative z-20 bg-champagne-base p-4 sm:p-8 text-champagne-base">
     <div class="relative overflow-hidden max-w-7xl mx-auto rounded-2xl bg-oxblood-base px-6 py-12 sm:px-12 sm:py-16 shadow-2xl">
       <img loading="lazy" src="./tentacles.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-6 w-56 sm:w-72 opacity-40" />
-      <span class="gold-coin" style="left:5%;bottom:16%;width:30px;height:30px;font-size:13px;z-index:1">★</span>
-      <span class="gold-coin" style="right:7%;top:12%;width:23px;height:23px;font-size:10px;animation-delay:1.4s;z-index:1">★</span>
-      <span class="gold-coin" style="right:22%;bottom:9%;width:36px;height:36px;font-size:16px;animation-delay:0.6s;z-index:1">★</span>
+      <span class="gold-coin" style="left:5%;bottom:16%;width:30px;height:30px;font-size:13px;z-index:1"></span>
+      <span class="gold-coin" style="right:7%;top:12%;width:23px;height:23px;font-size:10px;animation-delay:1.4s;z-index:1"></span>
+      <span class="gold-coin" style="right:22%;bottom:9%;width:36px;height:36px;font-size:16px;animation-delay:0.6s;z-index:1"></span>
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight leading-tight text-champagne-base">
           LET'S BRING IDEAS TO LIFE
@@ -1706,6 +1753,16 @@
   <!-- ========================================================================
        5. FLOATING COMPASS PROGRESS & STUDIO TOOLS DOCK (BOTTOM-LEFT)
        ======================================================================== -->
+  <!-- Enlarged profile photo (tap the top-left avatar) -->
+  <div id="avatar-zoom" class="avatar-zoom" role="dialog" aria-modal="true" aria-label="Enlarged profile photo of Ankit Karki" hidden>
+    <button type="button" class="avatar-zoom-backdrop" id="avatar-zoom-backdrop" aria-label="Close enlarged profile photo"></button>
+    <figure class="avatar-zoom-card">
+      <img src="./profile-photo.webp" alt="Ankit Karki — portrait with street background in Koshi, Nepal" width="720" height="720" />
+      <figcaption>Ankit Karki · Koshi, Nepal</figcaption>
+      <button type="button" id="avatar-zoom-close" aria-label="Close enlarged profile photo">✕</button>
+    </figure>
+  </div>
+
   <div id="hud-dock" class="fixed bottom-4 left-4 z-40 hidden sm:flex items-center gap-2">
     <div class="flex items-center gap-3 bg-oxblood-deep/92 backdrop-blur-md border border-champagne-base/25 rounded-full px-4 py-2 shadow-2xl">
       <svg id="mini-compass" class="w-4 h-4 text-champagne-base transition-transform duration-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2326,6 +2383,63 @@
         });
       };
       const timer = window.setInterval(tick, 650);
+    })();
+  </script>
+  <script>
+    /* Profile avatar zoom + hero water ripples */
+    (() => {
+      const avatarBtn = document.getElementById('hero-avatar');
+      const zoom = document.getElementById('avatar-zoom');
+      const zoomBackdrop = document.getElementById('avatar-zoom-backdrop');
+      const zoomClose = document.getElementById('avatar-zoom-close');
+      const openZoom = () => {
+        if (!zoom) return;
+        zoom.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (zoomClose) zoomClose.focus();
+      };
+      const closeZoom = () => {
+        if (!zoom) return;
+        zoom.hidden = true;
+        document.body.style.overflow = '';
+        if (avatarBtn) avatarBtn.focus();
+      };
+      if (avatarBtn) avatarBtn.addEventListener('click', openZoom);
+      if (zoomBackdrop) zoomBackdrop.addEventListener('click', closeZoom);
+      if (zoomClose) zoomClose.addEventListener('click', closeZoom);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && zoom && !zoom.hidden) closeZoom();
+      });
+
+      const hero = document.getElementById('hero');
+      const layer = document.getElementById('ripple-layer');
+      if (hero && layer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let last = 0;
+        const spawn = (x, y, big) => {
+          const ring = document.createElement('span');
+          ring.className = 'ripple-ring';
+          const size = big ? 64 + Math.random() * 26 : 28 + Math.random() * 16;
+          ring.style.width = size + 'px';
+          ring.style.height = size + 'px';
+          ring.style.left = x + 'px';
+          ring.style.top = y + 'px';
+          if (big) ring.style.animationDelay = '0.14s';
+          layer.appendChild(ring);
+          window.setTimeout(() => ring.remove(), 1700);
+        };
+        hero.addEventListener('pointermove', (e) => {
+          const now = Date.now();
+          if (now - last < 110) return;
+          last = now;
+          const r = hero.getBoundingClientRect();
+          spawn(e.clientX - r.left, e.clientY - r.top, false);
+        });
+        hero.addEventListener('pointerdown', (e) => {
+          const r = hero.getBoundingClientRect();
+          spawn(e.clientX - r.left, e.clientY - r.top, true);
+          spawn(e.clientX - r.left, e.clientY - r.top, false);
+        });
+      }
     })();
   </script>
   <script>
