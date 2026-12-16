@@ -70,14 +70,7 @@
     }
 
     /* Repeating Kinetic Name / Role Typography Wall (inspired by reference graphics) */
-    .typo-wall-stroke {
-      color: transparent;
-      -webkit-text-stroke: 1.4px rgba(205, 233, 245, 0.28);
-    }
 
-    .typo-wall-solid {
-      color: rgba(205, 233, 245, 0.88);
-    }
 
     /* Seamless Borderless Editorial Cutout Stage (matches reference hero) */
     .hero-cutout-canvas {
@@ -90,14 +83,7 @@
     }
 
     /* Oxblood-toned repeating typography for the Champagne Gold band */
-    .typo-wall-stroke-oxblood {
-      color: transparent;
-      -webkit-text-stroke: 1.4px rgba(10, 48, 73, 0.14);
-    }
 
-    .typo-wall-solid-oxblood {
-      color: rgba(10, 48, 73, 0.12);
-    }
 
     /* Rotating Circular Stamp Animation */
     @keyframes spinSlow {
@@ -342,9 +328,6 @@
 
     /* Koi composition in the hero */
     .koi-medallion { transform: rotate(-12deg); } /* perf: static tilt instead of endless rotation repaint */
-    @keyframes koiSpin { to { transform: rotate(360deg); } }
-    .koi-float { animation: koiFloat 7s ease-in-out infinite alternate; }
-    @keyframes koiFloat { from { transform: translateY(0) rotate(-14deg); } to { transform: translateY(-10px) rotate(-9deg); } }
 
     /* ==========================================================================
        FRONT PAGE REVAMP — Micaela-style loader + layered name sandwich hero
@@ -374,19 +357,14 @@
     @keyframes heroSwim { from { transform: translate(0, 0) rotate(-14deg); } to { transform: translate(16px, -10px) rotate(-6deg); } }
     @keyframes heroDrift { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-10px) rotate(-3deg); } }
     @keyframes heroDrift2 { from { transform: translateY(0) rotate(12deg); } to { transform: translateY(-8px) rotate(17deg); } }
-    @keyframes heroBubble { 0% { transform: translateY(26px); opacity: 0; } 15% { opacity: 0.85; } 85% { opacity: 0.85; } 100% { transform: translateY(-90px); opacity: 0; } }
     @keyframes heroCue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
     .hd-caustics { right: -130px; top: -170px; width: 520px; height: 520px; object-fit: cover; border-radius: 50%; opacity: 0.16; }
     .hd-koi-pair { left: 50%; top: 3%; width: min(40vw, 400px); margin-left: calc(min(40vw, 400px) / -2); opacity: 0.5; }
     .hd-koi-pair img { width: 100%; height: auto; display: block; }
     .hd-koi-single { left: 4%; top: 1%; width: clamp(90px, 14vw, 165px); opacity: 0.92; animation: heroSwim 7s ease-in-out infinite alternate; }
-    .hd-foam { right: -46px; top: -34px; width: clamp(120px, 18vw, 200px); opacity: 0.3; transform: rotate(18deg); }
-    .hd-tentacles { left: -52px; bottom: -26px; width: min(38vw, 320px); opacity: 0.55; }
-    .hd-tentacles-r { right: -32px; bottom: -12px; width: min(30vw, 250px); opacity: 0.38; transform: scaleX(-1); }
     .hd-flowers { left: -18px; bottom: -34px; width: clamp(150px, 24vw, 260px); z-index: 3; animation: heroDrift 9s ease-in-out infinite alternate; filter: drop-shadow(0 18px 30px rgba(2, 17, 27, 0.45)); }
     .hd-hibiscus-front { right: 27%; top: 6%; width: clamp(78px, 11vw, 130px); z-index: 21; animation: heroDrift2 8s ease-in-out infinite alternate; filter: drop-shadow(0 16px 26px rgba(2, 17, 27, 0.5)); }
     .hd-compass { left: 24%; bottom: 15%; width: clamp(82px, 10vw, 118px); z-index: 22; }
-    .hero-bubble { position: absolute; border-radius: 9999px; border: 1px solid rgba(205, 233, 245, 0.4); background: rgba(205, 233, 245, 0.07); animation: heroBubble 10s linear infinite; }
     .hero-word { position: absolute; font-family: 'Syne', sans-serif; font-weight: 800; text-transform: uppercase; line-height: 0.78; letter-spacing: -0.01em; white-space: nowrap; }
     .hero-word-inner { display: block; transform: scale(0.86, 1.32); }
     .hero-word-ankit { top: 10%; left: 1%; z-index: 2; font-size: clamp(4.2rem, 16.5vw, 13.5rem); color: #CDE9F5; transform-origin: left top; }
@@ -395,9 +373,6 @@
     .hero-word-karki .hero-word-inner { transform-origin: right bottom; }
     .hero-greet { position: absolute; top: 1.2%; left: 50%; transform: translateX(-50%); z-index: 25; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #f7eeca; white-space: nowrap; }
     .hero-code { position: absolute; right: 35%; bottom: 17%; z-index: 31; font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 5vw, 3.4rem); line-height: 1; color: #f7eeca; transform: rotate(-7deg); text-shadow: 4px 4px 0 #041C2C; }
-    .hero-side { position: absolute; right: 3%; top: 29%; z-index: 20; width: 232px; display: none; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; line-height: 1.95; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(205, 233, 245, 0.88); }
-    .hero-side-code { font-family: 'Syne', sans-serif; font-size: 21px; font-weight: 800; letter-spacing: 0; color: #f7eeca; }
-    @media (min-width: 1100px) { .hero-side { display: block; } }
     @media (max-width: 640px) { .hero-word-ankit { top: 13%; } .hero-code { right: 30%; bottom: 20%; } .hd-compass { left: 30%; } }
 
     /* --- Hero top bar: script brand / pill nav / stacked socials --- */
@@ -430,12 +405,9 @@
     .hero-scrollcue { margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(205, 233, 245, 0.72); animation: heroCue 1.8s ease-in-out infinite; }
 
     /* --- Clean hero pass: more empty space, fewer stickers, sharp photo, clearer name --- */
-    #theme-typo-backdrop { opacity: 0.07; }
-    #hero .marble-blend { display: none; }
     .hd-caustics { opacity: 0.07; }
     .hd-koi-pair { opacity: 0.15; width: min(30vw, 300px); }
     .hd-koi-single { opacity: 0.7; width: clamp(72px, 10vw, 120px); }
-    .hd-foam, .hd-tentacles, .hd-tentacles-r, .hero-bubble, .hd-compass, .hero-side { display: none !important; }
     .hd-flowers { left: -8px; bottom: -16px; width: clamp(105px, 15vw, 175px); opacity: 0.92; }
     .hd-hibiscus-front { right: 26%; top: 11%; width: clamp(52px, 7vw, 84px); }
     .hero-word-inner { transform: scale(0.94, 1.16); }
@@ -481,11 +453,8 @@
     .proj-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .proj-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 9999px; border: 1px solid rgba(247, 238, 202, 0.38); color: #f7eeca; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
     .proj-link:hover { background: #CDE9F5; border-color: #CDE9F5; color: #041C2C; }
-    #band-typo-backdrop { opacity: 0.4; }
 
     /* Compass emblem + treasure-chest card flourish + paper texture on light cards */
-    .compass-float { animation: compassSway 9s ease-in-out infinite alternate; }
-    @keyframes compassSway { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(-6px); } }
     .waypoint-card { position: relative; }
     .chest { position: absolute; bottom: -64px; right: 22px; width: 96px; height: 88px; z-index: 30; pointer-events: none; filter: drop-shadow(0 12px 18px rgba(2, 17, 27, 0.45)); }
     .chest img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -499,11 +468,6 @@
     .projects-scroll > *:hover { transform: translateY(-2px); }
 
     /* Soft-blend the marble splash so its edges melt into the background */
-    .marble-blend {
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 52%, transparent 78%);
-      mask-image: radial-gradient(ellipse at center, #000 52%, transparent 78%);
-      filter: blur(1px);
-    }
 
     /* Visible keyboard focus everywhere */
     :focus-visible {
@@ -612,7 +576,6 @@
 
     /* --- v3: original name sandwich restored (ANKIT top-left behind photo, KARKI bottom-right front);
            CSIT watermark removed; circular profile avatar with zoom; mouse water ripples --- */
-    #theme-typo-backdrop, #band-typo-backdrop { display: none !important; }
     .hero-word-ankit { top: 10%; left: 1%; right: auto; bottom: auto; text-align: left; font-size: clamp(4.2rem, 16.5vw, 13.5rem); }
     .hero-word-ankit .hero-word-inner { transform-origin: left top; }
     .hero-word-karki { top: auto; bottom: 0.5%; right: 1%; left: auto; text-align: right; font-size: clamp(3.6rem, 14.5vw, 11.5rem); }
@@ -782,41 +745,7 @@
   </div>
 
   <!-- ========================================================================
-       0. WHOLE-THEME REPEATING TYPOGRAPHIC BACKDROP (CSIT / ANKIT PATTERN)
-       ======================================================================== -->
-  <div
-    id="theme-typo-backdrop"
-    aria-hidden="true"
-    class="pointer-events-none select-none fixed inset-0 z-0 overflow-hidden flex flex-col justify-between py-4 -rotate-6 scale-110 opacity-[0.18]"
-  >
-    <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-      <span class="typo-wall-solid">CSIT</span><span class="typo-wall-stroke">CSITCSITCSITCSITCSIT</span>
-    </div>
-    <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-      <span class="typo-wall-stroke">CSIT</span><span class="typo-wall-solid">CSIT</span><span class="typo-wall-stroke">CSITCSITCSITCSIT</span>
-    </div>
-    <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-      <span class="typo-wall-stroke">CSITCSIT</span><span class="typo-wall-solid">CSIT</span><span class="typo-wall-stroke">CSITCSITCSIT</span>
-    </div>
-    <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-      <span class="typo-wall-stroke">CSITCSITCSIT</span><span class="typo-wall-solid">CSIT</span><span class="typo-wall-stroke">CSITCSIT</span>
-    </div>
-    <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-      <span class="typo-wall-stroke">CSITCSITCSITCSIT</span><span class="typo-wall-solid">CSIT</span><span class="typo-wall-stroke">CSIT</span>
-    </div>
-    <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-      <span class="typo-wall-solid">CSIT</span><span class="typo-wall-stroke">CSITCSITCSITCSITCSIT</span>
-    </div>
-    <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-      <span class="typo-wall-stroke">CSIT</span><span class="typo-wall-solid">CSIT</span><span class="typo-wall-stroke">CSITCSITCSITCSIT</span>
-    </div>
-    <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-      <span class="typo-wall-stroke">CSITCSIT</span><span class="typo-wall-solid">CSIT</span><span class="typo-wall-stroke">CSITCSITCSIT</span>
-    </div>
-    <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-      <span class="typo-wall-stroke">CSITCSITCSIT</span><span class="typo-wall-solid">CSIT</span><span class="typo-wall-stroke">CSITCSIT</span>
-    </div>
-  </div>
+  <!-- (CSIT typographic watermark removed) -->
 
   <!-- ========================================================================
        1. TOP EDITORIAL NAVIGATION & STUDIO HERO (SEAMLESS SINGLE CANVAS)
@@ -994,26 +923,6 @@
     >
       <img decoding="async" loading="lazy" src="./flowers.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-6 top-8 w-44 sm:w-60 rotate-6 opacity-90 hidden sm:block" />
       <span class="ghost-num ghost-num-dark" style="top:14px;right:3%" aria-hidden="true">01</span>
-      <!-- Subtle Whole-Theme Repeating Typography Pattern Adapted for Champagne Band -->
-      <div
-        id="band-typo-backdrop"
-        aria-hidden="true"
-        class="pointer-events-none select-none absolute inset-0 overflow-hidden flex flex-col justify-between py-2 -rotate-6 scale-110"
-      >
-        <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-          <span class="typo-wall-solid-oxblood">CSIT</span><span class="typo-wall-stroke-oxblood">CSITCSITCSITCSITCSIT</span>
-        </div>
-        <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-          <span class="typo-wall-stroke-oxblood">CSIT</span><span class="typo-wall-solid-oxblood">CSIT</span><span class="typo-wall-stroke-oxblood">CSITCSITCSITCSIT</span>
-        </div>
-        <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-          <span class="typo-wall-stroke-oxblood">CSITCSIT</span><span class="typo-wall-solid-oxblood">CSIT</span><span class="typo-wall-stroke-oxblood">CSITCSITCSIT</span>
-        </div>
-        <div class="whitespace-nowrap font-display font-extrabold text-5xl sm:text-7xl tracking-tight leading-[0.95]">
-          <span class="typo-wall-stroke-oxblood">CSITCSITCSIT</span><span class="typo-wall-solid-oxblood">CSIT</span><span class="typo-wall-stroke-oxblood">CSITCSIT</span>
-        </div>
-      </div>
-
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
@@ -1952,10 +1861,22 @@
       }
     }
 
+    /* Debounced route recompute: fullscreen/resize transitions fire dozens of events,
+       and each full rebuild is expensive — coalesce them into one trailing pass. */
+    let routeRecomputeTimer = null;
+    function scheduleRouteRecompute() {
+      window.clearTimeout(routeRecomputeTimer); /* trailing debounce: one recompute, after the storm ends */
+      routeRecomputeTimer = window.setTimeout(() => {
+        routeRecomputeTimer = null;
+        computeWindingRoute();
+      }, 120);
+    }
+
     function mapPointToPathLength(pathEl, targetPt, maxLen) {
       let best = 0;
       let minD = Infinity;
-      for (let l = 0; l <= maxLen; l += 4) {
+      const step = Math.max(8, maxLen / 500); /* ~500 samples/node instead of thousands */
+      for (let l = 0; l <= maxLen; l += step) {
         const p = pathEl.getPointAtLength(l);
         const d = Math.hypot(p.x - targetPt.x, p.y - targetPt.y);
         if (d < minD) {
@@ -2264,10 +2185,6 @@
       step();
     }
 
-    function replayIntro() {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      runIntroPreloader();
-    }
 
     // =========================================================================
     // TBATE QUOTE CYCLER
@@ -2286,37 +2203,6 @@
       document.querySelectorAll('#site-footer, [data-waypoint="4"]').forEach((el) => hudObserver.observe(el)); /* NB: bare 'footer' would also match the blockquote attribution <footer> in About */
     }
 
-    const tbateQuotes = [
-      {
-        text: '“The past is something to learn from, not to live in—every step forward is a new beginning.”',
-        author: 'ARTHUR LEYWIN • TBATE',
-      },
-      {
-        text: '“Live, Arthur. Even if you have to start over, live a life you won’t regret.”',
-        author: 'LADY SYLVIA • TBATE',
-      },
-      {
-        text: '“Strength isn’t measured by the absence of fear, but by moving forward despite it.”',
-        author: 'KING GREY • TBATE',
-      },
-    ];
-    let tbateQuoteIdx = 0;
-
-    function cycleTbateQuote() {
-      tbateQuoteIdx = (tbateQuoteIdx + 1) % tbateQuotes.length;
-      const quoteEl = document.getElementById('tbate-quote-text');
-      const authorEl = document.getElementById('tbate-quote-author');
-      if (quoteEl) quoteEl.textContent = tbateQuotes[tbateQuoteIdx].text;
-      if (authorEl) authorEl.textContent = tbateQuotes[tbateQuoteIdx].author;
-    }
-
-    function cycleTbateQuoteKey(e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        cycleTbateQuote();
-      }
-    }
-
     /* perf: at most one scroll calculation per frame, and wake the trail loop only on scroll */
     let scrollTicking = false;
     window.addEventListener('scroll', () => {
@@ -2328,7 +2214,8 @@
         animateTrail();
       });
     }, { passive: true });
-    window.addEventListener('resize', computeWindingRoute);
+    window.addEventListener('resize', scheduleRouteRecompute);
+    document.addEventListener('fullscreenchange', scheduleRouteRecompute);
     // Start the intro immediately (this script runs at the end of <body>)
     // instead of waiting for full window load behind the Tailwind CDN and fonts.
     // Click / tap / any key skips it.
