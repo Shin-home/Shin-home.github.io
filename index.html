@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ankit Karki — CSIT Student & Aspiring AI Full-Stack Developer</title>
+  <title>Ankit Karki — CSIT Student & Frontend Developer</title>
   <meta name="description" content="Portfolio of Ankit Karki, a B.Sc. CSIT student in Nepal building interactive web experiences — and learning to build intelligent full-stack applications powered by AI." />
   <meta name="theme-color" content="#041C2C" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Ankit Karki — CSIT Student & Aspiring AI Full-Stack Developer" />
+  <meta property="og:title" content="Ankit Karki — CSIT Student & Frontend Developer" />
   <meta property="og:description" content="Interactive treasure-map portfolio: CSIT journey, projects, skills and contact. Built with HTML, Tailwind CSS and vanilla JavaScript." />
-  <meta property="og:image" content="./og-image.jpg" />
+  <meta property="og:image" content="https://shin-home.github.io/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ankit Karki — CSIT Student & Aspiring AI Full-Stack Developer" />
+  <meta name="twitter:title" content="Ankit Karki — CSIT Student & Frontend Developer" />
   <meta name="twitter:description" content="Interactive treasure-map portfolio: CSIT journey, projects, skills and contact." />
-  <meta name="twitter:image" content="./og-image.jpg" />
+  <meta name="twitter:image" content="https://shin-home.github.io/og-image.jpg" />
 
   <!-- Tailwind CSS -->
   <link rel="stylesheet" href="./tailwind-built.css" />
@@ -346,6 +346,143 @@
     .koi-float { animation: koiFloat 7s ease-in-out infinite alternate; }
     @keyframes koiFloat { from { transform: translateY(0) rotate(-14deg); } to { transform: translateY(-10px) rotate(-9deg); } }
 
+    /* ==========================================================================
+       FRONT PAGE REVAMP — Micaela-style loader + layered name sandwich hero
+       (ANKIT behind photo / KARKI in front / flowers & koi around)
+       ========================================================================== */
+    /* --- Loader: solid screen, giant morphing %, swapping centre stickers --- */
+    .loader-corner { position: absolute; top: 22px; left: 24px; z-index: 20; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(205, 233, 245, 0.7); transition: opacity 0.4s ease; }
+    .loader-corner-br { top: auto; left: auto; right: 24px; bottom: 22px; }
+    .loader-tag { position: absolute; top: 24px; left: 0; right: 0; text-align: center; z-index: 20; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247, 238, 202, 0.85); white-space: nowrap; transition: opacity 0.4s ease; }
+    .loader-stage { position: relative; width: min(280px, 54vw); aspect-ratio: 1 / 1; }
+    .loader-sticker { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.65) rotate(-7deg); transition: opacity 0.32s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
+    .loader-sticker.is-active { opacity: 1; transform: scale(1) rotate(-3deg); }
+    .loader-sticker.sticker-b.is-active { transform: scale(1) rotate(3deg); }
+    .loader-sticker.sticker-c.is-active { transform: scale(1) rotate(-1.5deg); }
+    .loader-sticker img { width: 80%; height: 80%; object-fit: contain; background: rgba(247, 238, 202, 0.94); padding: 16px; border-radius: 22px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); }
+    .loader-pct { position: absolute; left: 3%; bottom: 2.5%; z-index: 20; display: block; font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(6rem, 19vw, 14rem); line-height: 0.78; letter-spacing: -0.02em; color: #f7eeca; font-variant-numeric: tabular-nums slashed-zero; transform-origin: left bottom; text-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); transition: opacity 0.4s ease; }
+    .loader-bar { position: absolute; left: 0; bottom: 0; z-index: 21; width: 100%; height: 4px; background: #CDE9F5; transform: scaleX(0); transform-origin: left; transition: opacity 0.4s ease; }
+    body:not(.preloader-active) .loader-fade { opacity: 0; }
+
+    /* --- Hero layers & decor --- */
+    .hero-layer { position: absolute; inset: 0; pointer-events: none; will-change: transform; transition: transform 0.4s ease-out; }
+    .hero-layer-back { z-index: 1; }
+    .hero-layer-mid { z-index: 2; }
+    .hero-layer-front { z-index: 20; }
+    .hero-decor { position: absolute; user-select: none; }
+    .hero-photo-par { transition: transform 0.4s ease-out; will-change: transform; }
+    @keyframes heroSwim { from { transform: translate(0, 0) rotate(-14deg); } to { transform: translate(16px, -10px) rotate(-6deg); } }
+    @keyframes heroDrift { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-10px) rotate(-3deg); } }
+    @keyframes heroDrift2 { from { transform: translateY(0) rotate(12deg); } to { transform: translateY(-8px) rotate(17deg); } }
+    @keyframes heroBubble { 0% { transform: translateY(26px); opacity: 0; } 15% { opacity: 0.85; } 85% { opacity: 0.85; } 100% { transform: translateY(-90px); opacity: 0; } }
+    @keyframes heroCue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    .hd-caustics { right: -130px; top: -170px; width: 520px; height: 520px; object-fit: cover; border-radius: 50%; opacity: 0.16; }
+    .hd-koi-pair { left: 50%; top: 3%; width: min(40vw, 400px); margin-left: calc(min(40vw, 400px) / -2); opacity: 0.5; }
+    .hd-koi-pair img { width: 100%; height: auto; display: block; }
+    .hd-koi-single { left: 4%; top: 1%; width: clamp(90px, 14vw, 165px); opacity: 0.92; animation: heroSwim 7s ease-in-out infinite alternate; }
+    .hd-foam { right: -46px; top: -34px; width: clamp(120px, 18vw, 200px); opacity: 0.3; transform: rotate(18deg); }
+    .hd-tentacles { left: -52px; bottom: -26px; width: min(38vw, 320px); opacity: 0.55; }
+    .hd-tentacles-r { right: -32px; bottom: -12px; width: min(30vw, 250px); opacity: 0.38; transform: scaleX(-1); }
+    .hd-flowers { left: -18px; bottom: -34px; width: clamp(150px, 24vw, 260px); z-index: 3; animation: heroDrift 9s ease-in-out infinite alternate; filter: drop-shadow(0 18px 30px rgba(2, 17, 27, 0.45)); }
+    .hd-hibiscus-front { right: 27%; top: 6%; width: clamp(78px, 11vw, 130px); z-index: 21; animation: heroDrift2 8s ease-in-out infinite alternate; filter: drop-shadow(0 16px 26px rgba(2, 17, 27, 0.5)); }
+    .hd-compass { left: 24%; bottom: 15%; width: clamp(82px, 10vw, 118px); z-index: 22; }
+    .hero-bubble { position: absolute; border-radius: 9999px; border: 1px solid rgba(205, 233, 245, 0.4); background: rgba(205, 233, 245, 0.07); animation: heroBubble 10s linear infinite; }
+    .hero-word { position: absolute; font-family: 'Syne', sans-serif; font-weight: 800; text-transform: uppercase; line-height: 0.78; letter-spacing: -0.01em; white-space: nowrap; }
+    .hero-word-inner { display: block; transform: scale(0.86, 1.32); }
+    .hero-word-ankit { top: 10%; left: 1%; z-index: 2; font-size: clamp(4.2rem, 16.5vw, 13.5rem); color: #CDE9F5; transform-origin: left top; }
+    .hero-word-ankit .hero-word-inner { transform-origin: left top; }
+    .hero-word-karki { bottom: 0.5%; right: 1%; z-index: 30; font-size: clamp(3.6rem, 14.5vw, 11.5rem); color: #f7eeca; text-shadow: 7px 7px 0 #041C2C; transform-origin: right bottom; }
+    .hero-word-karki .hero-word-inner { transform-origin: right bottom; }
+    .hero-greet { position: absolute; top: 1.2%; left: 50%; transform: translateX(-50%); z-index: 25; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #f7eeca; white-space: nowrap; }
+    .hero-code { position: absolute; right: 35%; bottom: 17%; z-index: 31; font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 5vw, 3.4rem); line-height: 1; color: #f7eeca; transform: rotate(-7deg); text-shadow: 4px 4px 0 #041C2C; }
+    .hero-side { position: absolute; right: 3%; top: 29%; z-index: 20; width: 232px; display: none; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; line-height: 1.95; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(205, 233, 245, 0.88); }
+    .hero-side-code { font-family: 'Syne', sans-serif; font-size: 21px; font-weight: 800; letter-spacing: 0; color: #f7eeca; }
+    @media (min-width: 1100px) { .hero-side { display: block; } }
+    @media (max-width: 640px) { .hero-word-ankit { top: 13%; } .hero-code { right: 30%; bottom: 20%; } .hd-compass { left: 30%; } }
+
+    /* --- Hero top bar: script brand / pill nav / stacked socials --- */
+    .hero-topbar { position: relative; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 80rem; margin: 0 auto; padding: 18px 20px 4px; }
+    @media (min-width: 640px) { .hero-topbar { padding: 22px 32px 6px; } }
+    .hero-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 31px; line-height: 1; color: #f7eeca; text-decoration: none; white-space: nowrap; }
+    .hero-brand small { font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; color: rgba(205, 233, 245, 0.7); margin-left: 8px; vertical-align: middle; }
+    .hero-navpill { display: none; align-items: center; gap: 2px; padding: 5px; border-radius: 9999px; border: 1px solid rgba(205, 233, 245, 0.28); background: rgba(4, 28, 44, 0.55); }
+    @media (min-width: 900px) { .hero-navpill { display: flex; } }
+    .hero-navpill button { padding: 0 16px; min-height: 40px; border: 0; border-radius: 9999px; background: transparent; color: rgba(205, 233, 245, 0.88); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease; }
+    .hero-navpill button:hover { background: #CDE9F5; color: #041C2C; }
+    .hero-topright { display: flex; align-items: center; gap: 20px; }
+    .hero-socials { display: none; flex-direction: column; gap: 3px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+    @media (min-width: 640px) { .hero-socials { display: flex; } }
+    .hero-socials a { color: rgba(205, 233, 245, 0.78); text-decoration: none; transition: color 0.25s ease; }
+    .hero-socials a:hover { color: #f7eeca; }
+    .hero-talk { min-height: 44px; padding: 0 20px; border-radius: 9999px; border: 1px solid #f7eeca; background: #f7eeca; color: #041C2C; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color 0.25s ease, transform 0.25s ease; }
+    .hero-talk:hover { background: #CDE9F5; border-color: #CDE9F5; transform: translateY(-1px); }
+
+    /* --- Hero stage & photo --- */
+    .hero-stage { position: relative; z-index: 5; width: 100%; max-width: 80rem; margin: 0 auto; min-height: clamp(470px, 64svh, 680px); }
+    .hero-photo { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 10; height: min(90%, 640px); display: flex; align-items: flex-end; }
+    .hero-photo-par { height: 100%; }
+    .hero-photo .rise { height: 100%; }
+    .hero-photo img { height: 100%; width: auto; max-width: 84vw; display: block; transform: scale(1.14); transform-origin: center bottom; }
+    .hero-foot { position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; max-width: 80rem; margin: 0 auto; padding: 6px 20px 34px; }
+    @media (min-width: 640px) { .hero-foot { padding: 6px 32px 38px; } }
+    .hero-foot-meta { text-align: left; }
+    @media (min-width: 1024px) { .hero-foot-meta { text-align: right; } }
+    .hero-scrollcue { margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(205, 233, 245, 0.72); animation: heroCue 1.8s ease-in-out infinite; }
+
+    /* --- Clean hero pass: more empty space, fewer stickers, sharp photo, clearer name --- */
+    #theme-typo-backdrop { opacity: 0.07; }
+    #hero .marble-blend { display: none; }
+    .hd-caustics { opacity: 0.07; }
+    .hd-koi-pair { opacity: 0.15; width: min(30vw, 300px); }
+    .hd-koi-single { opacity: 0.7; width: clamp(72px, 10vw, 120px); }
+    .hd-foam, .hd-tentacles, .hd-tentacles-r, .hero-bubble, .hd-compass, .hero-side { display: none !important; }
+    .hd-flowers { left: -8px; bottom: -16px; width: clamp(105px, 15vw, 175px); opacity: 0.92; }
+    .hd-hibiscus-front { right: 26%; top: 11%; width: clamp(52px, 7vw, 84px); }
+    .hero-word-inner { transform: scale(0.94, 1.16); }
+    .hero-word-ankit { color: #EAF7FE; text-shadow: 5px 5px 0 rgba(4, 28, 44, 0.45); }
+    .hero-word-karki { text-shadow: 8px 8px 0 #041C2C; }
+    .hero-code { right: 21%; bottom: 30%; font-size: clamp(1.2rem, 2.6vw, 2rem); }
+    .hero-stage { min-height: clamp(480px, 62svh, 640px); }
+    .hero-photo img { transform: scale(1.03); }
+    .hero-cutout-canvas { filter: contrast(1.14) saturate(1.05) drop-shadow(0 14px 20px rgba(2, 17, 27, 0.5)); }
+    .hero-topbar { padding-top: 26px; }
+    @media (min-width: 640px) { .hero-topbar { padding-top: 30px; } }
+    .hero-foot { padding: 14px 20px 52px; }
+    @media (min-width: 640px) { .hero-foot { padding: 16px 32px 58px; } }
+    @media (max-width: 640px) { .hero-code { right: 10%; bottom: 32%; } .hd-hibiscus-front { right: 18%; top: 8%; } }
+
+    /* --- Hero redesign v2: name fully readable on the left, photo as a clean right column (nothing overlaps the letters) --- */
+    .hero-word-ankit { top: 12%; left: 4%; font-size: clamp(3.6rem, 12vw, 9.5rem); }
+    .hero-word-karki { top: 41%; left: 4%; right: auto; bottom: auto; font-size: clamp(3rem, 10.5vw, 8.2rem); }
+    .hero-word-karki .hero-word-inner { transform-origin: left top; }
+    .hero-greet { left: 4%; top: 5%; transform: none; }
+    .hero-photo { left: auto; right: 3%; transform: none; height: min(97%, 660px); }
+    .hd-caustics { right: -60px; top: -120px; }
+    .hd-koi-pair { left: 62%; top: 1%; margin-left: 0; width: min(24vw, 270px); opacity: 0.14; }
+    .hd-flowers { left: auto; right: -22px; bottom: -24px; width: clamp(92px, 12vw, 145px); }
+    .hd-hibiscus-front { right: 29%; top: 6%; }
+    .hero-photo img { -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, #000 88%, transparent 100%); }
+    .hero-code { left: auto; right: 24%; bottom: 36%; }
+    @media (max-width: 899px) {
+      .hero-word-ankit { left: 0; right: 0; top: 11%; text-align: center; font-size: clamp(3.2rem, 17vw, 5.5rem); }
+      .hero-word-ankit .hero-word-inner { transform-origin: center top; }
+      .hero-word-karki { left: 0; right: 0; top: 30%; text-align: center; font-size: clamp(2.8rem, 15vw, 5rem); }
+      .hero-word-karki .hero-word-inner { transform-origin: center top; }
+      .hero-greet { left: 0; right: 0; top: 3%; transform: none; text-align: center; }
+      .hero-photo { left: 50%; right: auto; transform: translateX(-50%); height: 47%; }
+      .hd-koi-pair { left: 50%; margin-left: -110px; width: 220px; top: 0; }
+      .hd-flowers { left: auto; right: -14px; bottom: -10px; width: 110px; }
+      .hd-hibiscus-front { right: 5%; top: 4%; }
+      .hero-code { display: none; }
+    }
+
+    /* Projects: no scroll-within-scroll; per-project link pills */
+    .projects-scroll { max-height: none !important; overflow-y: visible !important; }
+    .proj-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .proj-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 9999px; border: 1px solid rgba(247, 238, 202, 0.38); color: #f7eeca; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+    .proj-link:hover { background: #CDE9F5; border-color: #CDE9F5; color: #041C2C; }
+    #band-typo-backdrop { opacity: 0.4; }
+
     /* Compass emblem + treasure-chest card flourish + paper texture on light cards */
     .compass-float { animation: compassSway 9s ease-in-out infinite alternate; }
     @keyframes compassSway { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(-6px); } }
@@ -380,6 +517,51 @@
       .waypoint-card p { font-size: 13px; }
     }
 
+    /* ==========================================================================
+       PRO SYSTEM (Lapa-winner patterns): ghost numbers, stat strip, work
+       covers/index meta, skill hierarchy, availability + live clock, footer giant
+       ========================================================================== */
+    .ghost-num { position: absolute; z-index: 0; font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(6.5rem, 17vw, 12.5rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px rgba(205, 233, 245, 0.13); pointer-events: none; user-select: none; }
+    .ghost-num-dark { -webkit-text-stroke-color: rgba(10, 48, 73, 0.16); }
+    .pro-quote { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(1.55rem, 3.4vw, 2.35rem); line-height: 1.25; }
+    .stat-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px; margin-top: 46px; padding-top: 24px; border-top: 1px solid rgba(10, 48, 73, 0.22); }
+    @media (min-width: 768px) { .stat-strip { grid-template-columns: repeat(4, 1fr); } }
+    .stat-num { display: block; font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1; color: #0A3049; font-variant-numeric: tabular-nums slashed-zero; }
+    .stat-label { display: block; margin-top: 7px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(10, 48, 73, 0.66); }
+    .projects-scroll { max-height: 560px; }
+    @media (min-width: 640px) { .projects-scroll { max-height: 640px; } }
+    .work-cover { margin-top: 10px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(205, 233, 245, 0.15); background: #041C2C; aspect-ratio: 16 / 8; }
+    .work-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .work-cover img.work-cover-contain { object-fit: contain; padding: 12px; }
+    .group:hover .work-cover img { transform: scale(1.05); }
+    .work-code { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 18px; background: radial-gradient(ellipse at center, rgba(20, 80, 111, 0.9) 0%, #041C2C 75%); font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: #f7eeca; font-variant-numeric: tabular-nums slashed-zero; }
+    .journey-meta { display: block; margin-top: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.68; }
+    .skill-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: rgba(205, 233, 245, 0.75); }
+    .contact-h { font-size: clamp(2rem, 4.8vw, 3.3rem); }
+    .avail { display: block; margin-top: 18px; max-width: 420px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.9; text-transform: uppercase; color: rgba(205, 233, 245, 0.85); }
+    .avail-dot { display: inline-block; vertical-align: 2px; margin-right: 9px; width: 8px; height: 8px; border-radius: 9999px; background: #f7eeca; animation: availPulse 2.2s ease-out infinite; }
+    @keyframes availPulse { 0% { box-shadow: 0 0 0 0 rgba(247, 238, 202, 0.55); } 70% { box-shadow: 0 0 0 9px rgba(247, 238, 202, 0); } 100% { box-shadow: 0 0 0 0 rgba(247, 238, 202, 0); } }
+    .local-time { font-variant-numeric: tabular-nums slashed-zero; color: #f7eeca; }
+    .footer-giant { margin-top: 30px; margin-bottom: -10px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 7.6vw, 6.5rem); line-height: 0.82; text-align: center; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(205, 233, 245, 0.22); user-select: none; pointer-events: none; }
+
+    /* Playable Pong (Project 05) — custom classes only, no new Tailwind utilities */
+    .pong-wrap { margin-top: 10px; border: 1px solid rgba(205, 233, 245, 0.18); border-radius: 12px; overflow: hidden; background: #12141c; }
+    .pong-canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; touch-action: none; cursor: pointer; }
+    .pong-canvas:focus-visible { outline: 2px solid #CDE9F5; outline-offset: -2px; }
+    .pong-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .pong-btn { min-height: 44px; padding: 0 16px; border-radius: 9999px; border: 1px solid rgba(205, 233, 245, 0.35); background: rgba(205, 233, 245, 0.08); color: #CDE9F5; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+    .pong-btn:hover { background: rgba(205, 233, 245, 0.18); border-color: rgba(205, 233, 245, 0.6); }
+    .pong-btn-primary { background: #CDE9F5; border-color: #CDE9F5; color: #041C2C; }
+    .pong-btn-primary:hover { background: #f7eeca; border-color: #f7eeca; }
+    .pong-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9999px; border: 1px solid rgba(205, 233, 245, 0.25); background: rgba(205, 233, 245, 0.08); }
+    .pong-seg button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 9999px; background: transparent; color: rgba(205, 233, 245, 0.8); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+    .pong-seg button[aria-pressed="true"] { background: #CDE9F5; color: #041C2C; }
+    .pong-pad { display: flex; gap: 8px; margin-top: 8px; }
+    .pong-pad-btn { flex: 1; min-height: 48px; user-select: none; -webkit-user-select: none; touch-action: none; }
+    .pong-status { margin-top: 8px; min-height: 1.3em; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; color: rgba(205, 233, 245, 0.78); font-variant-numeric: tabular-nums slashed-zero; }
+    .pong-source { display: inline-block; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #f7eeca; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .pong-source:hover { color: #CDE9F5; }
+
     /* Respect reduced-motion settings */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -391,6 +573,10 @@
       .intro-title, .intro-moon { animation: none; }
       .rise, .rise-group > * { opacity: 1 !important; transform: none !important; transition: none !important; }
       .waypoint-active .x-node-pulse { animation: none; }
+      .hero-bubble, .hero-decor, .hero-scrollcue, .hd-koi-single, .hd-flowers, .hd-hibiscus-front, .avail-dot { animation: none !important; }
+      .hero-layer, .hero-photo-par, .loader-sticker { transform: none; transition: none; }
+      .loader-sticker { opacity: 0; }
+      .loader-sticker:first-child { opacity: 1; }
     }
   </style>
   <link rel="canonical" href="https://shin-home.github.io/" />
@@ -443,116 +629,28 @@
       />
     </svg>
 
-    <!-- Centerpiece: Minimalist Circular Cutout of a Boat Sailing the Sea -->
+    <!-- Centerpiece: Micaela-style loader — solid screen, giant morphing %, sticker swaps -->
     <div
       id="preloader-medallion"
       class="relative z-10 flex flex-col items-center text-center px-6 transition-all duration-700 ease-out"
     >
-      <div class="relative w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center">
-        <svg viewBox="0 0 200 200" class="w-full h-full overflow-visible drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]">
-          <defs>
-            <!-- Strict Circular Cutout Clip -->
-            <clipPath id="boat-circle-clip">
-              <circle cx="100" cy="100" r="76" />
-            </clipPath>
-
-            <!-- Clean Deep Oxblood Sky -->
-            <linearGradient id="portholeSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#041C2C" />
-              <stop offset="100%" stop-color="#0A3049" />
-            </linearGradient>
-          </defs>
-
-          <!-- Minimalist Outer Progress Ring -->
-          <circle
-            cx="100"
-            cy="100"
-            r="86"
-            fill="none"
-            stroke="#CDE9F5"
-            stroke-opacity="0.12"
-            stroke-width="1"
-          />
-          <circle
-            id="preloader-progress-arc"
-            cx="100"
-            cy="100"
-            r="86"
-            fill="none"
-            stroke="#CDE9F5"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-dasharray="540.35"
-            stroke-dashoffset="540.35"
-            transform="rotate(-90 100 100)"
-          />
-
-          <!-- Clipped Circular Sea & Minimalist Sailing Boat Cutout -->
-          <g clip-path="url(#boat-circle-clip)">
-            <rect x="20" y="20" width="160" height="160" fill="url(#portholeSky)" />
-
-            <!-- Soft Distant Swell -->
-            <g class="wave-layer-back">
-              <path
-                d="M 0 124 Q 25 117 50 124 T 100 124 T 150 124 T 200 124 T 250 124 T 300 124 T 350 124 T 400 124 L 400 185 L 0 185 Z"
-                fill="#CDE9F5"
-                fill-opacity="0.18"
-              />
-            </g>
-
-            <!-- Minimalist Geometric Sailboat Cutout -->
-            <g class="boat-cutout-group">
-              <!-- Clean Mast -->
-              <line x1="101" y1="62" x2="101" y2="116" stroke="#CDE9F5" stroke-width="1.6" stroke-linecap="round" />
-
-              <!-- Main Sail Cutout -->
-              <path
-                d="M 98 67 C 82 79 77 96 78 110 C 87 108 93 108 98 110 Z"
-                fill="#CDE9F5"
-              />
-
-              <!-- Forward Jib Sail Cutout -->
-              <path
-                d="M 104 71 C 115 82 122 96 125 109 C 117 108 110 108 104 110 Z"
-                fill="#F5F1E4"
-              />
-
-              <!-- Sleek Hull Cutout -->
-              <path
-                d="M 69 113 L 132 113 C 128 123 121 128 112 129 L 83 129 C 75 128 71 122 69 113 Z"
-                fill="#CDE9F5"
-              />
-            </g>
-
-            <!-- Foreground Looping Sea Cutout -->
-            <g class="wave-layer-front">
-              <path
-                d="M 0 127 Q 25 119 50 127 T 100 127 T 150 127 T 200 127 T 250 127 T 300 127 T 350 127 T 400 127 L 400 185 L 0 185 Z"
-                fill="#CDE9F5"
-              />
-            </g>
-          </g>
-
-          <!-- Razor-Thin Porthole Rim -->
-          <circle
-            cx="100"
-            cy="100"
-            r="76"
-            fill="none"
-            stroke="#CDE9F5"
-            stroke-opacity="0.55"
-            stroke-width="1.2"
-          />
-        </svg>
-      </div>
-
-      <!-- Quiet Minimalist Readout -->
-      <div class="mt-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.26em] text-champagne-base/80">
-        <span class="text-champagne-light font-semibold">ANKIT KARKI</span>
-        <span class="w-1 h-1 rounded-full bg-champagne-base/45"></span>
-        <span id="preloader-pct" class="text-champagne-base w-8 text-left">00%</span>
+      <div class="loader-stage" aria-hidden="true">
+        <div class="loader-sticker sticker-a is-active" data-from="0" data-to="0.34">
+          <img src="./koi-single.webp" alt="" />
+        </div>
+        <div class="loader-sticker sticker-b" data-from="0.34" data-to="0.67">
+          <img src="./flowers.webp" alt="" />
+        </div>
+        <div class="loader-sticker sticker-c" data-from="0.67" data-to="1.01">
+          <img src="./hibiscus.webp" alt="" />
+        </div>
       </div>
     </div>
+    <div class="loader-corner loader-fade">Ankit Karki — Portfolio</div>
+    <div class="loader-tag intro-title loader-fade" style="animation-duration:0.9s">Loading the expedition</div>
+    <span id="preloader-pct" class="loader-pct loader-fade">000%</span>
+    <div class="loader-corner loader-corner-br loader-fade">AK ©2026 · Koshi, Nepal</div>
+    <div id="preloader-progress-bar" class="loader-bar loader-fade" aria-hidden="true"></div>
   </div>
 
   <!-- ========================================================================
@@ -595,152 +693,113 @@
   <!-- ========================================================================
        1. TOP EDITORIAL NAVIGATION & STUDIO HERO (SEAMLESS SINGLE CANVAS)
        ======================================================================== -->
-  <section id="hero" class="relative z-10 studio-grid-bg border-b border-champagne-base/20 overflow-hidden">
-    <!-- Soft Top Legibility Wash (Keeps Header Crisp Over Repeating Text Without Any Divider Line) -->
+  <section id="hero" class="hero-v2 relative z-10 studio-grid-bg border-b border-champagne-base/20 overflow-hidden">
+    <!-- Soft Top Legibility Wash (Keeps Header Crisp Without Any Divider Line) -->
     <div
       aria-hidden="true"
       class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-oxblood-deep/80 via-oxblood-base/35 to-transparent z-10"
     ></div>
-
-    <!-- Solid Oxblood Exclusion Zone on the Right Half so Hero Letters & Right Nav have Zero Background Noise -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 w-[52%] bg-oxblood-base"
-    >
-      <div class="absolute inset-y-0 -left-16 w-16 bg-gradient-to-r from-transparent to-oxblood-base"></div>
-    </div>
-
-    <!-- Clean backdrop behind the portrait so the cutout edges read clearly over the type wall -->
-    <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-[58%] bg-gradient-to-r from-oxblood-base via-oxblood-base/85 to-transparent"></div>
-    <img src="./marble-overlay.webp" alt="" aria-hidden="true" class="marble-blend pointer-events-none select-none absolute -right-32 -top-28 w-[420px] sm:w-[520px] opacity-35 rotate-90" />
-
     <div id="hero-stage-content">
-      <!-- Ultra-Clean Editorial Non-Sticky Top Bar (Matches Reference Minimalism) -->
-      <header class="relative z-20 bg-transparent">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 sm:h-24 flex items-center justify-between gap-6">
-          <!-- Clean Minimal Brand Lockup with Crisp Studio Monogram -->
-          <a href="#hero" class="flex items-center gap-3 group shrink-0">
-            <span class="w-8 h-8 rounded-full border border-champagne-base/45 bg-oxblood-deep/50 text-champagne-light flex items-center justify-center group-hover:bg-champagne-base group-hover:text-oxblood-base group-hover:border-champagne-base transition-all duration-300">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 6c3.2 0 5.5 2.7 5.5 6S8.2 18 5 18" />
-                <path d="M19 6c-3.2 0-5.5 2.7-5.5 6s2.3 6 5.5 6" />
-              </svg>
-            </span>
-            <span class="font-display font-extrabold text-[13px] sm:text-base tracking-[0.08em] sm:tracking-[0.14em] uppercase text-champagne-light group-hover:text-champagne-base transition-colors">
-              ANKIT KARKI
-            </span>
-          </a>
-
-          <!-- Refined Center Navigation Links (Clean 5-Link Editorial Rhythm) -->
-          <nav aria-label="Primary Navigation" class="hidden md:flex mx-auto items-center gap-8 font-mono text-[11px] uppercase tracking-[0.2em] text-champagne-base/80">
-            <button type="button" onclick="sailToWaypoint(0)" class="nav-editorial-link hover:text-champagne-light transition-colors uppercase tracking-[0.2em] cursor-pointer">About</button>
-            <button type="button" onclick="sailToWaypoint(1)" class="nav-editorial-link hover:text-champagne-light transition-colors uppercase tracking-[0.2em] cursor-pointer">Journey</button>
-            <button type="button" onclick="sailToWaypoint(2)" class="nav-editorial-link hover:text-champagne-light transition-colors uppercase tracking-[0.2em] cursor-pointer">Projects</button>
-            <button type="button" onclick="sailToWaypoint(3)" class="nav-editorial-link hover:text-champagne-light transition-colors uppercase tracking-[0.2em] cursor-pointer">Arsenal</button>
-            <button type="button" onclick="sailToWaypoint(4)" class="nav-editorial-link hover:text-champagne-light transition-colors uppercase tracking-[0.2em] cursor-pointer">Contact</button>
-          </nav>
-
-          <!-- Spacer balancing the brand lockup; the hero carries the single primary CTA -->
-          <div class="hidden sm:block w-[150px] shrink-0" aria-hidden="true"></div>
+      <!-- Top bar: script brand top-left / pill nav centre / stacked socials + talk pill (Albert + Micaela inspo) -->
+      <header class="hero-topbar">
+        <a href="#hero" class="hero-brand" aria-label="Ankit Karki — back to top">Ankit<small>©2026</small></a>
+        <nav class="hero-navpill" aria-label="Primary Navigation">
+          <button type="button" onclick="sailToWaypoint(0)">About</button>
+          <button type="button" onclick="sailToWaypoint(1)">Journey</button>
+          <button type="button" onclick="sailToWaypoint(2)">Projects (05)</button>
+          <button type="button" onclick="sailToWaypoint(3)">Arsenal</button>
+          <button type="button" onclick="sailToWaypoint(4)">Contact</button>
+        </nav>
+        <div class="hero-topright">
+          <div class="hero-socials">
+            <a href="https://github.com/Shin-home" target="_blank" rel="noreferrer" aria-label="GitHub profile (new tab)">GitHub ↗</a>
+            <a href="mailto:shinakasakura@gmail.com" aria-label="Email Ankit Karki">Email ↗</a>
+            <a href="./resume.pdf" target="_blank" rel="noreferrer" aria-label="Ankit Karki résumé (PDF, opens in a new tab)">Résumé ↗</a>
+          </div>
+          <button type="button" class="hero-talk" onclick="sailToWaypoint(4)">Let’s talk</button>
         </div>
       </header>
 
-      <!-- Mobile section jump row (the desktop nav is hidden on small screens) -->
-      <nav aria-label="Sections" class="mobile-jump-row md:hidden relative z-20 flex gap-2 overflow-x-auto px-5 pb-4 pt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-base/85">
+      <!-- Mobile section jump row (the desktop pill nav is hidden on small screens) -->
+      <nav aria-label="Sections" class="mobile-jump-row md:hidden relative z-20 flex flex-wrap justify-center gap-2 px-5 pb-4 pt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-base/85">
         <button type="button" onclick="sailToWaypoint(0)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">About</button>
         <button type="button" onclick="sailToWaypoint(1)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Journey</button>
-        <button type="button" onclick="sailToWaypoint(2)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Projects</button>
+        <button type="button" onclick="sailToWaypoint(2)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Projects (05)</button>
         <button type="button" onclick="sailToWaypoint(3)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Arsenal</button>
         <button type="button" onclick="sailToWaypoint(4)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Contact</button>
       </nav>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-2 pb-0 sm:pt-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-2 items-end">
+      <!-- Layered stage: ANKIT behind the photo, KARKI in front of it, flowers & koi all around -->
+      <div class="hero-stage" id="portrait-stage">
+        <h1 class="sr-only">Ankit Karki — B.Sc. CSIT student and frontend developer in Koshi, Nepal, learning AI and full-stack development</h1>
 
-          <!-- Left Social Rail + Seamless Cutout Portrait (Flush to Bottom Edge like Reference) -->
-          <div class="order-2 lg:order-1 lg:col-span-5 flex items-end gap-4 sm:gap-6 relative">
-            <!-- Vertical Social Links (GH, IN, X, IG) -->
-            <div class="flex flex-col items-center gap-5 pb-14 sm:pb-20 rounded-full bg-oxblood-deep/70 backdrop-blur-md border border-champagne-base/25 px-2.5 py-5 shadow-xl text-[11px] font-mono font-semibold tracking-[0.22em] text-champagne-base/85 z-20">
-              <a href="https://github.com/Shin-home" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors" aria-label="GitHub profile">GH</a>
-              <a href="mailto:ankit@karki-ankit.com.np" class="hover:text-champagne-light transition-colors text-sm leading-none" aria-label="Email Ankit Karki">✉</a>
-              <span class="w-px h-14 bg-champagne-base/25 mt-1"></span>
-            </div>
+        <!-- Back layer: faint caustics + medallion koi behind the photo, one swimming koi -->
+        <div class="hero-layer hero-layer-back" data-parallax="10" aria-hidden="true">
+          <img src="./bg-caustics.webp" alt="" class="hero-decor hd-caustics" />
+          <div class="hero-decor hd-koi-pair"><img src="./koi-pair.webp" alt="" class="koi-medallion" /></div>
+          <img src="./koi-single.webp" alt="" class="hero-decor hd-koi-single" />
+        </div>
 
-            <!-- Borderless Cutout Portrait Stage -->
-            <div
-              id="portrait-stage"
-              class="portrait-stage-wrap group relative flex-1 min-h-[420px] sm:min-h-[560px] lg:min-h-[680px] flex items-end justify-center lg:justify-end select-none"
-            >
-              <!-- Soft Atmospheric Glow behind Cutout Person -->
-              <div
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-x-2 bottom-0 h-[88%] rounded-full bg-gradient-to-t from-oxblood-deep/75 via-champagne-base/14 to-transparent blur-3xl"
-              ></div>
+        <!-- Mid layer: ANKIT (behind the photo) -->
+        <div class="hero-layer hero-layer-mid" data-parallax="5" aria-hidden="true">
+          <div class="hero-word hero-word-ankit rise"><span class="hero-word-inner">ANKIT</span></div>
+        </div>
 
-              <!-- Cutout portrait (pre-rendered WebP with transparent background, flush to hero bottom) -->
-              <div aria-hidden="true" class="pointer-events-none select-none absolute left-1/2 top-[46%] -ml-[215px] -mt-[215px] w-[430px] h-[430px] opacity-25">
-                <img src="./koi-pair.webp" alt="" class="koi-medallion w-full h-full object-contain" />
-              </div>
-              <img src="./koi-single.webp" alt="" aria-hidden="true" class="koi-float pointer-events-none select-none absolute -top-4 -left-6 w-44 sm:w-52 z-0" />
-              <div class="rise relative z-10">
+        <div class="hero-greet" aria-hidden="true">Hi there, I’m Ankit</div>
+
+        <!-- Photo in the middle -->
+        <div class="hero-photo">
+          <div class="hero-photo-par" data-parallax="-7">
+            <div class="rise">
               <img
                 src="./portrait-cutout.webp"
                 alt="Portrait of Ankit Karki"
                 width="529"
                 height="1081"
                 decoding="async"
-                class="w-full max-w-[640px] h-auto max-h-[420px] sm:max-h-[560px] lg:max-h-[720px] object-contain object-bottom hero-cutout-canvas"
+                class="hero-cutout-canvas"
               />
-
-              <img src="./compass.webp" alt="" aria-hidden="true" class="compass-float pointer-events-none select-none absolute -bottom-4 left-1/2 -ml-16 sm:-ml-[72px] w-32 sm:w-36 z-30 drop-shadow-[0_10px_24px_rgba(2,17,27,0.6)]" />
-              </div>
-              <img src="./flowers.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-14 w-56 sm:w-72 -rotate-6 opacity-95 z-20 drop-shadow-[0_18px_30px_rgba(2,17,27,0.45)]" />
-              <img src="./hibiscus.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute bottom-0 -right-10 w-36 sm:w-40 rotate-12 opacity-95 z-20 drop-shadow-[0_18px_30px_rgba(2,17,27,0.45)]" />
             </div>
-          </div>
-
-        <!-- Right Oversized Display Typography (Col 7–12) — Clean Quote + Inverted Name Block -->
-        <div class="order-1 lg:order-2 lg:col-span-7 flex flex-col justify-center text-left lg:text-right pt-2 lg:pt-4 pb-8 sm:pb-14 lg:pb-20">
-          <div class="rise-group lg:ml-auto">
-            <p class="mb-5 sm:mb-6 lg:flex lg:justify-end">
-              <span class="inline-flex items-center gap-2 rounded-full border border-champagne-base/35 bg-oxblood-deep/50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-champagne-light">
-                <span class="w-1.5 h-1.5 rounded-full bg-champagne-base" aria-hidden="true"></span>
-                Aspiring AI Full-Stack Developer
-              </span>
-            </p>
-            <p class="max-w-md lg:ml-auto text-sm sm:text-base leading-relaxed text-champagne-base/90 font-medium mb-5 sm:mb-6">
-              B.Sc. CSIT student in Koshi, Nepal building interactive web experiences with HTML, CSS, JavaScript &amp; C — and learning to make them intelligent with full-stack development and AI.
-            </p>
-
-            <h1 class="font-display font-extrabold text-5xl sm:text-7xl xl:text-[84px] leading-[0.9] tracking-tight uppercase">
-              <span class="inline-flex items-start text-champagne-base pr-2 sm:pr-3">
-                <span class="text-2xl sm:text-3xl mr-2 mt-1 font-sans font-bold text-champagne-base">©</span>ANKIT
-              </span>
-              <span class="block mt-1.5">
-                <span class="inline-block bg-champagne-base text-oxblood-base px-2.5 sm:px-3.5 py-1 shadow-lg">
-                  KARKI
-                </span>
-              </span>
-              <span class="seal-stamp ml-3 align-top px-1.5 py-1 text-sm" aria-hidden="true">波</span>
-            </h1>
-
-            <!-- Primary actions -->
-            <div class="mt-6 sm:mt-7 flex flex-wrap gap-3 lg:justify-end">
-              <button type="button" onclick="sailToWaypoint(2)" class="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-champagne-base text-oxblood-deep font-display font-bold text-xs uppercase tracking-[0.14em] shadow-lg shadow-oxblood-deep/40 hover:bg-champagne-light transition-all duration-300 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
-                See my projects
-                <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
-              </button>
-              <button type="button" onclick="sailToWaypoint(4)" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-champagne-base/40 text-champagne-light font-display font-bold text-xs uppercase tracking-[0.14em] hover:bg-champagne-base/10 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
-                Get in touch
-              </button>
-            </div>
-            <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-champagne-base/85">
-              Open to internships &amp; freelance builds — Koshi, Nepal
-            </p>
-
           </div>
         </div>
 
+        <!-- Front layer: KARKI under ANKIT (fully readable), </> sticker in the gap, flowers by the photo -->
+        <div class="hero-layer hero-layer-front" data-parallax="16" aria-hidden="true">
+          <img src="./flowers.webp" alt="" class="hero-decor hd-flowers" />
+          <img src="./hibiscus.webp" alt="" class="hero-decor hd-hibiscus-front" />
+          <span class="hero-code">&lt;/&gt;</span>
+          <div class="hero-word hero-word-karki rise"><span class="hero-word-inner">KARKI</span></div>
+        </div>
+      </div>
+
+      <!-- Foot: bio + actions (left), availability + scroll cue (right) -->
+      <div class="hero-foot">
+        <div class="rise-group" style="max-width:480px">
+          <p class="mb-4">
+            <span class="inline-flex items-center gap-2 rounded-full border border-champagne-base/35 bg-oxblood-deep/50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-champagne-light">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne-base" aria-hidden="true"></span>
+              Frontend Developer
+            </span>
+          </p>
+          <p class="max-w-md text-sm sm:text-base leading-relaxed text-champagne-base/90 font-medium">
+            B.Sc. CSIT student in Koshi, Nepal building interactive web experiences with HTML, CSS, JavaScript &amp; C — and learning to make them intelligent with full-stack development and AI.
+          </p>
+        </div>
+        <div class="rise-group hero-foot-meta">
+          <div class="flex flex-wrap gap-3 lg:justify-end" style="margin-bottom:16px">
+            <button type="button" onclick="sailToWaypoint(2)" class="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-champagne-base text-oxblood-deep font-display font-bold text-xs uppercase tracking-[0.14em] shadow-lg shadow-oxblood-deep/40 hover:bg-champagne-light transition-all duration-300 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
+              See my projects
+              <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+            </button>
+            <button type="button" onclick="sailToWaypoint(4)" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-champagne-base/40 text-champagne-light font-display font-bold text-xs uppercase tracking-[0.14em] hover:bg-champagne-base/10 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
+              Get in touch
+            </button>
+          </div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-champagne-base/85">
+            Open to internships &amp; freelance builds — Koshi, Nepal
+          </p>
+          <p class="hero-scrollcue">Scroll ↓ the expedition</p>
+        </div>
       </div>
     </div>
   </section>
@@ -794,6 +853,7 @@
       data-label="01 // ABOUT ME"
     >
       <img loading="lazy" src="./flowers.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-6 top-8 w-44 sm:w-60 rotate-6 opacity-90 hidden sm:block" />
+      <span class="ghost-num ghost-num-dark" style="top:14px;right:3%" aria-hidden="true">01</span>
       <!-- Subtle Whole-Theme Repeating Typography Pattern Adapted for Champagne Band -->
       <div
         id="band-typo-backdrop"
@@ -825,8 +885,11 @@
             <h2 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight text-oxblood-base mt-2 leading-none">
               ABOUT ME
             </h2>
+            <p class="pro-quote text-oxblood-base mt-4">
+              I build interactive web experiences where logic meets motion.
+            </p>
             <p class="mt-4 text-sm sm:text-base text-oxblood-base/80 max-w-sm leading-relaxed">
-              Every expedition begins with a clear compass. Click or scroll past the <strong>✕</strong> mark to unfold my background.
+              Every expedition begins with a clear compass. Mine points at clean software design, modern UI/UX, and scroll-driven interfaces — built from first principles in C, HTML/CSS and JavaScript while I learn full-stack development and AI.
             </p>
           </div>
 
@@ -884,17 +947,17 @@
 
         </div>
 
+        <!-- Honest numbers strip -->
+        <div class="stat-strip">
+          <div><span class="stat-num">05</span><span class="stat-label">Selected projects</span></div>
+          <div><span class="stat-num">06</span><span class="stat-label">Core tools &amp; counting</span></div>
+          <div><span class="stat-num">03</span><span class="stat-label">Years building · 2024–26</span></div>
+          <div><span class="stat-num">01</span><span class="stat-label">Playable C game · web port live</span></div>
+        </div>
+
         <!-- Favourite quotes (click / Enter to cycle) -->
         <figure class="mt-14 text-center">
-          <blockquote
-            onclick="cycleTbateQuote()"
-            onkeydown="cycleTbateQuoteKey(event)"
-            role="button"
-            tabindex="0"
-            aria-label="Cycle through favourite quotes"
-            title="Click or press Enter to cycle quotes"
-            class="cursor-pointer group max-w-2xl mx-auto"
-          >
+          <blockquote class="max-w-2xl mx-auto">
             <p
               id="tbate-quote-text"
               class="font-cursive italic text-2xl sm:text-[2rem] leading-snug text-oxblood-base group-hover:text-oxblood-elevated transition-colors"
@@ -907,7 +970,7 @@
               <span class="inline-block w-6 h-px bg-oxblood-base/35" aria-hidden="true"></span>
             </footer>
           </blockquote>
-          <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.24em] text-oxblood-base/45">A line I carry with me — click to cycle</p>
+          <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.24em] text-oxblood-base/45">A line I carry with me</p>
         </figure>
       </div>
     </section>
@@ -920,7 +983,8 @@
       data-waypoint="1"
       data-label="02 // CSIT JOURNEY"
     >
-      <img loading="lazy" src="./foam-chain.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute right-[-36px] top-0 h-full w-auto object-cover opacity-30 hidden lg:block" />
+      <img loading="lazy" src="./foam-chain.webp" alt="" aria-hidden="true" style="opacity: 0.1" class="pointer-events-none select-none absolute right-[-36px] top-0 h-full w-auto object-cover hidden lg:block" />
+      <span class="ghost-num" style="top:10px;left:2%" aria-hidden="true">02</span>
       <div class="max-w-7xl mx-auto px-4 sm:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
@@ -936,6 +1000,7 @@
                     <h3 class="font-display font-bold text-sm sm:text-base uppercase text-champagne-base">
                       THE BEGINNING
                     </h3>
+                    <span class="journey-meta">Self-learning · HTML / CSS / JS</span>
                     <p class="text-xs text-champagne-base/75 mt-1.5 leading-relaxed">
                       Started exploring programming fundamentals, HTML/CSS architecture, and visual interface prototyping.
                     </p>
@@ -953,6 +1018,7 @@
                     <h3 class="font-display font-extrabold text-sm sm:text-base uppercase text-oxblood-base">
                       ENTERING B.SC. CSIT
                     </h3>
+                    <span class="journey-meta">Tribhuvan University · First Year</span>
                     <p class="text-xs text-oxblood-base/85 mt-1.5 leading-relaxed font-medium">
                       Enrolled in B.Sc. CSIT First Year—diving into C programming, control flow, digital logic, and discrete mathematics.
                     </p>
@@ -970,6 +1036,7 @@
                     <h3 class="font-display font-bold text-sm sm:text-base uppercase text-champagne-base">
                       BUILDING WITH PURPOSE
                     </h3>
+                    <span class="journey-meta">Ship · Learn · Repeat</span>
                     <p class="text-xs text-champagne-base/75 mt-1.5 leading-relaxed">
                       Crafting interactive web applications, exploring Spline 3D, and learning full-stack development with AI integrations.
                     </p>
@@ -1023,6 +1090,7 @@
       data-waypoint="2"
       data-label="03 // PROJECTS"
     >
+      <span class="ghost-num" style="top:10px;right:2%" aria-hidden="true">03</span>
       <div class="max-w-7xl mx-auto px-4 sm:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
@@ -1062,18 +1130,19 @@
                 <span class="seal-stamp absolute -top-2.5 -left-2.5 px-1.5 py-1 text-[11px] z-[6]" aria-hidden="true">波</span>
                 
               <div class="flex items-center justify-between gap-3 px-1 pb-3">
-                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-muted">04 Projects</span>
-                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-base/50">Scroll ↓</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-muted">Selected work — 05 projects</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-base/50">05 builds</span>
               </div>
-              <div class="projects-scroll space-y-3 max-h-[440px] sm:max-h-[480px] overflow-y-auto pr-1.5" tabindex="0" aria-label="Projects list — scroll to browse">
+              <div class="projects-scroll space-y-3">
               <!-- Project 01 -->
-              <a href="https://shin-home.github.io" target="_blank" rel="noreferrer" aria-label="Open the live Treasure-Map Portfolio (new tab)" class="block p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="block p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 01 // WEB &amp; MOTION</span>
+                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 01 // WEB &amp; MOTION · 2026</span>
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">↗</span>
                   
                 </div>
-                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-1">
+                <div class="work-cover"><img src="./project-portfolio.webp" alt="This treasure-map portfolio hero — Ankit between giant ANKIT and KARKI lettering with flowers and koi" loading="lazy" /></div>
+                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   Interactive Treasure-Map Portfolio
                 </h3>
                 <p class="text-xs sm:text-sm text-champagne-base/75 mt-1.5 leading-relaxed">
@@ -1084,15 +1153,20 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Tailwind</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">rAF Physics</span>
                 </div>
-              </a>
+                <div class="proj-links">
+                  <a class="proj-link" href="https://shin-home.github.io" target="_blank" rel="noreferrer" aria-label="Open the live portfolio (new tab)">Live demo ↗</a>
+                  <a class="proj-link" href="https://github.com/Shin-home/Shin-home.github.io" target="_blank" rel="noreferrer" aria-label="Portfolio source on GitHub (new tab)">Source ↗</a>
+                </div>
+              </div>
 
               <!-- Project 02 -->
               <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 02 // CSIT LAB</span>
+                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 02 // CSIT LAB · 2025—26</span>
                   
                 </div>
-                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-1">
+                <div class="work-cover"><img src="./project-csuite.webp" alt="Code editor showing the C coursework calculator program with switch-based operator dispatch" loading="lazy" /></div>
+                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   C Programming &amp; Control-Flow Suite
                 </h3>
                 <p class="text-xs sm:text-sm text-champagne-base/75 mt-1.5 leading-relaxed">
@@ -1102,30 +1176,37 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">C99 / GCC</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Algorithms</span>
                 </div>
+                <div class="proj-links">
+                  <a class="proj-link" href="./c-coursework.zip" download aria-label="Download the C coursework source files as a zip archive">Download source (.zip) ↓</a>
+                </div>
               </div>
 
               <!-- Project 03 -->
               <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 03 // 3D INTERACTIVE</span>
+                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 03 // 3D INTERACTIVE · 2026</span>
                   
                 </div>
-                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-1">
+                <div class="work-cover"><img src="./project-spline.webp" alt="Abstract wireframe sphere over a perspective grid, representing the interactive 3D scene experiment" loading="lazy" /></div>
+                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   Spline 3D &amp; OpenCode Web Experiment
                 </h3>
                 <p class="text-xs sm:text-sm text-champagne-base/75 mt-1.5 leading-relaxed">
                   Responsive 3D scene embedding and interactive camera event triggers for modern product landing pages.
                 </p>
+                <div class="proj-links">
+                  <a class="proj-link" href="mailto:shinakasakura@gmail.com?subject=Spline%203D%20experiment%20demo" aria-label="Email Ankit to request the Spline 3D experiment demo">Demo on request ↗</a>
+                </div>
               </div>
 
               <!-- Project 04 -->
-              <a href="https://github.com/Shin-home/nimantrana" target="_blank" rel="noreferrer" aria-label="DigiNimantrana on GitHub (new tab)" class="block p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+              <div class="block p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 04 // WEB APP</span>
+                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 04 // WEB APP · 2026</span>
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">↗</span>
                   
                 </div>
-                <img src="./project-diginimantrana.webp" alt="DigiNimantrana website preview showing Nepali digital wedding invitations on desktop and mobile" class="mt-2.5 w-full h-24 object-cover object-[center_20%] rounded-lg border border-champagne-base/15" loading="lazy" />
+                <div class="work-cover"><img src="./project-diginimantrana.webp" alt="DigiNimantrana website preview showing Nepali digital wedding invitations on desktop and mobile" loading="lazy" /></div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   DigiNimantrana
                 </h3>
@@ -1137,7 +1218,50 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">UI Design</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Motion</span>
                 </div>
-              </a>
+                <div class="proj-links">
+                  <a class="proj-link" href="https://diginimantrana.vercel.app" target="_blank" rel="noreferrer" aria-label="Open the live DigiNimantrana site (new tab)">Live demo ↗</a>
+                </div>
+              </div>
+
+              <!-- Project 05 -->
+              <div class="p-3 rounded-xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 05 // PLAYABLE GAME · 2026</span>
+                </div>
+                <div class="work-cover"><img src="./project-pong.webp" alt="Ping Pong gameplay — P1 paddle in blue, AI paddle in red, ball in play, score 0 to 0" loading="lazy" /></div>
+                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
+                  Ping Pong — C / SDL2
+                </h3>
+                <p class="text-xs sm:text-sm text-champagne-base/75 mt-1.5 leading-relaxed">
+                  A Pong clone built in C with SDL2 — substepped physics, angle-based paddle bounces, and an AI that predicts the ball across wall bounces. Playable right here; the original <span class="font-mono text-[11px]">pong.c</span> is linked below. First to 10 wins.
+                </p>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">C / SDL2</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Canvas JS Port</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Predictive AI</span>
+                </div>
+                <div class="proj-links">
+                  <a class="proj-link" href="#pong-canvas">Play below ↓</a>
+                </div>
+                <div class="pong-wrap">
+                  <canvas id="pong-canvas" class="pong-canvas" width="800" height="600" tabindex="0" role="application" aria-label="Playable Ping Pong game. Press Play, then use W and S or the arrow keys to move the left paddle. On touch screens, drag on the court or hold the Up and Down buttons."></canvas>
+                </div>
+                <div class="pong-controls">
+                  <button id="pong-toggle" class="pong-btn pong-btn-primary" type="button">▶ Play</button>
+                  <button id="pong-reset" class="pong-btn" type="button">Reset</button>
+                  <div class="pong-seg" role="group" aria-label="AI difficulty">
+                    <button type="button" data-pong-diff="easy" aria-pressed="false">Easy</button>
+                    <button type="button" data-pong-diff="medium" aria-pressed="true">Medium</button>
+                    <button type="button" data-pong-diff="hard" aria-pressed="false">Hard</button>
+                  </div>
+                </div>
+                <div class="pong-pad">
+                  <button id="pong-up" class="pong-btn pong-pad-btn" type="button" aria-label="Hold to move paddle up">↑ Up</button>
+                  <button id="pong-down" class="pong-btn pong-pad-btn" type="button" aria-label="Hold to move paddle down">↓ Down</button>
+                </div>
+                <p id="pong-status" class="pong-status" aria-live="polite">Press play — W/S or ↑/↓ to move. First to 10.</p>
+                <a class="pong-source" href="./pong.c" target="_blank" rel="noreferrer" aria-label="View the original pong.c source (opens in a new tab)">View original pong.c ↗</a>
+              </div>
               </div>
             </div>
           </div>
@@ -1154,6 +1278,7 @@
       data-waypoint="3"
       data-label="04 // SKILLS & HOBBIES"
     >
+      <span class="ghost-num" style="top:10px;right:2%" aria-hidden="true">04</span>
       <div class="max-w-7xl mx-auto px-4 sm:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
@@ -1171,27 +1296,27 @@
               <div class="grid grid-cols-2 gap-2.5 mb-6">
                 <div class="px-3.5 py-2.5 rounded-xl bg-oxblood-base text-champagne-base font-mono text-xs font-medium flex items-center justify-between">
                   <span>C Programming</span>
-                  <span class="text-champagne-muted">●</span>
+                  <span class="skill-tag">Core</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-oxblood-base text-champagne-base font-mono text-xs font-medium flex items-center justify-between">
                   <span>HTML / CSS / TW</span>
-                  <span class="text-champagne-muted">●</span>
+                  <span class="skill-tag">Core</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-oxblood-base text-champagne-base font-mono text-xs font-medium flex items-center justify-between">
                   <span>JavaScript ES6+</span>
-                  <span class="text-champagne-muted">●</span>
+                  <span class="skill-tag">Core</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-oxblood-base text-champagne-base font-mono text-xs font-medium flex items-center justify-between">
-                  <span>Python (Learning)</span>
-                  <span class="text-champagne-muted">●</span>
+                  <span>Python</span>
+                  <span class="skill-tag">Learning</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-oxblood-base text-champagne-base font-mono text-xs font-medium flex items-center justify-between">
-                  <span>AI &amp; ML (Learning)</span>
-                  <span class="text-champagne-muted">●</span>
+                  <span>AI &amp; ML</span>
+                  <span class="skill-tag">Learning</span>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-xl bg-oxblood-base text-champagne-base font-mono text-xs font-medium flex items-center justify-between">
                   <span>Spline 3D / UI</span>
-                  <span class="text-champagne-muted">●</span>
+                  <span class="skill-tag">Craft</span>
                 </div>
               </div>
 
@@ -1275,6 +1400,7 @@
       data-waypoint="4"
       data-label="05 // FINAL X"
     >
+      <span class="ghost-num" style="top:10px;left:2%" aria-hidden="true">05</span>
       <div class="max-w-7xl mx-auto px-4 sm:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
@@ -1283,12 +1409,14 @@
             <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-champagne-base/70">
               WAYPOINT 05 • X MARKS THE SPOT
             </span>
-            <h2 class="font-display font-extrabold text-[clamp(1.45rem,5.2vw,3rem)] uppercase tracking-tight text-champagne-base mt-2 leading-[1.08]">
+            <h2 class="contact-h font-display font-extrabold uppercase tracking-tight text-champagne-base mt-2 leading-[1.02]">
               LET'S CREATE SOMETHING
             </h2>
             <p class="mt-4 text-xs sm:text-sm text-champagne-base/75 max-w-md leading-relaxed">
               Have a project idea, study group collaboration, or freelance web build in mind? Reach out and let's turn ideas into reality.
             </p>
+
+            <p class="avail"><span class="avail-dot" aria-hidden="true"></span> Available for internships &amp; freelance builds · Koshi, NP (UTC+5:45) · <span class="local-time">--:--</span> local</p>
 
             <!-- Direct Email Pill Badge -->
             <div class="mt-6 inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-oxblood-deep border border-champagne-base/30">
@@ -1299,10 +1427,10 @@
                 <span class="block font-mono text-[11px] uppercase text-champagne-base/85">DIRECT DISPATCH</span>
                 <span class="flex items-center gap-2">
                   <a
-                    href="mailto:ankit@karki-ankit.com.np"
+                    href="mailto:shinakasakura@gmail.com"
                     class="font-mono text-xs text-champagne-base hover:text-champagne-light underline decoration-champagne-base/40"
                   >
-                    ankit@karki-ankit.com.np
+                    shinakasakura@gmail.com
                   </a>
                   <button
                     type="button"
@@ -1477,17 +1605,19 @@
           <span class="block font-mono text-[11px] uppercase tracking-widest text-champagne-base/55 mb-3">SOCIAL LINKS</span>
           <ul class="space-y-2 font-semibold uppercase tracking-wider">
             <li><a href="https://github.com/Shin-home" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">GitHub</a></li>
-            <li><a href="mailto:ankit@karki-ankit.com.np" class="hover:text-champagne-light transition-colors">Email</a></li>
+            <li><a href="mailto:shinakasakura@gmail.com" class="hover:text-champagne-light transition-colors">Email</a></li>
+            <li><a href="./resume.pdf" target="_blank" rel="noreferrer" class="hover:text-champagne-light transition-colors">Résumé</a></li>
           </ul>
         </div>
       </div>
 
       <div class="relative z-10 mt-10 pt-6 border-t border-champagne-base/15 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-champagne-base/80 [text-shadow:0_1px_10px_rgba(4,28,44,0.95)]">
-        <span>© 2026 ANKIT KARKI. ALL RIGHTS RESERVED.</span>
+        <span>© 2026 ANKIT KARKI · KOSHI, NEPAL · <span class="local-time">--:--</span></span>
         <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hover:text-champagne-base transition-colors uppercase cursor-pointer">
           BACK TO TOP ↑
         </button>
       </div>
+      <div class="footer-giant" aria-hidden="true">Ankit Karki</div>
     </div>
   </footer>
 
@@ -1755,7 +1885,7 @@
     }
 
     function copyEmail() {
-      const email = 'ankit@karki-ankit.com.np';
+      const email = 'shinakasakura@gmail.com';
       function fallback() {
         const el = document.createElement('textarea');
         el.value = email;
@@ -1788,8 +1918,8 @@
       const message = document.getElementById('contact-message').value.trim();
       const subject = encodeURIComponent(`Portfolio inquiry — ${topic} (from ${name})`);
       const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
-      showToast(`Thanks ${name}! Opening your mail app to send this to ankit@karki-ankit.com.np...`);
-      window.location.href = `mailto:ankit@karki-ankit.com.np?subject=${subject}&body=${body}`;
+      showToast(`Thanks ${name}! Opening your mail app to send this to shinakasakura@gmail.com...`);
+      window.location.href = `mailto:shinakasakura@gmail.com?subject=${subject}&body=${body}`;
     }
 
     let toastTimeout;
@@ -1873,7 +2003,11 @@
       irisRim.setAttribute('r', '0');
       irisRim.setAttribute('stroke-opacity', '0');
       if (progressArc) progressArc.style.strokeDashoffset = String(arcCircumference);
-      if (pctText) pctText.textContent = '00%';
+      if (pctText) { pctText.textContent = '000%'; pctText.style.transform = ''; }
+      const loaderBar = document.getElementById('preloader-progress-bar');
+      const loaderStickers = Array.from(document.querySelectorAll('.loader-sticker'));
+      if (loaderBar) loaderBar.style.transform = 'scaleX(0)';
+      loaderStickers.forEach((s, i) => s.classList.toggle('is-active', i === 0));
 
       let phase = 'load';
       let phaseStart = performance.now();
@@ -1884,8 +2018,18 @@
         const rawT = Math.min(1, (now - phaseStart) / dur);
         if (phase === 'load') {
           const eased = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
-          if (pctText) pctText.textContent = String(Math.round(eased * 100)).padStart(2, '0') + '%';
+          if (pctText) {
+            pctText.textContent = String(Math.round(eased * 100)).padStart(3, '0') + '%';
+            /* Micaela-style morph: digits stretch tall and squeeze narrow as loading completes */
+            pctText.style.transform = 'scale(' + (1 - eased * 0.48).toFixed(3) + ', ' + (1 + eased * 0.16).toFixed(3) + ')';
+          }
           if (progressArc) progressArc.style.strokeDashoffset = String(arcCircumference * (1 - eased));
+          if (loaderBar) loaderBar.style.transform = 'scaleX(' + eased.toFixed(3) + ')';
+          loaderStickers.forEach((s) => {
+            const from = parseFloat(s.dataset.from || 0);
+            const to = parseFloat(s.dataset.to || 1);
+            s.classList.toggle('is-active', eased >= from && eased < to);
+          });
           if (rawT >= 1) {
             phase = 'mask';
             phaseStart = now;
@@ -1913,11 +2057,18 @@
     // =========================================================================
     // TBATE QUOTE CYCLER
     const hudDock = document.getElementById('hud-dock');
-    const footerEl = document.querySelector('footer');
-    if (hudDock && footerEl && 'IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
-        entries.forEach((entry) => hudDock.classList.toggle('hud-hidden', entry.isIntersecting));
-      }, { threshold: 0.08 }).observe(footerEl);
+    if (hudDock && 'IntersectionObserver' in window) {
+      // Hide the dock over the hero, contact form and footer so it never covers copy
+      const hideZones = new Set();
+      const hudObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) hideZones.add(entry.target); else hideZones.delete(entry.target);
+        });
+        hudDock.classList.toggle('hud-hidden', hideZones.size > 0);
+      }, { threshold: 0.08 });
+      const heroEl = document.getElementById('hero');
+      if (heroEl) hudObserver.observe(heroEl);
+      document.querySelectorAll('footer, [data-waypoint="4"]').forEach((el) => hudObserver.observe(el));
     }
 
     const tbateQuotes = [
@@ -1966,6 +2117,377 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => computeWindingRoute());
     }
+  </script>
+  <script>
+    /* Hero decor parallax: back/mid/front layers drift opposite the cursor (fine pointers only) */
+    (() => {
+      const hero = document.getElementById('hero');
+      if (!hero) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      const layers = Array.from(hero.querySelectorAll('[data-parallax]'));
+      if (!layers.length) return;
+      hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        layers.forEach((layer) => {
+          const d = parseFloat(layer.dataset.parallax || 0);
+          layer.style.transform = 'translate3d(' + (nx * d).toFixed(1) + 'px, ' + (ny * d).toFixed(1) + 'px, 0)';
+        });
+      });
+      hero.addEventListener('pointerleave', () => {
+        layers.forEach((layer) => { layer.style.transform = ''; });
+      });
+    })();
+  </script>
+  <script>
+    /* Live local time (Asia/Kathmandu) for contact availability + footer */
+    (() => {
+      const els = Array.from(document.querySelectorAll('.local-time'));
+      if (!els.length) return;
+      const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kathmandu' });
+      const tick = () => {
+        let now = '';
+        try { now = fmt.format(new Date()); } catch (e) { now = ''; }
+        if (now) els.forEach((el) => { el.textContent = now; });
+      };
+      tick();
+      window.setInterval(tick, 20000);
+    })();
+  </script>
+  <script>
+    /* =====================================================================
+       PROJECT 05 — PING PONG (web port of pong.c / SDL2)
+       Same mechanics as the C original: substepped physics, continuous
+       speed ramp + impact boost, bounce-angle off paddle offset (with a
+       little spin transfer), serve delay, first to 10, predictive AI.
+       ===================================================================== */
+    (() => {
+      const canvas = document.getElementById('pong-canvas');
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      const toggleBtn = document.getElementById('pong-toggle');
+      const resetBtn = document.getElementById('pong-reset');
+      const statusEl = document.getElementById('pong-status');
+      const diffBtns = Array.from(document.querySelectorAll('[data-pong-diff]'));
+      const upBtn = document.getElementById('pong-up');
+      const downBtn = document.getElementById('pong-down');
+      if (!toggleBtn || !statusEl) return;
+
+      const W = 800, H = 600;
+      const PAD_W = 16, PAD_H = 100, PAD_MARGIN = 30, PAD_SPEED = 480;
+      const BALL = 16, BASE_SPEED = 360, MAX_SPEED = 920;
+      const ACCEL = 28, BOOST = 22, SERVE_DELAY = 0.85, WIN_SCORE = 10;
+      const MAX_ANGLE = (60 * Math.PI) / 180;
+      const SUBSTEPS = 4;
+      const DIFFS = {
+        easy:   { label: 'Easy',   speed: 270, reaction: 0.22, error: 40 },
+        medium: { label: 'Medium', speed: 385, reaction: 0.11, error: 20 },
+        hard:   { label: 'Hard',   speed: 480, reaction: 0.05, error: 10 },
+      };
+
+      let diffKey = 'medium';
+      let state = 'idle'; // idle | playing | paused | won
+      let left, right, ball, leftScore, rightScore, winner, serveTimer;
+      let aiTargetY, aiError, aiTimer, rafId = null, lastTs = 0, dragId = null;
+      const keys = { up: false, down: false };
+
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      const rand = (lo, hi) => lo + Math.random() * (hi - lo);
+
+      function setStatus(text) {
+        if (statusEl.textContent !== text) statusEl.textContent = text;
+      }
+      function scoreText() { return leftScore + ' – ' + rightScore; }
+
+      function resetBall(dir) {
+        const angle = rand(-30, 30) * (Math.PI / 180);
+        ball = {
+          x: (W - BALL) / 2, y: (H - BALL) / 2,
+          vx: dir * BASE_SPEED * Math.cos(angle),
+          vy: BASE_SPEED * Math.sin(angle),
+          speed: BASE_SPEED,
+        };
+      }
+      function resetMatch() {
+        left = { x: PAD_MARGIN, y: (H - PAD_H) / 2, vy: 0 };
+        right = { x: W - PAD_MARGIN - PAD_W, y: (H - PAD_H) / 2, vy: 0 };
+        leftScore = 0; rightScore = 0; winner = 0;
+        aiTargetY = H / 2; aiError = 0; aiTimer = 0;
+        keys.up = keys.down = false;
+        resetBall(Math.random() < 0.5 ? 1 : -1);
+        serveTimer = SERVE_DELAY;
+      }
+      resetMatch();
+
+      function predictImpactY() {
+        const distX = (right.x - BALL) - ball.x;
+        if (distX <= 0 || ball.vx <= 1) return ball.y + BALL / 2;
+        const rawY = ball.y + ball.vy * (distX / ball.vx);
+        const maxY = H - BALL, period = 2 * maxY;
+        let wrapped = rawY % period;
+        if (wrapped < 0) wrapped += period;
+        return (wrapped > maxY ? period - wrapped : wrapped) + BALL / 2;
+      }
+
+      function updateAI(dt) {
+        const d = DIFFS[diffKey];
+        aiTimer -= dt;
+        if (aiTimer <= 0) {
+          aiTimer = d.reaction;
+          aiError = rand(-d.error, d.error);
+          if (serveTimer > 0 || ball.vx <= 0) {
+            aiTargetY = H / 2 + aiError * 0.4;
+          } else if (diffKey === 'easy') {
+            aiTargetY = ball.y + BALL / 2 + aiError;
+          } else if (diffKey === 'medium' && ball.x <= W * 0.42) {
+            aiTargetY = ball.y + BALL / 2 + aiError;
+          } else {
+            aiTargetY = predictImpactY() + aiError;
+          }
+        }
+        const diff = aiTargetY - (right.y + PAD_H / 2);
+        right.vy = Math.abs(diff) <= 7 ? 0 : Math.sign(diff) * Math.min(d.speed, Math.abs(diff) * 9);
+      }
+
+      function collide(paddle, isLeft) {
+        if (isLeft && ball.vx > 0) return;
+        if (!isLeft && ball.vx < 0) return;
+        const overlap = ball.x < paddle.x + PAD_W && ball.x + BALL > paddle.x &&
+                        ball.y < paddle.y + PAD_H && ball.y + BALL > paddle.y;
+        if (!overlap) return;
+        ball.x = isLeft ? paddle.x + PAD_W : paddle.x - BALL;
+        let rel = ((ball.y + BALL / 2) - (paddle.y + PAD_H / 2)) / (PAD_H / 2);
+        rel = clamp(rel + (paddle.vy / PAD_SPEED) * 0.20, -1, 1);
+        const angle = rel * MAX_ANGLE;
+        ball.speed = Math.min(ball.speed + BOOST, MAX_SPEED);
+        ball.vx = (isLeft ? 1 : -1) * ball.speed * Math.cos(angle);
+        ball.vy = ball.speed * Math.sin(angle);
+      }
+
+      function onScore(byLeft) {
+        if (byLeft) leftScore++; else rightScore++;
+        if (leftScore >= WIN_SCORE || rightScore >= WIN_SCORE) {
+          winner = leftScore >= WIN_SCORE ? 1 : 2;
+          state = 'won';
+          setStatus((winner === 1 ? 'You win' : 'AI wins') + ' ' + scoreText() + ' — press Play to go again.');
+          syncToggle();
+        } else {
+          resetBall(byLeft ? 1 : -1);
+          serveTimer = SERVE_DELAY;
+          setStatus('Point — ' + scoreText() + '. You ' + (byLeft ? 'score' : 'conceded') + '.');
+        }
+      }
+
+      function update(dt) {
+        left.vy = (keys.up ? -PAD_SPEED : 0) + (keys.down ? PAD_SPEED : 0);
+        updateAI(dt);
+        left.y = clamp(left.y + left.vy * dt, 0, H - PAD_H);
+        right.y = clamp(right.y + right.vy * dt, 0, H - PAD_H);
+        if (serveTimer > 0) { serveTimer -= dt; return; }
+        const sub = dt / SUBSTEPS;
+        for (let i = 0; i < SUBSTEPS; i++) {
+          if (ball.speed < MAX_SPEED) {
+            const old = ball.speed;
+            ball.speed = Math.min(ball.speed + ACCEL * sub, MAX_SPEED);
+            ball.vx *= ball.speed / old;
+            ball.vy *= ball.speed / old;
+          }
+          ball.x += ball.vx * sub;
+          ball.y += ball.vy * sub;
+          if (ball.y <= 0) { ball.y = 0; ball.vy = Math.abs(ball.vy); }
+          else if (ball.y + BALL >= H) { ball.y = H - BALL; ball.vy = -Math.abs(ball.vy); }
+          collide(left, true);
+          collide(right, false);
+        }
+        if (ball.x + BALL < 0) onScore(false);
+        else if (ball.x > W) onScore(true);
+      }
+
+      function draw() {
+        ctx.fillStyle = '#12141c';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#464c5f';
+        for (let y = 10; y < H; y += 28) ctx.fillRect(W / 2 - 2, y, 4, 16);
+
+        const ratio = clamp((ball.speed - BASE_SPEED) / (MAX_SPEED - BASE_SPEED), 0, 1);
+        ctx.fillStyle = 'rgb(' + Math.round(80 + 175 * ratio) + ',' + Math.round(220 - 150 * ratio) + ',100)';
+        ctx.fillRect(0, H - 4, W * ratio, 4);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#6e7891';
+        ctx.font = '600 15px "JetBrains Mono", monospace';
+        ctx.fillText('P1', W / 4, 28);
+        ctx.fillText('AI - ' + DIFFS[diffKey].label.toUpperCase(), (W * 3) / 4, 28);
+        ctx.fillStyle = '#dce1f0';
+        ctx.font = '700 68px "JetBrains Mono", monospace';
+        ctx.fillText(String(leftScore), W / 4, 102);
+        ctx.fillText(String(rightScore), (W * 3) / 4, 102);
+
+        ctx.fillStyle = winner === 1 ? '#ffd23a' : '#5ac8ff';
+        ctx.fillRect(left.x, left.y, PAD_W, PAD_H);
+        ctx.fillStyle = winner === 2 ? '#ffd23a' : '#ff6e78';
+        ctx.fillRect(right.x, right.y, PAD_W, PAD_H);
+
+        if (!winner) {
+          ctx.fillStyle = '#f5f5fa';
+          ctx.fillRect(ball.x, ball.y, BALL, BALL);
+        }
+
+        ctx.font = '600 17px "JetBrains Mono", monospace';
+        if (state === 'idle') {
+          ctx.fillStyle = '#f7eeca';
+          ctx.fillText('PRESS PLAY', W / 2, H / 2 - 6);
+          ctx.font = '500 13px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#9aa5bd';
+          ctx.fillText('W/S OR ARROWS · DRAG ON TOUCH', W / 2, H / 2 + 24);
+        } else if (state === 'paused') {
+          ctx.fillStyle = 'rgba(10,12,18,0.72)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#f0f4ff';
+          ctx.fillText('PAUSED — ' + scoreText(), W / 2, H / 2);
+        } else if (state === 'won') {
+          ctx.fillStyle = 'rgba(10,12,18,0.72)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#ffd23a';
+          ctx.font = '700 34px "JetBrains Mono", monospace';
+          ctx.fillText(winner === 1 ? 'YOU WIN!' : 'AI WINS!', W / 2, H / 2 - 8);
+          ctx.font = '500 14px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#dce1f0';
+          ctx.fillText(scoreText() + ' — PRESS PLAY TO RESTART', W / 2, H / 2 + 26);
+        } else if (serveTimer > 0) {
+          ctx.fillStyle = '#9aa5bd';
+          ctx.fillText('READY', W / 2, H / 2 + 64);
+        }
+      }
+
+      function syncToggle() {
+        toggleBtn.textContent = state === 'playing' ? '❚❚ Pause'
+          : state === 'paused' ? '▶ Resume'
+          : state === 'won' ? '▶ Play again' : '▶ Play';
+      }
+      function stopLoop() {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      function start() {
+        if (state === 'won') resetMatch();
+        state = 'playing';
+        lastTs = performance.now();
+        syncToggle();
+        setStatus('Playing vs AI (' + DIFFS[diffKey].label + ') — ' + scoreText() + '. W/S or ↑/↓ to move.');
+        canvas.focus({ preventScroll: true });
+        stopLoop();
+        rafId = requestAnimationFrame(loop);
+      }
+      function pause(reason) {
+        if (state !== 'playing') return;
+        state = 'paused';
+        stopLoop();
+        draw();
+        syncToggle();
+        setStatus((reason || 'Paused') + ' ' + scoreText() + '.');
+      }
+      function loop(ts) {
+        if (state !== 'playing') return;
+        const dt = clamp((ts - lastTs) / 1000, 0, 0.05);
+        lastTs = ts;
+        update(dt);
+        draw();
+        if (state === 'playing') rafId = requestAnimationFrame(loop);
+        else rafId = null;
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        if (state === 'playing') pause('Paused —');
+        else start();
+      });
+      resetBtn.addEventListener('click', () => {
+        stopLoop();
+        resetMatch();
+        state = 'idle';
+        draw();
+        syncToggle();
+        setStatus('Match reset (' + scoreText() + ') — press play. First to 10.');
+        canvas.focus({ preventScroll: true });
+      });
+      diffBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          diffKey = btn.dataset.pongDiff in DIFFS ? btn.dataset.pongDiff : 'medium';
+          diffBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          aiTimer = 0;
+          draw();
+          setStatus('AI difficulty: ' + DIFFS[diffKey].label + ' — ' + scoreText() + '.');
+        });
+      });
+
+      canvas.addEventListener('keydown', (e) => {
+        const k = e.key.toLowerCase();
+        if (k === 'w' || e.key === 'ArrowUp') { keys.up = true; e.preventDefault(); }
+        else if (k === 's' || e.key === 'ArrowDown') { keys.down = true; e.preventDefault(); }
+        else if (e.key === 'Escape' || k === 'p') { if (state === 'playing') pause('Paused —'); }
+        else if (e.key === ' ') { e.preventDefault(); if (state === 'playing') pause('Paused —'); else start(); }
+      });
+      canvas.addEventListener('keyup', (e) => {
+        const k = e.key.toLowerCase();
+        if (k === 'w' || e.key === 'ArrowUp') keys.up = false;
+        if (k === 's' || e.key === 'ArrowDown') keys.down = false;
+      });
+      canvas.addEventListener('blur', () => { keys.up = keys.down = false; });
+
+      function paddleToPointer(e) {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.height) return;
+        const y = ((e.clientY - rect.top) / rect.height) * H;
+        left.y = clamp(y - PAD_H / 2, 0, H - PAD_H);
+        left.vy = 0;
+      }
+      canvas.addEventListener('pointerdown', (e) => {
+        canvas.focus({ preventScroll: true });
+        dragId = e.pointerId;
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+        paddleToPointer(e);
+        if (state === 'idle') start();
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (dragId === e.pointerId) paddleToPointer(e);
+      });
+      const endDrag = (e) => { if (dragId === e.pointerId) dragId = null; };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      function bindHold(btn, prop) {
+        if (!btn) return;
+        const on = (e) => { e.preventDefault(); keys[prop] = true; if (state === 'idle') start(); };
+        const off = () => { keys[prop] = false; };
+        btn.addEventListener('pointerdown', on);
+        btn.addEventListener('pointerup', off);
+        btn.addEventListener('pointerleave', off);
+        btn.addEventListener('pointercancel', off);
+        btn.addEventListener('click', (e) => e.preventDefault());
+      }
+      bindHold(upBtn, 'up');
+      bindHold(downBtn, 'down');
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pause('Paused (tab hidden) —');
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) pause('Paused (off screen) —');
+          });
+        }, { threshold: 0.15 }).observe(canvas);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => { if (state !== 'playing') draw(); });
+      }
+
+      syncToggle();
+      draw();
+    })();
   </script>
 </body>
 </html>
