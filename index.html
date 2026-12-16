@@ -601,7 +601,7 @@
     #avatar-zoom-close:hover { background: #CDE9F5; color: #041C2C; }
     @keyframes avatarZoom { from { transform: scale(0.65) rotate(-4deg); opacity: 0; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
     #ripple-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
-    .ripple-ring { position: absolute; border-radius: 9999px; border: 1.5px solid rgba(205, 233, 245, 0.6); box-shadow: 0 0 0 1px rgba(247, 238, 202, 0.18), inset 0 0 12px rgba(205, 233, 245, 0.12); transform: translate(-50%, -50%) scale(0.25); opacity: 0.75; animation: rippleExpand 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; pointer-events: none; }
+    .ripple-ring { position: absolute; border-radius: 9999px; border: 1.5px solid rgba(205, 233, 245, 0.6); box-shadow: 0 0 0 1px rgba(247, 238, 202, 0.18), inset 0 0 12px rgba(205, 233, 245, 0.12); transform: translate(-50%, -50%) scale(0.25); opacity: 0.75; animation: rippleExpand 2s cubic-bezier(0.22, 1, 0.36, 1) forwards; pointer-events: none; }
     @keyframes rippleExpand { to { transform: translate(-50%, -50%) scale(4.2); opacity: 0; } }
     @media (max-width: 899px) {
       .hero-word-ankit { left: 1%; right: auto; top: 12%; text-align: left; font-size: clamp(4.2rem, 16.5vw, 7rem); }
@@ -664,6 +664,60 @@
     .\[text-shadow\:0_1px_10px_rgba\(4\,28\,44\,0\.95\)\] { text-shadow: 0 1px 10px rgba(4, 28, 44, 0.95); }
     .leading-\[1\.02\] { line-height: 1.02; }
     .mb-4 { margin-bottom: 1rem; }
+
+    /* --- v4: square-framed center portrait; giant name stays readable --- */
+    .hero-photo { height: auto; bottom: 8%; }
+    .hero-photo img.hero-center-photo {
+      height: min(34svh, 320px); width: auto; max-width: 70vw; aspect-ratio: 1 / 1; object-fit: cover;
+      border: 3px solid rgba(205, 233, 245, 0.92); border-radius: 10px;
+      transform: none; -webkit-mask-image: none; mask-image: none;
+      box-shadow: 0 26px 55px -14px rgba(2, 17, 27, 0.8), 0 0 0 6px rgba(4, 28, 44, 0.4);
+    }
+    .hero-word-ankit { font-size: clamp(4.2rem, 13vw, 10.5rem); }
+    .hero-word-karki { font-size: clamp(3.6rem, 11vw, 9rem); }
+    @media (max-width: 899px) {
+      .hero-photo { height: auto; bottom: 12%; }
+      .hero-photo img.hero-center-photo { height: min(30svh, 260px); }
+    }
+
+    /* --- v5: premium framed portrait — offset outline, graded photo, softer shadow --- */
+    .hero-photo .hero-photo-par { position: relative; }
+    .hero-photo .hero-photo-par::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      border: 1px solid rgba(205, 233, 245, 0.5); border-radius: 16px;
+      transform: translate(14px, 14px); pointer-events: none;
+    }
+    .hero-photo img.hero-center-photo {
+      height: min(36svh, 340px);
+      border: 2px solid rgba(247, 238, 202, 0.95);
+      border-radius: 16px;
+      filter: saturate(0.94) contrast(1.07);
+      box-shadow:
+        inset 0 0 0 1px rgba(4, 28, 44, 0.35),
+        inset 0 -46px 55px -32px rgba(4, 28, 44, 0.55),
+        0 30px 60px -14px rgba(2, 17, 27, 0.85),
+        0 0 0 8px rgba(4, 28, 44, 0.28);
+    }
+    @media (max-width: 899px) {
+      .hero-photo img.hero-center-photo { height: min(32svh, 280px); }
+    }
+
+    /* --- v6: professional trail line (thinner, subtler guide) + standard-size Pong card --- */
+    #route-active { stroke-width: 2.25; }
+    #route-guide { stroke-width: 1.75; stroke-opacity: 0.22; }
+    #navigator-cursor { width: 32px; height: 32px; }
+    .project-featured { grid-column: auto; }
+    .project-featured .work-cover { aspect-ratio: 16 / 9; }
+    .project-featured .pong-wrap, .project-featured .pong-controls, .project-featured .pong-pad, .project-featured .pong-status { max-width: none; }
+
+    /* --- v7: readable native select dropdown (dark popup, light text) --- */
+    :root { color-scheme: dark; }
+    select option { background-color: #041C2C; color: #CDE9F5; }
+    select option:checked { background-color: #14506F; color: #FFFFFF; }
+
+    /* --- v8: no stretch voids in project grid; Pong card shows the live game only --- */
+    .projects-grid { align-items: start; }
+    .project-featured .work-cover { display: none; }
   </style>
   <link rel="canonical" href="https://shin-home.github.io/" />
   <meta property="og:url" content="https://shin-home.github.io/" />
@@ -722,13 +776,13 @@
     >
       <div class="loader-stage" aria-hidden="true">
         <div class="loader-sticker sticker-a is-active" data-from="0" data-to="0.34">
-          <img decoding="async" src="./koi-single.webp" alt="" />
+          <img decoding="async" src="./koi-single.webp" width="319" height="352" alt="" />
         </div>
         <div class="loader-sticker sticker-b" data-from="0.34" data-to="0.67">
-          <img decoding="async" src="./flowers.webp" alt="" />
+          <img decoding="async" src="./flowers.webp" width="420" height="603" alt="" />
         </div>
         <div class="loader-sticker sticker-c" data-from="0.67" data-to="1.01">
-          <img decoding="async" src="./hibiscus.webp" alt="" />
+          <img decoding="async" src="./hibiscus.webp" width="360" height="374" alt="" />
         </div>
       </div>
     </div>
@@ -818,9 +872,9 @@
 
         <!-- Back layer: faint caustics + medallion koi behind the photo, one swimming koi -->
         <div class="hero-layer hero-layer-back" data-parallax="10" aria-hidden="true">
-          <img decoding="async" src="./bg-caustics.webp" alt="" class="hero-decor hd-caustics" />
-          <div class="hero-decor hd-koi-pair"><img decoding="async" src="./koi-pair.webp" alt="" class="koi-medallion" /></div>
-          <img decoding="async" src="./koi-single.webp" alt="" class="hero-decor hd-koi-single" />
+          <img decoding="async" src="./bg-caustics.webp" width="1024" height="1448" alt="" class="hero-decor hd-caustics" />
+          <div class="hero-decor hd-koi-pair"><img decoding="async" src="./koi-pair.webp" width="480" height="570" alt="" class="koi-medallion" /></div>
+          <img decoding="async" src="./koi-single.webp" width="319" height="352" alt="" class="hero-decor hd-koi-single" />
           <span class="gold-coin" style="left:-1%;bottom:25%;width:40px;height:40px;font-size:18px"></span>
           <span class="gold-coin" style="left:37%;bottom:5%;width:27px;height:27px;font-size:12px;animation-delay:1.2s"></span>
           <span class="gold-coin" style="right:29%;top:32%;width:22px;height:22px;font-size:10px;animation-delay:2.1s"></span>
@@ -833,19 +887,20 @@
           <div class="hero-word hero-word-ankit rise"><span class="hero-word-inner">ANKIT</span></div>
         </div>
 
-        <div class="hero-greet" aria-hidden="true">Hi there, I’m Ankit</div>
+        <div class="hero-greet" aria-hidden="true">I’m a first-year CSIT student</div>
 
         <!-- Photo in the middle -->
         <div class="hero-photo">
           <div class="hero-photo-par" data-parallax="-7">
             <div class="rise">
               <img
-                src="./portrait-cutout.webp"
-                alt="Portrait of Ankit Karki"
-                width="529"
-                height="1081"
+                src="./hero-center.webp"
+                alt="Portrait of Ankit Karki in a suit, taking a mirror selfie"
+                width="640"
+                height="640"
+                fetchpriority="high"
                 decoding="async"
-                class="hero-cutout-canvas"
+                class="hero-center-photo"
               />
             </div>
           </div>
@@ -853,8 +908,8 @@
 
         <!-- Front layer: KARKI under ANKIT (fully readable), </> sticker in the gap, flowers by the photo -->
         <div class="hero-layer hero-layer-front" data-parallax="16" aria-hidden="true">
-          <img decoding="async" src="./flowers.webp" alt="" class="hero-decor hd-flowers" />
-          <img decoding="async" src="./hibiscus.webp" alt="" class="hero-decor hd-hibiscus-front" />
+          <img decoding="async" src="./flowers.webp" width="420" height="603" alt="" class="hero-decor hd-flowers" />
+          <img decoding="async" src="./hibiscus.webp" width="360" height="374" alt="" class="hero-decor hd-hibiscus-front" />
           <span class="hero-code">&lt;/&gt;</span>
           <div class="hero-word hero-word-karki rise"><span class="hero-word-inner">KARKI</span></div>
         </div>
@@ -866,11 +921,11 @@
           <p class="mb-4">
             <span class="inline-flex items-center gap-2 rounded-full border border-champagne-base/35 bg-oxblood-deep/50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-champagne-light">
               <span class="w-1.5 h-1.5 rounded-full bg-champagne-base" aria-hidden="true"></span>
-              Frontend Developer
+              Frontend Developer · Learning AI
             </span>
           </p>
           <p class="max-w-md text-sm sm:text-base leading-relaxed text-champagne-base/90 font-medium">
-            B.Sc. CSIT student in Koshi, Nepal building interactive web experiences with HTML, CSS, JavaScript &amp; C — and learning to make them intelligent with full-stack development and AI.
+            B.Sc. CSIT student at Sushma Godawari College (TU) in Koshi, Nepal building interactive web experiences with HTML, CSS, JavaScript &amp; C — and learning to make them intelligent with full-stack development and AI.
           </p>
         </div>
         <div class="rise-group hero-foot-meta">
@@ -941,7 +996,7 @@
       data-waypoint="0"
       data-label="01 // ABOUT ME"
     >
-      <img decoding="async" loading="lazy" src="./flowers.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-6 top-8 w-44 sm:w-60 rotate-6 opacity-90 hidden sm:block" />
+      <img decoding="async" loading="lazy" src="./flowers.webp" width="420" height="603" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -right-6 top-8 w-44 sm:w-60 rotate-6 opacity-90 hidden sm:block" />
       <span class="ghost-num ghost-num-dark" style="top:14px;right:3%" aria-hidden="true">01</span>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
@@ -980,7 +1035,7 @@
 
           <!-- Right Unfolding Editorial Card -->
           <div class="md:col-span-5 pl-12 md:pl-0 relative">
-            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" width="335" height="307" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" width="335" height="307" src="./chest.webp" alt="" loading="lazy" /></div>
                 <div class="tape waypoint-card rounded-2xl bg-oxblood-base text-champagne-base p-6 sm:p-8 border border-oxblood-deep">
                 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -988,7 +1043,7 @@
                   <span class="font-mono text-xs font-semibold text-champagne-muted">01</span>
                   <h3 class="font-display font-bold text-lg uppercase mt-1">WHO I AM</h3>
                   <p class="text-xs sm:text-sm text-champagne-base/80 mt-2 leading-relaxed">
-                    I'm <strong>Ankit Karki</strong>, a 1st-year <strong>B.Sc. CSIT</strong> student in Nepal passionate about core computer science, clean software design, and interactive web engineering.
+                    I'm <strong>Ankit Karki</strong>, a 1st-year <strong>B.Sc. CSIT</strong> student at Sushma Godawari College (Tribhuvan University) in Koshi, Nepal passionate about core computer science, clean software design, and interactive web engineering.
                   </p>
                 </div>
                 <div>
@@ -1002,7 +1057,7 @@
 
               <div class="mt-6 pt-5 border-t border-champagne-base/15 flex flex-wrap items-center justify-between gap-3">
                 <span class="font-mono text-[11px] uppercase tracking-wider text-champagne-base/75">
-                  TRIBHUVAN UNIVERSITY • B.SC. CSIT
+                  SUSHMA GODAWARI COLLEGE • TRIBHUVAN UNIVERSITY
                 </span>
                 <button
                   onclick="sailToWaypoint(1)"
@@ -1018,9 +1073,9 @@
 
         <!-- Honest numbers strip -->
         <div class="stat-strip">
-          <div><span class="stat-num">05</span><span class="stat-label">Selected projects</span></div>
+          <div><span class="stat-num">04</span><span class="stat-label">Selected projects</span></div>
           <div><span class="stat-num">06</span><span class="stat-label">Core tools &amp; counting</span></div>
-          <div><span class="stat-num">03</span><span class="stat-label">Years building · 2024–26</span></div>
+          <div><span class="stat-num">2+</span><span class="stat-label">Years building · since 2024</span></div>
           <div><span class="stat-num">01</span><span class="stat-label">Playable C game · web port live</span></div>
         </div>
 
@@ -1052,14 +1107,14 @@
       data-waypoint="1"
       data-label="02 // CSIT JOURNEY"
     >
-      <img decoding="async" loading="lazy" src="./foam-chain.webp" alt="" aria-hidden="true" style="opacity: 0.1" class="pointer-events-none select-none absolute right-[-36px] top-0 h-full w-auto object-cover hidden lg:block" />
+      <img decoding="async" loading="lazy" src="./foam-chain.webp" width="560" height="921" alt="" aria-hidden="true" style="opacity: 0.1" class="pointer-events-none select-none absolute right-[-36px] top-0 h-full w-auto object-cover hidden lg:block" />
       <span class="ghost-num" style="top:10px;left:2%" aria-hidden="true">02</span>
       <div class="max-w-7xl mx-auto px-4 sm:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
           <!-- Left Unfolding Bento Timeline (Matches "BUILT THROUGH EXPERIENCE" in reference) -->
           <div class="order-2 md:order-1 md:col-span-5 pl-12 md:pl-0 relative">
-            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" width="335" height="307" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" width="335" height="307" src="./chest.webp" alt="" loading="lazy" /></div>
                 <div class="waypoint-card space-y-4">
                 
               <!-- Milestone 2024 -->
@@ -1067,11 +1122,11 @@
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <h3 class="font-display font-bold text-sm sm:text-base uppercase text-champagne-base">
-                      THE BEGINNING
+                      SCHOOL GRADUATION
                     </h3>
-                    <span class="journey-meta">Self-learning · HTML / CSS / JS</span>
+                    <span class="journey-meta">Purwanchal Secondary Boarding School</span>
                     <p class="text-xs text-champagne-base/75 mt-1.5 leading-relaxed">
-                      Started exploring programming fundamentals, HTML/CSS architecture, and visual interface prototyping.
+                      Completed school at Purwanchal Secondary Boarding School in 2024 — and started exploring programming fundamentals, HTML/CSS, and visual interface prototyping on the side.
                     </p>
                   </div>
                   <span class="font-display font-extrabold text-3xl sm:text-4xl year-outline-gold select-none">
@@ -1085,11 +1140,11 @@
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <h3 class="font-display font-extrabold text-sm sm:text-base uppercase text-oxblood-base">
-                      ENTERING B.SC. CSIT
+                      HIGHER SECONDARY
                     </h3>
-                    <span class="journey-meta">Tribhuvan University · First Year</span>
+                    <span class="journey-meta">Purwanchal Secondary Boarding School · +2</span>
                     <p class="text-xs text-oxblood-base/85 mt-1.5 leading-relaxed font-medium">
-                      Enrolled in B.Sc. CSIT First Year—diving into C programming, control flow, digital logic, and discrete mathematics.
+                      Higher-secondary (+2) studies at Purwanchal — mathematics and computer science foundations, and sharpening the programming basics I had picked up.
                     </p>
                   </div>
                   <span class="font-display font-extrabold text-3xl sm:text-4xl year-outline-oxblood select-none">
@@ -1103,11 +1158,11 @@
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <h3 class="font-display font-bold text-sm sm:text-base uppercase text-champagne-base">
-                      BUILDING WITH PURPOSE
+                      B.SC. CSIT BEGINS
                     </h3>
-                    <span class="journey-meta">Ship · Learn · Repeat</span>
+                    <span class="journey-meta">Sushma Godawari College · Tribhuvan University</span>
                     <p class="text-xs text-champagne-base/75 mt-1.5 leading-relaxed">
-                      Crafting interactive web applications, exploring Spline 3D, and learning full-stack development with AI integrations.
+                      Enrolled in the B.Sc. CSIT bachelor's program at Sushma Godawari College (Tribhuvan University) in 2026 — C programming, control flow, digital logic, and discrete mathematics, while building interactive web applications on the side.
                     </p>
                   </div>
                   <span class="font-display font-extrabold text-3xl sm:text-4xl year-outline-gold select-none">
@@ -1197,7 +1252,6 @@
             <button type="button" class="proj-filter is-active" data-filter="all" aria-pressed="true">All <span data-count-for="all"></span></button>
             <button type="button" class="proj-filter" data-filter="web" aria-pressed="false">Web <span data-count-for="web"></span></button>
             <button type="button" class="proj-filter" data-filter="c" aria-pressed="false">C <span data-count-for="c"></span></button>
-            <button type="button" class="proj-filter" data-filter="creative" aria-pressed="false">3D &amp; Creative <span data-count-for="creative"></span></button>
             <button type="button" class="proj-filter" data-filter="games" aria-pressed="false">Games <span data-count-for="games"></span></button>
           </div>
 
@@ -1209,7 +1263,7 @@
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">↗</span>
                   
                 </div>
-                <div class="work-cover"><img decoding="async" src="./project-portfolio.webp" alt="This treasure-map portfolio hero — Ankit between giant ANKIT and KARKI lettering with flowers and koi" loading="lazy" /></div>
+                <div class="work-cover"><img decoding="async" src="./project-portfolio.webp" width="1000" height="540" alt="This treasure-map portfolio hero — Ankit between giant ANKIT and KARKI lettering with flowers and koi" loading="lazy" /></div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   Interactive Treasure-Map Portfolio
                 </h3>
@@ -1233,7 +1287,7 @@
                   <span class="font-mono text-[11px] text-champagne-muted">PROJECT 02 // CSIT LAB · 2025—26</span>
                   
                 </div>
-                <div class="work-cover"><img decoding="async" src="./project-csuite.webp" alt="Code editor showing the C coursework calculator program with switch-based operator dispatch" loading="lazy" /></div>
+                <div class="work-cover"><img decoding="async" src="./project-csuite.webp" width="1000" height="500" alt="Code editor showing the C coursework calculator program with switch-based operator dispatch" loading="lazy" /></div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   C Programming &amp; Control-Flow Suite
                 </h3>
@@ -1250,31 +1304,13 @@
               </div>
 
               <!-- Project 03 -->
-              <div class="project-card p-4 rounded-2xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group flex flex-col" data-cat="creative">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 03 // 3D INTERACTIVE · 2026</span>
-                  
-                </div>
-                <div class="work-cover"><img decoding="async" src="./project-spline.webp" alt="Abstract wireframe sphere over a perspective grid, representing the interactive 3D scene experiment" loading="lazy" /></div>
-                <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
-                  Spline 3D &amp; OpenCode Web Experiment
-                </h3>
-                <p class="text-xs sm:text-sm text-champagne-base/75 mt-1.5 leading-relaxed">
-                  Responsive 3D scene embedding and interactive camera event triggers for modern product landing pages.
-                </p>
-                <div class="proj-links">
-                  <a class="proj-link" href="mailto:shinakasakura@gmail.com?subject=Spline%203D%20experiment%20demo" aria-label="Email Ankit to request the Spline 3D experiment demo">Demo on request ↗</a>
-                </div>
-              </div>
-
-              <!-- Project 04 -->
               <div class="project-card block p-4 rounded-2xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group flex flex-col" data-cat="web">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 04 // WEB APP · 2026</span>
+                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 03 // WEB APP · 2026</span>
                   <span class="font-mono text-xs text-champagne-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">↗</span>
                   
                 </div>
-                <div class="work-cover"><img decoding="async" src="./project-diginimantrana.webp" alt="DigiNimantrana website preview showing Nepali digital wedding invitations on desktop and mobile" loading="lazy" /></div>
+                <div class="work-cover"><img decoding="async" src="./project-diginimantrana.webp" width="900" height="730" alt="DigiNimantrana website preview showing Nepali digital wedding invitations on desktop and mobile" loading="lazy" /></div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   DigiNimantrana
                 </h3>
@@ -1294,9 +1330,9 @@
               <!-- Project 05 -->
               <div class="project-card project-featured p-4 rounded-2xl bg-oxblood-deep/90 border border-champagne-base/15 hover:border-champagne-base/50 transition-colors group flex flex-col" data-cat="games">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 05 // PLAYABLE GAME · 2026</span>
+                  <span class="font-mono text-[11px] text-champagne-muted">PROJECT 04 // PLAYABLE GAME · 2026</span>
                 </div>
-                <div class="work-cover"><img decoding="async" src="./project-pong.webp" alt="Ping Pong gameplay — P1 paddle in blue, AI paddle in red, ball in play, score 0 to 0" loading="lazy" /></div>
+                <div class="work-cover"><img decoding="async" src="./project-pong.webp" width="900" height="694" alt="Ping Pong gameplay — P1 paddle in blue, AI paddle in red, ball in play, score 0 to 0" loading="lazy" /></div>
                 <h3 class="font-display font-bold text-[15px] sm:text-base text-champagne-base mt-2.5">
                   Ping Pong — C / SDL2
                 </h3>
@@ -1350,7 +1386,7 @@
 
           <!-- Left Unfolding Arsenal & Hobbies Card -->
           <div class="order-2 md:order-1 md:col-span-5 pl-12 md:pl-0 relative">
-            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" width="335" height="307" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" width="335" height="307" src="./chest.webp" alt="" loading="lazy" /></div>
                 <div class="tape tape-dark waypoint-card rounded-2xl bg-champagne-base text-oxblood-base p-6 sm:p-8 shadow-xl">
                 
               <div class="flex items-center justify-between border-b border-oxblood-base/15 pb-3 mb-5">
@@ -1402,11 +1438,19 @@
                   </div>
                   <div class="p-2.5 rounded-xl bg-oxblood-base/10 flex items-center gap-2">
                     <span class="font-mono text-xs text-oxblood-base/45" aria-hidden="true">●</span>
-                    <span>Lifelong Learning</span>
+                    <span>Chess</span>
                   </div>
                   <div class="p-2.5 rounded-xl bg-oxblood-base/10 flex items-center gap-2">
                     <span class="font-mono text-xs text-oxblood-base/45" aria-hidden="true">●</span>
-                    <span>Creative Independence</span>
+                    <span>Futsal</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-oxblood-base/10 flex items-center gap-2">
+                    <span class="font-mono text-xs text-oxblood-base/45" aria-hidden="true">●</span>
+                    <span>Gym &amp; Fitness</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-oxblood-base/10 flex items-center gap-2">
+                    <span class="font-mono text-xs text-oxblood-base/45" aria-hidden="true">●</span>
+                    <span>Watching Movies</span>
                   </div>
                 </div>
               </div>
@@ -1414,7 +1458,7 @@
               <!-- Original artwork -->
               <figure class="mt-6">
                 <div class="rounded-xl bg-white p-2.5 shadow-lg shadow-oxblood-deep/20 border border-oxblood-base/10">
-                  <img decoding="async" src="./art-maomao.webp" alt="Original digital illustration by Ankit Karki — a character with green hair against blue clouds and mountains" class="w-full h-auto rounded-md" loading="lazy" />
+                  <img decoding="async" src="./art-maomao.webp" width="760" height="474" alt="Original digital illustration by Ankit Karki — a character with green hair against blue clouds and mountains" class="w-full h-auto rounded-md" loading="lazy" />
                 </div>
                 <figcaption class="mt-2.5 flex items-baseline justify-between gap-3">
                   <span class="font-mono text-[11px] uppercase tracking-wider text-oxblood-base/75">Maomao — original illustration</span>
@@ -1449,7 +1493,7 @@
               ARSENAL &amp; HOBBIES
             </h2>
             <p class="mt-4 text-sm text-champagne-base/75 max-w-md leading-relaxed">
-              The languages and tools — plus the pursuits that sharpen how I think. Illustration trains my eye for interface detail, speedcubing builds pattern recognition and patience, and a constant urge to learn keeps my stack current.
+              The languages and tools — plus the pursuits that sharpen how I think. Illustration trains my eye for interface detail, speedcubing builds pattern recognition and patience, and a constant urge to learn keeps my stack current. Chess sharpens my strategy, futsal and the gym keep me fit and focused, and films feed the visual storytelling I bring to interfaces.
             </p>
           </div>
 
@@ -1530,7 +1574,7 @@
 
           <!-- Right Unfolding Minimal Editorial Contact Form -->
           <div class="md:col-span-5 pl-12 md:pl-0 relative">
-            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" src="./chest.webp" alt="" loading="lazy" /></div>
+            <div class="chest" aria-hidden="true"><div class="chest-glow"></div><img decoding="async" class="chest-base" width="335" height="307" src="./chest.webp" alt="" loading="lazy" /><img decoding="async" class="chest-lid" width="335" height="307" src="./chest.webp" alt="" loading="lazy" /></div>
                 <div class="waypoint-card rounded-2xl bg-oxblood-deep/95 border border-champagne-base/30 p-6 sm:p-8">
                 <span class="seal-stamp absolute -top-2.5 -left-2.5 px-1.5 py-1 text-[11px] z-[6]" aria-hidden="true">波</span>
                 
@@ -1625,7 +1669,7 @@
 
   <footer id="site-footer" class="relative z-20 bg-champagne-base p-4 sm:p-8 text-champagne-base">
     <div class="relative overflow-hidden max-w-7xl mx-auto rounded-2xl bg-oxblood-base px-6 py-12 sm:px-12 sm:py-16 shadow-2xl">
-      <img decoding="async" loading="lazy" src="./tentacles.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-6 w-56 sm:w-72 opacity-40" />
+      <img decoding="async" loading="lazy" src="./tentacles.webp" width="480" height="344" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-6 w-56 sm:w-72 opacity-40" />
       <span class="gold-coin" style="left:5%;bottom:16%;width:30px;height:30px;font-size:13px;z-index:1"></span>
       <span class="gold-coin" style="right:7%;top:12%;width:23px;height:23px;font-size:10px;animation-delay:1.4s;z-index:1"></span>
       <span class="gold-coin" style="right:22%;bottom:9%;width:36px;height:36px;font-size:16px;animation-delay:0.6s;z-index:1"></span>
@@ -1798,8 +1842,8 @@
         const clampX = (x) => Math.min(Math.max(x, 24), Math.max(24, mapW - 24));
         /* Professional restraint: gentle wander that stays in the center gutter, never crossing cards */
         const amp = isDesktop
-          ? Math.min(92, Math.max(56, mapW * 0.065))
-          : Math.min(28, Math.max(18, mapW * 0.06));
+          ? Math.min(64, Math.max(36, mapW * 0.045))
+          : Math.min(20, Math.max(12, mapW * 0.04));
 
         const curveThrough = (pts) => {
           let d = '';
@@ -1815,14 +1859,14 @@
         const entryY = Math.max(0, coords[0].y - 120);
         const entryPts = [
           { x: coords[0].x, y: entryY },
-          { x: clampX(coords[0].x + amp * 0.35), y: entryY + 40 },
-          { x: clampX(coords[0].x - amp * 0.3), y: coords[0].y - 60 },
+          { x: clampX(coords[0].x + amp * 0.18), y: entryY + 40 },
+          { x: clampX(coords[0].x - amp * 0.16), y: coords[0].y - 60 },
           coords[0],
         ];
         let pathD = `M ${f(coords[0].x)} ${f(entryY)}` + curveThrough(entryPts);
 
         const wanderT = [0.16, 0.34, 0.52, 0.7, 0.86];
-        const wanderF = [0.7, -0.55, 0.42, -0.62, 0.3];
+        const wanderF = [0.39, -0.3, 0.23, -0.34, 0.17];
         for (let i = 0; i < coords.length - 1; i++) {
           const a = coords[i];
           const b = coords[i + 1];
@@ -1840,8 +1884,8 @@
         const last = coords[coords.length - 1];
         pathD += curveThrough([
           last,
-          { x: clampX(last.x + amp * 0.35), y: last.y + 46 },
-          { x: clampX(last.x - amp * 0.25), y: last.y + 86 },
+          { x: clampX(last.x + amp * 0.18), y: last.y + 46 },
+          { x: clampX(last.x - amp * 0.13), y: last.y + 86 },
           { x: last.x, y: last.y + 122 },
         ]);
 
@@ -2219,8 +2263,14 @@
     document.addEventListener('fullscreenchange', scheduleRouteRecompute);
     // Start the intro immediately (this script runs at the end of <body>)
     // instead of waiting for full window load behind the Tailwind CDN and fonts.
-    // Click / tap / any key skips it.
-    runIntroPreloader();
+    // Click / tap / any key skips it. Failsafe: never leave the page scroll-locked.
+    try {
+      runIntroPreloader();
+    } catch (err) {
+      document.body.classList.remove('preloader-active', 'overflow-hidden');
+      const p = document.getElementById('intro-preloader');
+      if (p) p.classList.add('hidden', 'pointer-events-none');
+    }
 
     window.addEventListener('load', () => {
       computeWindingRoute();
