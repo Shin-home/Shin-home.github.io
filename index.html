@@ -22,7 +22,7 @@
   <!-- Editorial Display & Technical Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
 
   <style>
@@ -562,6 +562,54 @@
     .pong-source { display: inline-block; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #f7eeca; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
     .pong-source:hover { color: #CDE9F5; }
 
+    /* --- Premium serif (Fraunces) editorial accents --- */
+    .hero-brand { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
+    .pro-quote { font-family: 'Fraunces', Georgia, serif; }
+    #tbate-quote-text { font-family: 'Fraunces', Georgia, serif; font-weight: 500; }
+    .hero-greet { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(19px, 2.1vw, 25px); letter-spacing: 0.01em; text-transform: none; color: #f7eeca; }
+
+    /* --- Interactive buttons: shine sweep, lift, springy press --- */
+    button { transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease; }
+    button:active { transform: scale(0.95); }
+    .btn-shine, .hero-talk { position: relative; overflow: hidden; }
+    .btn-shine::after, .hero-talk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, 0.55) 50%, transparent 68%); transform: translateX(-125%); transition: transform 0.65s ease; pointer-events: none; }
+    .btn-shine:hover::after, .hero-talk:hover::after { transform: translateX(125%); }
+    .hero-talk:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(4, 28, 44, 0.7); }
+    .hero-talk:active { transform: translateY(0) scale(0.95); }
+    .hero-foot button:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -12px rgba(4, 28, 44, 0.75), 0 0 0 1px rgba(247, 238, 202, 0.22); }
+    .hero-foot button:active { transform: translateY(-1px) scale(0.95); }
+    .hero-navpill button { transition: background-color 0.25s ease, color 0.25s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .hero-navpill button:active { transform: scale(0.93); }
+    .mobile-jump-row button { transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, border-color 0.25s ease; }
+    .mobile-jump-row button:hover { background: rgba(205, 233, 245, 0.14); border-color: rgba(247, 238, 202, 0.6); }
+    .mobile-jump-row button:active { transform: scale(0.93); }
+    .proj-link { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease; }
+    .proj-link:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(4, 28, 44, 0.7); }
+    .proj-link:active { transform: scale(0.95); }
+    .pong-btn:active, .pong-seg button:active { transform: scale(0.95); }
+    .pong-btn:hover { transform: translateY(-1px); }
+    .pong-btn:active:hover { transform: scale(0.95); }
+
+    /* --- Gold coins (treasure theme) --- */
+    .gold-coin { position: absolute; border-radius: 9999px; background: radial-gradient(circle at 32% 28%, #ffeaa8 0%, #f3c553 38%, #c9932b 72%, #9a6d1f 100%); border: 1px solid rgba(122, 84, 20, 0.55); box-shadow: inset 0 0 0 3px rgba(255, 226, 150, 0.8), inset 0 -6px 12px rgba(120, 78, 10, 0.45), 0 10px 22px rgba(2, 17, 27, 0.45); display: flex; align-items: center; justify-content: center; color: #7c5410; font-family: 'Fraunces', Georgia, serif; font-weight: 700; user-select: none; animation: coinBob 6s ease-in-out infinite alternate; pointer-events: none; }
+    @keyframes coinBob { from { transform: translateY(0) rotate(-9deg); } to { transform: translateY(-14px) rotate(11deg); } }
+
+    /* --- Loader crypto ticker (simulated rolling prices) --- */
+    .loader-ticker { position: absolute; left: 61%; transform: translateX(-50%); bottom: 15%; z-index: 20; width: min(640px, 47vw); overflow: hidden; border-top: 1px solid rgba(247, 238, 202, 0.2); border-bottom: 1px solid rgba(247, 238, 202, 0.2); padding: 9px 0; background: rgba(205, 233, 245, 0.05); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    @media (max-width: 640px) { .loader-ticker { left: 50%; top: 68px; bottom: auto; width: 94vw; } .hero-layer-back .gold-coin:nth-of-type(3), .hero-layer-back .gold-coin:nth-of-type(5) { display: none; } }
+    .loader-ticker-track { display: inline-flex; white-space: nowrap; will-change: transform; animation: tickerScroll 22s linear infinite; }
+    .tick-group { display: inline-flex; gap: 36px; padding-right: 36px; }
+    @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .tick { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: rgba(205, 233, 245, 0.75); font-variant-numeric: tabular-nums slashed-zero; }
+    .tick-sym { color: #f7eeca; }
+    .tick-price { color: #CDE9F5; transition: color 0.3s ease; }
+    .tick-price.tick-flash-up { color: #8be9b8; }
+    .tick-price.tick-flash-down { color: #ff9d9d; }
+    .tick-chg { font-style: normal; }
+    .tick-up { color: #8be9b8; }
+    .tick-down { color: #ff9d9d; }
+    .tick-note { color: rgba(205, 233, 245, 0.45); font-weight: 500; }
+
     /* Respect reduced-motion settings */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -573,7 +621,7 @@
       .intro-title, .intro-moon { animation: none; }
       .rise, .rise-group > * { opacity: 1 !important; transform: none !important; transition: none !important; }
       .waypoint-active .x-node-pulse { animation: none; }
-      .hero-bubble, .hero-decor, .hero-scrollcue, .hd-koi-single, .hd-flowers, .hd-hibiscus-front, .avail-dot { animation: none !important; }
+      .hero-bubble, .hero-decor, .hero-scrollcue, .hd-koi-single, .hd-flowers, .hd-hibiscus-front, .avail-dot, .gold-coin, .loader-ticker-track { animation: none !important; }
       .hero-layer, .hero-photo-par, .loader-sticker { transform: none; transition: none; }
       .loader-sticker { opacity: 0; }
       .loader-sticker:first-child { opacity: 1; }
@@ -650,6 +698,32 @@
     <div class="loader-tag intro-title loader-fade" style="animation-duration:0.9s">Loading the expedition</div>
     <span id="preloader-pct" class="loader-pct loader-fade">000%</span>
     <div class="loader-corner loader-corner-br loader-fade">AK ©2026 · Koshi, Nepal</div>
+    <div class="loader-ticker loader-fade" aria-hidden="true">
+      <div class="loader-ticker-track">
+        <div class="tick-group">
+          <span class="tick"><span class="tick-sym">₿ BTC</span> <b class="tick-price" data-sym="BTC">$97,420</b> <i class="tick-chg tick-up" data-sym="BTC">▲ 2.4%</i></span>
+          <span class="tick"><span class="tick-sym">Ξ ETH</span> <b class="tick-price" data-sym="ETH">$3,412</b> <i class="tick-chg tick-up" data-sym="ETH">▲ 1.8%</i></span>
+          <span class="tick"><span class="tick-sym">◎ SOL</span> <b class="tick-price" data-sym="SOL">$214.6</b> <i class="tick-chg tick-down" data-sym="SOL">▼ 0.9%</i></span>
+          <span class="tick"><span class="tick-sym">◆ BNB</span> <b class="tick-price" data-sym="BNB">$695.2</b> <i class="tick-chg tick-up" data-sym="BNB">▲ 0.6%</i></span>
+          <span class="tick"><span class="tick-sym">✕ XRP</span> <b class="tick-price" data-sym="XRP">$2.42</b> <i class="tick-chg tick-up" data-sym="XRP">▲ 3.1%</i></span>
+          <span class="tick"><span class="tick-sym">Ð DOGE</span> <b class="tick-price" data-sym="DOGE">$0.321</b> <i class="tick-chg tick-down" data-sym="DOGE">▼ 1.2%</i></span>
+          <span class="tick"><span class="tick-sym">₳ ADA</span> <b class="tick-price" data-sym="ADA">$0.984</b> <i class="tick-chg tick-up" data-sym="ADA">▲ 0.4%</i></span>
+          <span class="tick"><span class="tick-sym">Ł LTC</span> <b class="tick-price" data-sym="LTC">$104.8</b> <i class="tick-chg tick-up" data-sym="LTC">▲ 1.1%</i></span>
+          <span class="tick tick-note">✦ simulated ticker · not financial advice</span>
+        </div>
+        <div class="tick-group">
+          <span class="tick"><span class="tick-sym">₿ BTC</span> <b class="tick-price" data-sym="BTC">$97,420</b> <i class="tick-chg tick-up" data-sym="BTC">▲ 2.4%</i></span>
+          <span class="tick"><span class="tick-sym">Ξ ETH</span> <b class="tick-price" data-sym="ETH">$3,412</b> <i class="tick-chg tick-up" data-sym="ETH">▲ 1.8%</i></span>
+          <span class="tick"><span class="tick-sym">◎ SOL</span> <b class="tick-price" data-sym="SOL">$214.6</b> <i class="tick-chg tick-down" data-sym="SOL">▼ 0.9%</i></span>
+          <span class="tick"><span class="tick-sym">◆ BNB</span> <b class="tick-price" data-sym="BNB">$695.2</b> <i class="tick-chg tick-up" data-sym="BNB">▲ 0.6%</i></span>
+          <span class="tick"><span class="tick-sym">✕ XRP</span> <b class="tick-price" data-sym="XRP">$2.42</b> <i class="tick-chg tick-up" data-sym="XRP">▲ 3.1%</i></span>
+          <span class="tick"><span class="tick-sym">Ð DOGE</span> <b class="tick-price" data-sym="DOGE">$0.321</b> <i class="tick-chg tick-down" data-sym="DOGE">▼ 1.2%</i></span>
+          <span class="tick"><span class="tick-sym">₳ ADA</span> <b class="tick-price" data-sym="ADA">$0.984</b> <i class="tick-chg tick-up" data-sym="ADA">▲ 0.4%</i></span>
+          <span class="tick"><span class="tick-sym">Ł LTC</span> <b class="tick-price" data-sym="LTC">$104.8</b> <i class="tick-chg tick-up" data-sym="LTC">▲ 1.1%</i></span>
+          <span class="tick tick-note">✦ simulated ticker · not financial advice</span>
+        </div>
+      </div>
+    </div>
     <div id="preloader-progress-bar" class="loader-bar loader-fade" aria-hidden="true"></div>
   </div>
 
@@ -738,6 +812,11 @@
           <img src="./bg-caustics.webp" alt="" class="hero-decor hd-caustics" />
           <div class="hero-decor hd-koi-pair"><img src="./koi-pair.webp" alt="" class="koi-medallion" /></div>
           <img src="./koi-single.webp" alt="" class="hero-decor hd-koi-single" />
+          <span class="gold-coin" style="left:-1%;bottom:25%;width:40px;height:40px;font-size:18px">★</span>
+          <span class="gold-coin" style="left:37%;bottom:5%;width:27px;height:27px;font-size:12px;animation-delay:1.2s">★</span>
+          <span class="gold-coin" style="right:29%;top:32%;width:22px;height:22px;font-size:10px;animation-delay:2.1s">★</span>
+          <span class="gold-coin" style="right:5%;top:66%;width:34px;height:34px;font-size:15px;animation-delay:0.7s">★</span>
+          <span class="gold-coin" style="left:57%;top:7%;width:20px;height:20px;font-size:9px;animation-delay:1.7s">★</span>
         </div>
 
         <!-- Mid layer: ANKIT (behind the photo) -->
@@ -787,11 +866,11 @@
         </div>
         <div class="rise-group hero-foot-meta">
           <div class="flex flex-wrap gap-3 lg:justify-end" style="margin-bottom:16px">
-            <button type="button" onclick="sailToWaypoint(2)" class="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-champagne-base text-oxblood-deep font-display font-bold text-xs uppercase tracking-[0.14em] shadow-lg shadow-oxblood-deep/40 hover:bg-champagne-light transition-all duration-300 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="sailToWaypoint(2)" class="btn-shine group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-champagne-base text-oxblood-deep font-display font-bold text-xs uppercase tracking-[0.14em] shadow-lg shadow-oxblood-deep/40 hover:bg-champagne-light transition-all duration-300 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
               See my projects
               <span aria-hidden="true" class="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
             </button>
-            <button type="button" onclick="sailToWaypoint(4)" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-champagne-base/40 text-champagne-light font-display font-bold text-xs uppercase tracking-[0.14em] hover:bg-champagne-base/10 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="sailToWaypoint(4)" class="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-full border border-champagne-base/40 text-champagne-light font-display font-bold text-xs uppercase tracking-[0.14em] hover:bg-champagne-base/10 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap">
               Get in touch
             </button>
           </div>
@@ -1560,6 +1639,9 @@
   <footer class="relative z-20 bg-champagne-base p-4 sm:p-8 text-champagne-base">
     <div class="relative overflow-hidden max-w-7xl mx-auto rounded-2xl bg-oxblood-base px-6 py-12 sm:px-12 sm:py-16 shadow-2xl">
       <img loading="lazy" src="./tentacles.webp" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-6 w-56 sm:w-72 opacity-40" />
+      <span class="gold-coin" style="left:5%;bottom:16%;width:30px;height:30px;font-size:13px;z-index:1">★</span>
+      <span class="gold-coin" style="right:7%;top:12%;width:23px;height:23px;font-size:10px;animation-delay:1.4s;z-index:1">★</span>
+      <span class="gold-coin" style="right:22%;bottom:9%;width:36px;height:36px;font-size:16px;animation-delay:0.6s;z-index:1">★</span>
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight leading-tight text-champagne-base">
           LET'S BRING IDEAS TO LIFE
@@ -1707,24 +1789,76 @@
 
         if (!coords.length) return;
 
-        // Entry segment from top edge of expedition section into first X
-        const entryY = Math.max(0, coords[0].y - 110);
-        let pathD = `M ${coords[0].x.toFixed(1)} ${entryY.toFixed(1)} L ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
-
+        // Squiggly treasure trail: wandering points + Catmull-Rom smoothing,
+        // with a loop-de-loop midway — like a hand-drawn map, not a rail line.
         const isDesktop = window.innerWidth >= 768;
+        const mapW = mapRect.width;
+        const f = (n) => n.toFixed(1);
+        const clampX = (x) => Math.min(Math.max(x, 24), Math.max(24, mapW - 24));
+        const amp = isDesktop
+          ? Math.min(195, Math.max(100, mapW * 0.17))
+          : Math.min(54, Math.max(28, mapW * 0.13));
+
+        const curveThrough = (pts) => {
+          let d = '';
+          for (let k = 0; k < pts.length - 1; k++) {
+            const p0 = pts[Math.max(0, k - 1)], p1 = pts[k], p2 = pts[k + 1], p3 = pts[Math.min(pts.length - 1, k + 2)];
+            const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+            const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+            d += ` C ${f(c1x)} ${f(c1y)}, ${f(c2x)} ${f(c2y)}, ${f(p2.x)} ${f(p2.y)}`;
+          }
+          return d;
+        };
+
+        const loopCmd = (p, dirSign) => {
+          const R = isDesktop ? 40 : 27;
+          const cx = clampX(p.x + dirSign * (isDesktop ? 56 : 14));
+          const ty = p.y, cy = ty + R, k = R * 0.5523;
+          return ` C ${f(cx + k)} ${f(ty)}, ${f(cx + R)} ${f(cy - k)}, ${f(cx + R)} ${f(cy)}`
+            + ` C ${f(cx + R)} ${f(cy + k)}, ${f(cx + k)} ${f(cy + R)}, ${f(cx)} ${f(cy + R)}`
+            + ` C ${f(cx - k)} ${f(cy + R)}, ${f(cx - R)} ${f(cy + k)}, ${f(cx - R)} ${f(cy)}`
+            + ` C ${f(cx - R)} ${f(cy - k)}, ${f(cx - k)} ${f(ty)}, ${f(cx)} ${f(ty)}`;
+        };
+
+        const entryY = Math.max(0, coords[0].y - 120);
+        const entryPts = [
+          { x: coords[0].x, y: entryY },
+          { x: clampX(coords[0].x + amp * 0.55), y: entryY + 40 },
+          { x: clampX(coords[0].x - amp * 0.45), y: coords[0].y - 60 },
+          coords[0],
+        ];
+        let pathD = `M ${f(coords[0].x)} ${f(entryY)}` + curveThrough(entryPts);
+
+        const wanderT = [0.16, 0.34, 0.52, 0.7, 0.86];
+        const wanderF = [1, -0.78, 0.58, -1.08, 0.46];
         for (let i = 0; i < coords.length - 1; i++) {
           const a = coords[i];
           const b = coords[i + 1];
-          const midY = (a.y + b.y) / 2;
-          // Subtle serpentine sway on desktop; clean gentle curve on mobile
-          const offset = isDesktop ? (i % 2 === 0 ? 78 : -78) : 16;
-
-          pathD += ` C ${(a.x + offset).toFixed(1)} ${midY.toFixed(1)}, ${(b.x - offset).toFixed(1)} ${midY.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+          const dirSign = i % 2 === 0 ? 1 : -1;
+          const pts = [a];
+          wanderT.forEach((t, j) => {
+            const lx = a.x + (b.x - a.x) * t;
+            pts.push({ x: clampX(lx + dirSign * wanderF[j] * amp), y: a.y + (b.y - a.y) * t });
+          });
+          pts.push(b);
+          if (i === 1) {
+            // One playful loop-de-loop on the second leg of the journey
+            pathD += curveThrough(pts.slice(0, 3));
+            pathD += loopCmd(pts[2], dirSign);
+            pathD += curveThrough(pts.slice(2));
+          } else {
+            pathD += curveThrough(pts);
+          }
         }
 
-        // Exit tail below final X
+        // Wandering exit tail below final X
         const last = coords[coords.length - 1];
-        pathD += ` L ${last.x.toFixed(1)} ${(last.y + 90).toFixed(1)}`;
+        pathD += curveThrough([
+          last,
+          { x: clampX(last.x + amp * 0.5), y: last.y + 46 },
+          { x: clampX(last.x - amp * 0.38), y: last.y + 86 },
+          { x: last.x, y: last.y + 122 },
+        ]);
 
         routeGuide.setAttribute('d', pathD);
         routeActive.setAttribute('d', pathD);
@@ -2155,6 +2289,43 @@
       };
       tick();
       window.setInterval(tick, 20000);
+    })();
+  </script>
+  <script>
+    /* Loader crypto ticker: simulated rolling prices (just for fun while loading) */
+    (() => {
+      const pre = document.getElementById('intro-preloader');
+      if (!pre) return;
+      const seeds = { BTC: 97420, ETH: 3412, SOL: 214.6, BNB: 695.2, XRP: 2.42, DOGE: 0.321, ADA: 0.984, LTC: 104.8 };
+      const state = {};
+      Object.keys(seeds).forEach((sym) => { state[sym] = { price: seeds[sym], start: seeds[sym], chg: 0 }; });
+      const fmt = (sym, v) => {
+        if (v < 1) return '$' + v.toFixed(3);
+        if (v < 10) return '$' + v.toFixed(2);
+        return '$' + v.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      };
+      const tick = () => {
+        if (pre.classList.contains('hidden')) { window.clearInterval(timer); return; }
+        Object.keys(state).forEach((sym) => {
+          const s = state[sym];
+          const drift = (Math.random() - 0.48) * 0.006;
+          s.price *= (1 + drift);
+          s.chg = ((s.price - s.start) / s.start) * 100;
+          const up = drift >= 0;
+          pre.querySelectorAll('.tick-price[data-sym="' + sym + '"]').forEach((el) => {
+            el.textContent = fmt(sym, s.price);
+            el.classList.remove('tick-flash-up', 'tick-flash-down');
+            void el.offsetWidth;
+            el.classList.add(up ? 'tick-flash-up' : 'tick-flash-down');
+          });
+          pre.querySelectorAll('.tick-chg[data-sym="' + sym + '"]').forEach((el) => {
+            el.textContent = (s.chg >= 0 ? '▲ ' : '▼ ') + Math.abs(s.chg).toFixed(1) + '%';
+            el.classList.toggle('tick-up', s.chg >= 0);
+            el.classList.toggle('tick-down', s.chg < 0);
+          });
+        });
+      };
+      const timer = window.setInterval(tick, 650);
     })();
   </script>
   <script>
