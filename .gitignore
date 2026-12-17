@@ -1,0 +1,12 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & dependencies (site has no build step; this is a guard rail)
+*.log
+node_modules/
+
+# Local headless-browser screenshots
+preview-*.png
