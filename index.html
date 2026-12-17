@@ -742,6 +742,19 @@
       .hero-greet { font-size: clamp(17px, 5vw, 21px); }
       .editorial-input { font-size: 16px; }
     }
+
+    /* --- v10: review cleanup — coins off everywhere, balanced 2x2 projects grid,
+       fitted mobile nav/name (portrait intentionally unchanged) --- */
+    .gold-coin { display: none; }
+    @media (min-width: 1100px) { .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 899px) {
+      .mobile-jump-row { overflow-x: hidden; gap: 6px; padding-left: 16px; padding-right: 16px; }
+      .mobile-jump-row button { flex: 1 1 0; min-width: 0; font-size: clamp(9px, 2.6vw, 10.5px); letter-spacing: 0.04em; text-align: center; }
+      .hero-word-karki { font-size: clamp(1.9rem, 9vw, 3rem); right: 2%; }
+      .hero-word-ankit { font-size: clamp(2.6rem, 12vw, 4.5rem); }
+    }
+    .hobbies-grid { opacity: 0.78; }
+    .hobbies-grid > div { padding: 7px 10px; font-size: 11px; }
   </style>
   <link rel="canonical" href="https://shin-home.github.io/" />
   <meta property="og:url" content="https://shin-home.github.io/" />
@@ -885,7 +898,7 @@
       <nav aria-label="Sections" class="mobile-jump-row md:hidden relative z-20 flex flex-wrap justify-center gap-2 px-5 pb-4 pt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-base/85">
         <button type="button" onclick="sailToWaypoint(0)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">About</button>
         <button type="button" onclick="sailToWaypoint(1)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Journey</button>
-        <button type="button" onclick="sailToWaypoint(2)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Projects (04)</button>
+        <button type="button" onclick="sailToWaypoint(2)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Projects</button>
         <button type="button" onclick="sailToWaypoint(3)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Arsenal</button>
         <button type="button" onclick="sailToWaypoint(4)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Contact</button>
       </nav>
@@ -1099,7 +1112,7 @@
         <div class="stat-strip">
           <div><span class="stat-num">04</span><span class="stat-label">Selected projects</span></div>
           <div><span class="stat-num">06</span><span class="stat-label">Core tools &amp; counting</span></div>
-          <div><span class="stat-num">2+</span><span class="stat-label">Years building · since 2024</span></div>
+          <div><span class="stat-num">01</span><span class="stat-label">Live personal project · DigiNimantrana</span></div>
           <div><span class="stat-num">01</span><span class="stat-label">Playable C game · web port live</span></div>
         </div>
 
@@ -1323,7 +1336,7 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Algorithms</span>
                 </div>
                 <div class="proj-links">
-                  <a class="proj-link" href="./c-coursework.zip" download aria-label="Download the C coursework source files as a zip archive">Download source (.zip) ↓</a>
+                  <a class="proj-link" href="https://github.com/Shin-home/c-coursework" target="_blank" rel="noreferrer" aria-label="View the C coursework source on GitHub (new tab)">View source ↗</a>
                 </div>
               </div>
 
@@ -1339,7 +1352,7 @@
                   DigiNimantrana
                 </h3>
                 <p class="text-xs sm:text-sm text-champagne-base/75 mt-1.5 leading-relaxed">
-                  Animated Nepali wedding invitations that open like a sealed gift — complete with music, photos, QR RSVP and WhatsApp delivery.
+                  Animated Nepali wedding invitations that open like a sealed gift — complete with music, photos, QR RSVP and WhatsApp delivery.<br><strong>Personal project</strong> — designed and built solo, live on Vercel.
                 </p>
                 <div class="mt-2 flex flex-wrap gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-full bg-oxblood-card text-[11px] font-mono text-champagne-base/90">Web App</span>
@@ -1451,7 +1464,7 @@
                 <span class="block font-mono text-xs font-bold uppercase tracking-wider mb-3">
                   BEYOND THE CLASSROOM
                 </span>
-                <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm font-medium text-oxblood-base/90">
+                <div class="hobbies-grid grid grid-cols-2 gap-2.5 text-xs sm:text-sm font-medium text-oxblood-base/90">
                   <div class="p-2.5 rounded-xl bg-oxblood-base/10 flex items-center gap-2">
                     <span class="font-mono text-xs text-oxblood-base/45" aria-hidden="true">●</span>
                     <span>Digital Illustration</span>
@@ -1673,7 +1686,7 @@
                   </button>
 
                   <span class="font-mono text-[11px] text-champagne-base/55">
-                    RESPONSE &lt; 24H
+                    Koshi, NP · UTC+5:45
                   </span>
                 </div>
               </form>
@@ -2496,7 +2509,7 @@
       const total = cards.length;
       const pad = (n) => String(n).padStart(2, '0');
       document.querySelectorAll('[data-project-count]').forEach((el) => { el.textContent = pad(total); });
-      document.querySelectorAll('.hero-navpill button, .mobile-jump-row button').forEach((b) => {
+      document.querySelectorAll('.hero-navpill button').forEach((b) => { /* count suffix on desktop pill only — mobile row stays "Projects" */
         if (/projects/i.test(b.textContent)) b.textContent = 'Projects (' + pad(total) + ')';
       });
       const filters = Array.from(document.querySelectorAll('.proj-filter'));

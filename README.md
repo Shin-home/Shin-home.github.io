@@ -50,7 +50,7 @@ you descend, cards unfold at each waypoint, and the navigator cursor glides the 
 | # | Project | What it is | Stack |
 |---|---------|------------|-------|
 | 01 | [Interactive Treasure-Map Portfolio](https://shin-home.github.io/) | This site — scroll-choreographed SVG waypoint engine with reversible card reveals | HTML · Tailwind CSS · vanilla JS |
-| 02 | [C Programming & Control-Flow Suite](./c-coursework.zip) | CSIT coursework programs with switch-based operator dispatch — downloadable `.zip` | C |
+| 02 | [C Programming & Control-Flow Suite](https://github.com/Shin-home/c-coursework) | CSIT coursework programs with switch-based operator dispatch — source on GitHub | C |
 | 03 | [DigiNimantrana](https://diginimantrana.vercel.app) | Nepali digital wedding invitations — live on desktop and mobile | Web app |
 | 04 | Ping Pong — C / SDL2 (playable on the site) | P1 paddle vs. AI paddle, rendered in-page | C · SDL2 |
 
@@ -94,8 +94,7 @@ og-image.jpg          Identical copy of the current share card at the legacy URL
 favicon.svg           Site icon
 *.webp / seigaiha.svg Local artwork and motifs referenced by index.html
 resume.pdf            Résumé, linked from the hero and footer
-c-coursework.zip      Project 02 download
-pong.c                Project 04 source
+pong.c                Project 04 source (coursework sources live in Shin-home/c-coursework)
 ```
 
 ## Editing notes
