@@ -744,22 +744,40 @@
     }
 
     /* --- v10: review cleanup — coins off everywhere, balanced 2x2 projects grid,
-       fitted mobile nav/name (portrait intentionally unchanged) --- */
+       unified pill tab bar, square phone photo (portrait itself unchanged) --- */
+    /* No sideways swipe: the page never pans horizontally, vertical scroll only */
+    html, body { overflow-x: clip; overscroll-behavior-x: none; }
+    body { touch-action: pan-y; }
     .gold-coin { display: none; }
     @media (min-width: 1100px) { .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 899px) {
-      .mobile-jump-row { overflow-x: hidden; gap: 6px; padding-left: 16px; padding-right: 16px; }
-      .mobile-jump-row button { flex: 1 1 0; min-width: 0; font-size: clamp(9px, 2.6vw, 10.5px); letter-spacing: 0.04em; text-align: center; }
+      /* Same pill tab bar as desktop (was: separate pill-button row underneath) */
+      .hero-topbar { flex-wrap: wrap; }
+      .hero-navpill { display: flex; order: 3; flex-basis: 100%; justify-content: space-between; margin-top: 10px; padding: 4px; }
+      .hero-navpill button { flex: 1 1 0; padding: 0 4px; min-height: 38px; font-size: clamp(8px, 2.4vw, 9.5px); letter-spacing: .04em; text-align: center; }
+      .mobile-jump-row { display: none; }
       /* Mobile name/photo sandwich like desktop: original v3 type sizes restored
          (ANKIT top-left behind, KARKI bottom-right front — see v3 block above);
          the photo is taller + lower so it overlaps ANKIT, KARKI overlaps photo. */
       .hero-photo { bottom: 5%; }
       .hero-photo img.hero-center-photo { height: min(52svh, 440px); object-position: 58% 50%; }
     }
+    @media (max-width: 400px) {
+      .hero-navpill button { padding: 0 2px; letter-spacing: .02em; }
+      .hero-topright { margin-left: auto; }
+    }
     @media (max-width: 640px) {
-      /* Phones: shorter photo so ANKIT stays readable above it (bottom-third overlap only) */
-      .hero-photo { bottom: 10%; }
-      .hero-photo img.hero-center-photo { height: min(44svh, 360px); }
+      /* Phones: smaller square photo centered in the overlap sandwich,
+         readable type, calmer decor, tighter stage */
+      .hero-stage { min-height: 54svh; }
+      .hero-word-ankit { top: 16%; text-shadow: 0 2px 18px rgba(4,28,44,.55), 5px 5px 0 rgba(4,28,44,.45); }
+      .hero-greet { top: 1.5%; text-shadow: 0 1px 10px rgba(4,28,44,.95), 0 0 22px rgba(4,28,44,.8); }
+      .hd-koi-pair { opacity: .12; }
+      .hd-koi-single { opacity: .45; }
+      .hd-flowers { width: 92px; left: -6px; bottom: -10px; opacity: .8; }
+      .hero-photo { bottom: 23%; }
+      .hero-photo img.hero-center-photo { width: min(60vw, 235px); height: auto; aspect-ratio: 1 / 1; object-position: 58% 50%; }
+      .hero-word-karki { bottom: 16%; text-shadow: 8px 8px 0 #041C2C, 0 2px 16px rgba(4,28,44,.6); }
     }
     /* Projects header tidy: halo disc so the trail passes cleanly behind the ✕,
        meta stays right-aligned when the header wraps */
