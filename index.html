@@ -750,9 +750,21 @@
     @media (max-width: 899px) {
       .mobile-jump-row { overflow-x: hidden; gap: 6px; padding-left: 16px; padding-right: 16px; }
       .mobile-jump-row button { flex: 1 1 0; min-width: 0; font-size: clamp(9px, 2.6vw, 10.5px); letter-spacing: 0.04em; text-align: center; }
-      .hero-word-karki { font-size: clamp(1.9rem, 9vw, 3rem); right: 2%; }
-      .hero-word-ankit { font-size: clamp(2.6rem, 12vw, 4.5rem); }
+      /* Mobile name/photo sandwich like desktop: original v3 type sizes restored
+         (ANKIT top-left behind, KARKI bottom-right front — see v3 block above);
+         the photo is taller + lower so it overlaps ANKIT, KARKI overlaps photo. */
+      .hero-photo { bottom: 5%; }
+      .hero-photo img.hero-center-photo { height: min(52svh, 440px); object-position: 58% 50%; }
     }
+    @media (max-width: 640px) {
+      /* Phones: shorter photo so ANKIT stays readable above it (bottom-third overlap only) */
+      .hero-photo { bottom: 10%; }
+      .hero-photo img.hero-center-photo { height: min(44svh, 360px); }
+    }
+    /* Projects header tidy: halo disc so the trail passes cleanly behind the ✕,
+       meta stays right-aligned when the header wraps */
+    .proj-head .x-node-btn { box-shadow: 0 0 0 12px #0A3049, 0 18px 34px -12px rgba(2, 17, 27, 0.55); }
+    @media (max-width: 1100px) { .proj-head-meta { margin-left: auto; } }
     .hobbies-grid { opacity: 0.78; }
     .hobbies-grid > div { padding: 7px 10px; font-size: 11px; }
   </style>
