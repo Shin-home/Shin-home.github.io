@@ -559,13 +559,9 @@
     .pong-btn:hover { transform: translateY(-1px); }
     .pong-btn:active:hover { transform: scale(0.95); }
 
-    /* --- Gold coins (treasure theme) --- */
-    .gold-coin { position: absolute; background: url('./coin-gold.webp') center/contain no-repeat; filter: drop-shadow(0 10px 16px rgba(2, 17, 27, 0.45)); user-select: none; animation: coinBob 6s ease-in-out infinite alternate; pointer-events: none; }
-    @keyframes coinBob { from { transform: translateY(0) rotate(-9deg); } to { transform: translateY(-14px) rotate(11deg); } }
-
     /* --- Loader crypto ticker (simulated rolling prices) --- */
     .loader-ticker { position: absolute; left: 61%; transform: translateX(-50%); bottom: 15%; z-index: 20; width: min(640px, 47vw); overflow: hidden; border-top: 1px solid rgba(247, 238, 202, 0.2); border-bottom: 1px solid rgba(247, 238, 202, 0.2); padding: 9px 0; background: rgba(205, 233, 245, 0.05); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-    @media (max-width: 640px) { .loader-ticker { left: 50%; top: 68px; bottom: auto; width: 94vw; } .hero-layer-back .gold-coin:nth-of-type(3), .hero-layer-back .gold-coin:nth-of-type(5) { display: none; } }
+    @media (max-width: 640px) { .loader-ticker { left: 50%; top: 68px; bottom: auto; width: 94vw; } }
     .loader-ticker-track { display: inline-flex; white-space: nowrap; will-change: transform; animation: tickerScroll 22s linear infinite; }
     .tick-group { display: inline-flex; gap: 36px; padding-right: 36px; }
     @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -623,7 +619,7 @@
     /* --- Perf: navigator cursor is transform-positioned (no layout writes per frame) --- */
     #navigator-cursor { left: 0; top: 0; contain: layout paint; }
     @media (max-width: 639px) { #hud-waypoint-label { display: none; } }
-    body.hero-offscreen .gold-coin, body.hero-offscreen .hd-flowers, body.hero-offscreen .hd-hibiscus-front, body.hero-offscreen .hd-koi-single { animation-play-state: paused; }
+    body.hero-offscreen .hd-flowers, body.hero-offscreen .hd-hibiscus-front, body.hero-offscreen .hd-koi-single { animation-play-state: paused; }
 
     /* --- Projects v4: scalable responsive grid, featured Pong card, category filters --- */
     .proj-head { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; }
@@ -657,7 +653,7 @@
       .intro-title, .intro-moon { animation: none; }
       .rise, .rise-group > * { opacity: 1 !important; transform: none !important; transition: none !important; }
       .waypoint-active .x-node-pulse { animation: none; }
-      .hero-bubble, .hero-decor, .hero-scrollcue, .hd-koi-single, .hd-flowers, .hd-hibiscus-front, .avail-dot, .gold-coin, .loader-ticker-track, .ripple-ring, .avatar-zoom-card { animation: none !important; }
+      .hero-bubble, .hero-decor, .hero-scrollcue, .hd-koi-single, .hd-flowers, .hd-hibiscus-front, .avail-dot, .loader-ticker-track, .ripple-ring, .avatar-zoom-card { animation: none !important; }
       .hero-layer, .hero-photo-par, .loader-sticker { transform: none; transition: none; }
       .loader-sticker { opacity: 0; }
       .loader-sticker:first-child { opacity: 1; }
@@ -743,12 +739,11 @@
       .editorial-input { font-size: 16px; }
     }
 
-    /* --- v10: review cleanup — coins off everywhere, balanced 2x2 projects grid,
+    /* --- v10: review cleanup — balanced 2x2 projects grid,
        unified pill tab bar, square phone photo (portrait itself unchanged) --- */
     /* No sideways swipe: the page never pans horizontally, vertical scroll only */
     html, body { overflow-x: clip; overscroll-behavior-x: none; }
     body { touch-action: pan-y; }
-    .gold-coin { display: none; }
     @media (min-width: 1100px) { .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 899px) {
       /* Same pill tab bar as desktop (was: separate pill-button row underneath) */
@@ -942,11 +937,6 @@
           <img decoding="async" src="./bg-caustics.webp" width="1024" height="1448" alt="" class="hero-decor hd-caustics" />
           <div class="hero-decor hd-koi-pair"><img decoding="async" src="./koi-pair.webp" width="480" height="570" alt="" class="koi-medallion" /></div>
           <img decoding="async" src="./koi-single.webp" width="319" height="352" alt="" class="hero-decor hd-koi-single" />
-          <span class="gold-coin" style="left:-1%;bottom:25%;width:40px;height:40px;font-size:18px"></span>
-          <span class="gold-coin" style="left:37%;bottom:5%;width:27px;height:27px;font-size:12px;animation-delay:1.2s"></span>
-          <span class="gold-coin" style="right:29%;top:32%;width:22px;height:22px;font-size:10px;animation-delay:2.1s"></span>
-          <span class="gold-coin" style="right:1.5%;top:19%;width:34px;height:34px;animation-delay:0.7s"></span>
-          <span class="gold-coin" style="left:57%;top:7%;width:20px;height:20px;font-size:9px;animation-delay:1.7s"></span>
         </div>
 
         <!-- Mid layer: ANKIT (behind the photo) -->
@@ -1737,9 +1727,6 @@
   <footer id="site-footer" class="relative z-20 bg-champagne-base p-4 sm:p-8 text-champagne-base">
     <div class="relative overflow-hidden max-w-7xl mx-auto rounded-2xl bg-oxblood-base px-6 py-12 sm:px-12 sm:py-16 shadow-2xl">
       <img decoding="async" loading="lazy" src="./tentacles.webp" width="480" height="344" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -bottom-10 -left-6 w-56 sm:w-72 opacity-40" />
-      <span class="gold-coin" style="left:5%;bottom:16%;width:30px;height:30px;font-size:13px;z-index:1"></span>
-      <span class="gold-coin" style="right:7%;top:12%;width:23px;height:23px;font-size:10px;animation-delay:1.4s;z-index:1"></span>
-      <span class="gold-coin" style="right:22%;bottom:9%;width:36px;height:36px;font-size:16px;animation-delay:0.6s;z-index:1"></span>
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase tracking-tight leading-tight text-champagne-base">
           LET'S BRING IDEAS TO LIFE
