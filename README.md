@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://shin-home.github.io/">
-    <img src="./og-image-koi.jpg" alt="Ankit Karki portfolio — two blue koi and pale blue flowers over a deep ocean background" width="100%">
+    <img src="./og-image-koi-v2.jpg" alt="Ankit Karki portfolio — two blue koi and pale blue flowers over a deep ocean background" width="100%">
   </a>
 </p>
 
@@ -88,8 +88,9 @@ Live at [shin-home.github.io](https://shin-home.github.io/).
 ```
 index.html            The whole site: content, inline <style> and <script>
 tailwind-built.css    Pre-generated Tailwind utilities (custom oxblood/champagne theme)
-og-image-koi.jpg      Share-preview card (1200×630) — koi + flowers artwork
-og-image.jpg          Identical copy of the share card at the legacy URL
+og-image-koi-v2.jpg   Share-preview card (1200×630) — koi + flowers artwork
+og-image-koi.jpg      Previous share card, kept so already-posted embeds keep resolving
+og-image.jpg          Identical copy of the current share card at the legacy URL
 favicon.svg           Site icon
 *.webp / seigaiha.svg Local artwork and motifs referenced by index.html
 resume.pdf            Résumé, linked from the hero and footer
@@ -105,7 +106,7 @@ pong.c                Project 04 source
   search for the `v7`/`v8`/`v9` markers).
 - Keep every asset referenced by `index.html` in this folder; check for orphaned
   files before adding new ones.
-- Share previews use `og-image-koi.jpg` in the `og:image` / `twitter:image` tags —
+- Share previews use `og-image-koi-v2.jpg` in the `og:image` / `twitter:image` tags —
   after changing it, re-scrape with Facebook's Sharing Debugger so platforms drop
   their cached copy.
 
