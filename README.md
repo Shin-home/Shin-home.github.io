@@ -116,6 +116,10 @@ pong.c                Project 04 source
 - **Résumé** — [resume.pdf](./resume.pdf)
 - **Location** — Koshi, Nepal · open to internships and freelance builds
 
+## License
+
+Released under the [MIT License](./LICENSE) — © 2026 Ankit Karki.
+
 ---
 
 <p align="center">
