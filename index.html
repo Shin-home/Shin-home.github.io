@@ -10,11 +10,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ankit Karki — CSIT Student & Frontend Developer" />
   <meta property="og:description" content="Interactive treasure-map portfolio: CSIT journey, projects, skills and contact. Built with HTML, Tailwind CSS and vanilla JavaScript." />
-  <meta property="og:image" content="https://shin-home.github.io/og-image.jpg" />
+  <meta property="og:image" content="https://shin-home.github.io/og-image-koi.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ANKIT KARKI — two blue koi and pale blue flowers over a deep ocean background" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ankit Karki — CSIT Student & Frontend Developer" />
   <meta name="twitter:description" content="Interactive treasure-map portfolio: CSIT journey, projects, skills and contact." />
-  <meta name="twitter:image" content="https://shin-home.github.io/og-image.jpg" />
+  <meta name="twitter:image" content="https://shin-home.github.io/og-image-koi.jpg" />
+  <meta name="twitter:image:alt" content="ANKIT KARKI — two blue koi and pale blue flowers over a deep ocean background" />
 
   <!-- Tailwind CSS -->
   <link rel="stylesheet" href="./tailwind-built.css" />
@@ -718,6 +723,25 @@
     /* --- v8: no stretch voids in project grid; Pong card shows the live game only --- */
     .projects-grid { align-items: start; }
     .project-featured .work-cover { display: none; }
+
+    /* --- v9 (mobile only): cleaner nav row, tidier decor, roomier touch targets — desktop untouched --- */
+    @media (max-width: 899px) {
+      .hero-topbar { padding-top: 18px; }
+      .mobile-jump-row { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+      .mobile-jump-row button { flex: 0 0 auto; min-height: 40px; }
+      .hd-hibiscus-front { display: none; }
+      .hd-flowers { width: 92px; opacity: 0.85; }
+      .waypoint-section { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+      .proj-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .proj-filters::-webkit-scrollbar { display: none; }
+      .proj-filter { flex: 0 0 auto; min-height: 40px; }
+      .hero-foot .flex { flex-direction: column; align-items: stretch; }
+      .hero-foot .flex button { justify-content: center; min-height: 48px; }
+    }
+    @media (max-width: 640px) {
+      .hero-greet { font-size: clamp(17px, 5vw, 21px); }
+      .editorial-input { font-size: 16px; }
+    }
   </style>
   <link rel="canonical" href="https://shin-home.github.io/" />
   <meta property="og:url" content="https://shin-home.github.io/" />
@@ -793,26 +817,26 @@
     <div class="loader-ticker loader-fade" aria-hidden="true">
       <div class="loader-ticker-track">
         <div class="tick-group">
-          <span class="tick"><span class="tick-sym">₿ BTC</span> <b class="tick-price" data-sym="BTC">$97,420</b> <i class="tick-chg tick-up" data-sym="BTC">▲ 2.4%</i></span>
-          <span class="tick"><span class="tick-sym">Ξ ETH</span> <b class="tick-price" data-sym="ETH">$3,412</b> <i class="tick-chg tick-up" data-sym="ETH">▲ 1.8%</i></span>
-          <span class="tick"><span class="tick-sym">◎ SOL</span> <b class="tick-price" data-sym="SOL">$214.6</b> <i class="tick-chg tick-down" data-sym="SOL">▼ 0.9%</i></span>
-          <span class="tick"><span class="tick-sym">◆ BNB</span> <b class="tick-price" data-sym="BNB">$695.2</b> <i class="tick-chg tick-up" data-sym="BNB">▲ 0.6%</i></span>
-          <span class="tick"><span class="tick-sym">✕ XRP</span> <b class="tick-price" data-sym="XRP">$2.42</b> <i class="tick-chg tick-up" data-sym="XRP">▲ 3.1%</i></span>
-          <span class="tick"><span class="tick-sym">Ð DOGE</span> <b class="tick-price" data-sym="DOGE">$0.321</b> <i class="tick-chg tick-down" data-sym="DOGE">▼ 1.2%</i></span>
-          <span class="tick"><span class="tick-sym">₳ ADA</span> <b class="tick-price" data-sym="ADA">$0.984</b> <i class="tick-chg tick-up" data-sym="ADA">▲ 0.4%</i></span>
-          <span class="tick"><span class="tick-sym">Ł LTC</span> <b class="tick-price" data-sym="LTC">$104.8</b> <i class="tick-chg tick-up" data-sym="LTC">▲ 1.1%</i></span>
-          <span class="tick tick-note">✦ simulated ticker · not financial advice</span>
+          <span class="tick"><span class="tick-sym">§</span> <b class="tick-price crypt" data-word="ANKIT">ANKIT</b></span>
+          <span class="tick"><span class="tick-sym">¶</span> <b class="tick-price crypt" data-word="KARKI">KARKI</b></span>
+          <span class="tick"><span class="tick-sym">†</span> <b class="tick-price crypt" data-word="CSIT">CSIT</b></span>
+          <span class="tick"><span class="tick-sym">‡</span> <b class="tick-price crypt" data-word="EXPEDITION">EXPEDITION</b></span>
+          <span class="tick"><span class="tick-sym">✕</span> <b class="tick-price crypt" data-word="TREASURE">TREASURE</b></span>
+          <span class="tick"><span class="tick-sym">◆</span> <b class="tick-price crypt" data-word="WAYPOINT">WAYPOINT</b></span>
+          <span class="tick"><span class="tick-sym">◎</span> <b class="tick-price crypt" data-word="HORIZON">HORIZON</b></span>
+          <span class="tick"><span class="tick-sym">✦</span> <b class="tick-price crypt" data-word="KOI">KOI</b></span>
+          <span class="tick tick-note">✦ decrypting the expedition…</span>
         </div>
         <div class="tick-group">
-          <span class="tick"><span class="tick-sym">₿ BTC</span> <b class="tick-price" data-sym="BTC">$97,420</b> <i class="tick-chg tick-up" data-sym="BTC">▲ 2.4%</i></span>
-          <span class="tick"><span class="tick-sym">Ξ ETH</span> <b class="tick-price" data-sym="ETH">$3,412</b> <i class="tick-chg tick-up" data-sym="ETH">▲ 1.8%</i></span>
-          <span class="tick"><span class="tick-sym">◎ SOL</span> <b class="tick-price" data-sym="SOL">$214.6</b> <i class="tick-chg tick-down" data-sym="SOL">▼ 0.9%</i></span>
-          <span class="tick"><span class="tick-sym">◆ BNB</span> <b class="tick-price" data-sym="BNB">$695.2</b> <i class="tick-chg tick-up" data-sym="BNB">▲ 0.6%</i></span>
-          <span class="tick"><span class="tick-sym">✕ XRP</span> <b class="tick-price" data-sym="XRP">$2.42</b> <i class="tick-chg tick-up" data-sym="XRP">▲ 3.1%</i></span>
-          <span class="tick"><span class="tick-sym">Ð DOGE</span> <b class="tick-price" data-sym="DOGE">$0.321</b> <i class="tick-chg tick-down" data-sym="DOGE">▼ 1.2%</i></span>
-          <span class="tick"><span class="tick-sym">₳ ADA</span> <b class="tick-price" data-sym="ADA">$0.984</b> <i class="tick-chg tick-up" data-sym="ADA">▲ 0.4%</i></span>
-          <span class="tick"><span class="tick-sym">Ł LTC</span> <b class="tick-price" data-sym="LTC">$104.8</b> <i class="tick-chg tick-up" data-sym="LTC">▲ 1.1%</i></span>
-          <span class="tick tick-note">✦ simulated ticker · not financial advice</span>
+          <span class="tick"><span class="tick-sym">§</span> <b class="tick-price crypt" data-word="ANKIT">ANKIT</b></span>
+          <span class="tick"><span class="tick-sym">¶</span> <b class="tick-price crypt" data-word="KARKI">KARKI</b></span>
+          <span class="tick"><span class="tick-sym">†</span> <b class="tick-price crypt" data-word="CSIT">CSIT</b></span>
+          <span class="tick"><span class="tick-sym">‡</span> <b class="tick-price crypt" data-word="EXPEDITION">EXPEDITION</b></span>
+          <span class="tick"><span class="tick-sym">✕</span> <b class="tick-price crypt" data-word="TREASURE">TREASURE</b></span>
+          <span class="tick"><span class="tick-sym">◆</span> <b class="tick-price crypt" data-word="WAYPOINT">WAYPOINT</b></span>
+          <span class="tick"><span class="tick-sym">◎</span> <b class="tick-price crypt" data-word="HORIZON">HORIZON</b></span>
+          <span class="tick"><span class="tick-sym">✦</span> <b class="tick-price crypt" data-word="KOI">KOI</b></span>
+          <span class="tick tick-note">✦ decrypting the expedition…</span>
         </div>
       </div>
     </div>
@@ -843,7 +867,7 @@
         <nav class="hero-navpill" aria-label="Primary Navigation">
           <button type="button" onclick="sailToWaypoint(0)">About</button>
           <button type="button" onclick="sailToWaypoint(1)">Journey</button>
-          <button type="button" onclick="sailToWaypoint(2)">Projects (05)</button>
+          <button type="button" onclick="sailToWaypoint(2)">Projects (04)</button>
           <button type="button" onclick="sailToWaypoint(3)">Arsenal</button>
           <button type="button" onclick="sailToWaypoint(4)">Contact</button>
         </nav>
@@ -861,7 +885,7 @@
       <nav aria-label="Sections" class="mobile-jump-row md:hidden relative z-20 flex flex-wrap justify-center gap-2 px-5 pb-4 pt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne-base/85">
         <button type="button" onclick="sailToWaypoint(0)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">About</button>
         <button type="button" onclick="sailToWaypoint(1)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Journey</button>
-        <button type="button" onclick="sailToWaypoint(2)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Projects (05)</button>
+        <button type="button" onclick="sailToWaypoint(2)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Projects (04)</button>
         <button type="button" onclick="sailToWaypoint(3)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Arsenal</button>
         <button type="button" onclick="sailToWaypoint(4)" class="shrink-0 px-3.5 py-2 rounded-full border border-champagne-base/35 whitespace-nowrap cursor-pointer">Contact</button>
       </nav>
@@ -2118,6 +2142,30 @@
     // Toggle repeating typographic background between CSIT (role) and ANKIT (name)
     // =========================================================================
     let preloaderRunning = false;
+
+    /* Cryptic loader: ticker words scramble through random glyphs and decode
+       left-to-right in a loop while the preloader is visible (not crypto prices). */
+    (function crypticLoader() {
+      var els = Array.prototype.slice.call(document.querySelectorAll('.crypt'));
+      if (!els.length) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*<>/\\|+=§¶†‡';
+      function rnd() { return glyphs.charAt(Math.floor(Math.random() * glyphs.length)); }
+      var frame = 0;
+      var iv = window.setInterval(function () {
+        frame++;
+        var pre = document.getElementById('intro-preloader');
+        if (!pre || pre.classList.contains('hidden')) { window.clearInterval(iv); return; }
+        els.forEach(function (el, i) {
+          var word = el.getAttribute('data-word') || '';
+          var settle = Math.max(0, Math.min(word.length, frame - i));
+          var out = '';
+          for (var c = 0; c < word.length; c++) out += c < settle ? word.charAt(c) : rnd();
+          el.textContent = out;
+        });
+        if (frame > 42) frame = 0;
+      }, 90);
+    })();
 
     function runIntroPreloader() {
       if (preloaderRunning) return;
